@@ -139,3 +139,13 @@ Este documento es el registro de evidencias reales. El plan de pruebas define qu
 
 - Run `52340585653`, commit `f843ccf`: **Pending** en la última consulta; corresponde al código con Room v2, snapshot de ubicación y corrección para conservar el objetivo de edición hasta confirmar el guardado. Es la ejecución que debe validar la revisión actual.
 - Run `52338830278`, commit `cde11e6`: el job de build/unit/schema/APK pasó; el job instrumentado seguía en curso en la última consulta. Este run no contiene la persistencia de sesiones.
+
+
+## 28-12-2026 — Rutinas y temporizador, iteración UI
+
+- Cambios en `RoutineBuilderCard.kt`: contenedor Temple, FlowRow para selector de sesiones, teclado numérico en series/repeticiones/descanso, límites de entrada y tags de test.
+- Límites implementados: 1–50 series, 1–999 repeticiones, 0–600 s descanso. Se añadió test instrumentado de rechazo de descanso 601 s.
+- Cambios en `MainActivity.kt`: presets de descanso 45/60/90/120/180 s; selección no inicia el reloj; CTA principal adopta el token de acción FORJA. Se añadió test del preset 120 s.
+- Estado de las pruebas nuevas: **Pending CI**. No hay resultado Pass disponible todavía.
+- Revisión visual en dispositivo/emulador 360 dp, fuente ampliada, TalkBack y tema claro/oscuro: **Pending**.
+- La última APK conocida sigue siendo anterior a los commits de esta iteración; no comunicarla como versión que contiene estos cambios.
