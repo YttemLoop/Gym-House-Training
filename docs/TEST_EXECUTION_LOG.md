@@ -111,3 +111,12 @@ Este documento es el registro de evidencias reales. El plan de pruebas define qu
 - Run 52321655986, commit b72a6a5: **Pending** por concurrencia; contiene Room, ViewModel, prueba de persistencia, guardia anti-doble guardado y exportación de schema en CI.
 - Los runs intermedios que quedaron en cola fueron cancelados por nuevas actualizaciones de la misma rama; no se consideran pruebas fallidas ni aprobadas.
 - La APK que sirve ahora el enlace latest-dev corresponde al build cad8642, anterior a Room. No instalarla esperando persistencia de rutinas.
+
+
+## 28-12-2026 — Room CI e integración FORJA/Temple
+
+- Run 52321655986, commit b72a6a5: job Build, unit tests and debug APK **success**; exportación del schema Room **success**; publicación de APK latest-dev **success**. Job Android instrumented tests **failure**.
+- Causa raíz confirmada en logs del job instrumentado: ese job ejecutaba Gradle 9.9.3 por no fijar versión; Android Gradle Plugin 8.13.0 falla porque depende de InternalProblems, API interna eliminada en Gradle 9.6. No es un fallo de los tests de aplicación.
+- Corrección aplicada en .github/workflows/android-ci.yml: ambos jobs fijan Gradle 8.13.
+- Nuevo código FORJA/Temple: workflows recientes quedan pendientes de ejecución al registrar. No declarar compilación ni tests aprobados para FORJA hasta obtener resultados.
+- APK latest-dev disponible de Room no incluye todavía FORJA/Temple ni el editor de sesión nuevo. No sustituirla por un build no validado.
