@@ -71,6 +71,18 @@ class MainActivityTest {
     }
 
     @Test
+    fun routineBuilderRejectsRestOutsideSupportedRange() {
+        openTraining()
+        composeRule.onNodeWithTag("routine_exercise_name").performScrollTo().performTextInput("Remo")
+        val restField = composeRule.onNodeWithTag("routine_rest_seconds")
+        restField.performScrollTo().performTextClearance()
+        restField.performTextInput("601")
+        composeRule.onNodeWithTag("routine_add_exercise").performScrollTo().performClick()
+        composeRule.onNodeWithText("Revisa los datos: series 1–50, repeticiones 1–999 y descanso 0–600 segundos.").assertExists()
+        composeRule.onNodeWithText("1 sesión · 0 ejercicios añadidos").assertExists()
+    }
+
+    @Test
     fun userCanBuildAndSaveAPersonalRoutineDraft() {
         openTraining()
         composeRule.onNodeWithText("Mis rutinas").assertExists()
