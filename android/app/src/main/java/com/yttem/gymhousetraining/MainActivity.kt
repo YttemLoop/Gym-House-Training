@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -69,9 +70,9 @@ class MainActivity : ComponentActivity() {
 
 private enum class MainTab(val label: String, val marker: String) {
     HOME("Inicio", "⌂"),
-    TRAIN("Entrenar", "↗"),
+    TRAIN("Entrenar", "＋"),
     PROGRESS("Progreso", "↗"),
-    PROFILE("Perfil", "○")
+    PROFILE("Perfil", "◉")
 }
 
 @Composable
@@ -245,37 +246,52 @@ private fun HomeScreen(
     minutes: String,
     onStart: () -> Unit
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        Text("Hola. ¿Qué te viene bien hoy?", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
-        Text("Tu plan es una propuesta, no una obligación.", style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primary)) {
-            Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text("TU OBJETIVO", color = MaterialTheme.colorScheme.onPrimary, style = MaterialTheme.typography.labelMedium)
-                Text(goal, color = MaterialTheme.colorScheme.onPrimary, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-                Text("$experience · $days · $minutes", color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.88f))
-                Text("Ajustaremos la sesión al tiempo y a tu energía de hoy.", color = MaterialTheme.colorScheme.onPrimary)
+    Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text("TU ESPACIO DE ENTRENAMIENTO", style = MaterialTheme.typography.labelMedium, color = TempleTokens.action)
+            Text("¿Qué te viene bien hoy?", style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold)
+            Text("Tu plan es una propuesta, no una obligación.", style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        Card(
+            shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp, bottomEnd = 4.dp, bottomStart = 20.dp),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.28f))
+        ) {
+            Column(Modifier.fillMaxWidth().padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text("TU OBJETIVO ACTUAL", style = MaterialTheme.typography.labelMedium, color = TempleTokens.action)
+                Text(goal, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+                Text("$experience · $days · $minutes", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("Ajustaremos cada sesión al tiempo y a cómo te encuentres hoy.", style = MaterialTheme.typography.bodyMedium)
             }
         }
-        Text("¿Dónde vas a entrenar?", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            listOf("Casa", "Urbanización", "Vacaciones").forEach { place ->
-                FilterChip(selected = location == place, onClick = { onLocationChange(place) }, label = { Text(place) })
-            }
-        }
-        Card {
-            Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text("Tu siguiente paso", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                Text("Sesión adaptable de cuerpo completo", style = MaterialTheme.typography.titleLarge)
-                Text("La lista definitiva de ejercicios dependerá del equipamiento registrado en esta ubicación.")
-                Button(onClick = onStart, modifier = Modifier.fillMaxWidth().testTag("home_start_training")) {
-                    Text("Ver entrenamiento")
-                }
-                OutlinedButton(onClick = { onLocationChange("Vacaciones") }, modifier = Modifier.fillMaxWidth()) {
-                    Text("Estoy en otra ubicación")
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("¿Dónde vas a entrenar?", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                listOf("Casa", "Urbanización", "Vacaciones").forEach { place ->
+                    FilterChip(selected = location == place, onClick = { onLocationChange(place) }, label = { Text(place) })
                 }
             }
         }
-        Text("También puedes elegir una sesión corta o descansar. No tienes que recuperar entrenamientos pendientes.", style = MaterialTheme.typography.bodyMedium)
+        Card(
+            shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp, bottomEnd = 4.dp, bottomStart = 20.dp),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.30f))
+        ) {
+            Column(Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text("TU SIGUIENTE PASO", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+                Text("Sesión adaptable de cuerpo completo", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                Text("La propuesta tendrá en cuenta el equipamiento disponible en ${location.lowercase()}.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Button(
+                    onClick = onStart,
+                    colors = ButtonDefaults.buttonColors(containerColor = TempleTokens.action, contentColor = TempleTokens.onAction),
+                    shape = RoundedCornerShape(topStart = 12.dp, topEnd = 12.dp, bottomEnd = 4.dp, bottomStart = 12.dp),
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 60.dp).testTag("home_start_training")
+                ) {
+                    Text("VER MI ENTRENAMIENTO", fontWeight = FontWeight.Bold)
+                }
+                Text("También puedes elegir una sesión corta o descansar. No tienes que recuperar entrenamientos pendientes.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
     }
 }
 
