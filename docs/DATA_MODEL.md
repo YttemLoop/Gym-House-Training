@@ -1,25 +1,33 @@
 # Modelo de datos inicial
 
-Modelo conceptual sujeto a revisión antes de fijar Room.
+Modelo conceptual sujeto a revisión antes de fijar Room. Minimizar datos personales y separar autopercepción, observaciones y decisiones del motor.
 
-- UserProfile: id, alias opcional, experiencia, objetivos, disponibilidad.
-- GymLocation: id, nombre, tipo (home / residential / commercial / hotel / outdoor / other), notas, isActive, isTemporary, createdAt, archivedAt opcional.
-- EquipmentItem: id, gymLocationId, tipo, nombre, cantidad, configuración, cargas disponibles, incrementos, atributos y notas. Cada elemento pertenece a una ubicación concreta.
-- Exercise: id, nombre, descripción, músculos principales/secundarios, patrón, requisitos de equipamiento, instrucciones, respiración, errores, precauciones, dificultad y media opcional.
-- WorkoutPlan: id, nombre, calendario, objetivos, estado y reglas de adaptación a ubicaciones.
-- WorkoutSession: id, plan opcional, gymLocationId, inicio, fin, esfuerzo, notas y estado. La ubicación queda como referencia histórica aunque después se archive el gimnasio.
-- ExerciseSet: id, sesión, ejercicio, número, repeticiones, carga, unidad, esfuerzo y fecha.
-- DiscomfortEntry: id, sesión opcional, zona, momento, intensidad, descripción y fecha.
+- UserProfile: id, alias opcional, ageBand opcional o age opcional (no almacenar fecha de nacimiento por defecto), experienceLevel, selfRatedFitness, goals, availability, preferences, coachingStyle, createdAt, updatedAt.
+- ProfileHealthContext: profileId, discomfortNotes opcionales, knownRestrictions opcionales, professionalGuidance opcional, updatedAt. Datos mínimos y locales; no modelar diagnósticos ni inferir patologías.
+- RecoveryCheckIn: id, profileId, date, sleepSelfRating opcional, fatigueSelfRating opcional, stressSelfRating opcional, sorenessSelfRating opcional.
+- GymLocation: id, profileId, nombre, tipo (home / residential / commercial / hotel / outdoor / other), notas, isActive, isTemporary, createdAt, archivedAt opcional.
+- EquipmentItem: id, gymLocationId, tipo, nombre, cantidad, configuración, cargas disponibles, incrementos, atributos y notas.
+- Exercise: id, nombre, descripción, músculos principales/secundarios, patrón, requisitos de equipamiento, instrucciones, respiración, errores, precauciones, dificultad, nivel técnico y media opcional.
+- ExerciseVariant: id, baseExerciseId, nombre, patrón, requisitos, estabilidad requerida, rango, regresión/progresión y criterios de equivalencia.
+- TrainingTemplate: id, nombre, objetivo, experiencia sugerida, descripción y reglas iniciales. Una plantilla no fija capacidades por edad.
+- WorkoutPlan: id, profileId, templateId opcional, nombre, calendario, objetivos, estado, versión de reglas y fecha de revisión.
+- PlannedExercise: id, planId, exerciseVariantId, orden, series, rango de repeticiones, esfuerzo objetivo, descanso y reglas de sustitución.
+- WorkoutSession: id, profileId, planId opcional, gymLocationId, inicio, fin, esfuerzo, notas, estado y snapshot de contexto de plan/equipamiento relevante.
+- ExerciseSet: id, sesión, ejercicio/variante, número, repeticiones, carga, unidad, RIR/RPE y fecha.
+- DiscomfortEntry: id, perfil, sesión opcional, zona, momento, intensidad, descripción y fecha.
 
 ## Reglas del modelo
-- Un perfil puede tener muchas ubicaciones de entrenamiento.
-- Cada EquipmentItem pertenece a una sola GymLocation.
-- Una sesión registra la ubicación concreta en la que se realizó.
-- El historial no cambia si se modifica posteriormente el inventario.
+- En MVP, un perfil personal local puede ser suficiente; mantener IDs y relaciones compatibles con futura gestión explícita de varios perfiles sin asumir que una cuenta compartida de dispositivo sea segura.
+- No exigir fecha de nacimiento; preferir franja de edad o dato opcional.
+- Guardar de forma diferenciada lo declarado por el usuario y lo observado en sesiones.
+- Cada perfil puede tener muchas ubicaciones de entrenamiento; cada equipo pertenece a una ubicación.
+- Una sesión registra perfil, ubicación y contexto de programa concretos.
+- El historial no cambia si se modifica posteriormente el inventario o la plantilla.
 - Archivar una ubicación no elimina sesiones ni registros históricos.
-- Para mancuernas, almacenar pesos disponibles de forma explícita; no inferir que existe cualquier peso dentro del rango mínimo/máximo.
+- Para mancuernas ajustables, almacenar peso de barra/mango, discos por unidad, máximo permitido y combinaciones montables. No inferir cargas por un rango aproximado.
 - Distinguir pares de mancuernas de unidades individuales.
 - Usar IDs estables y unidades explícitas; no mezclar carga externa y peso corporal.
 - Permitir borrar datos; recoger solo lo necesario.
+- No almacenar diagnósticos ni derivar conclusiones médicas a partir de registros de molestias.
 
 Pendiente definir enumeraciones, relaciones, índices, migraciones y política de retención antes de implementar persistencia definitiva.
