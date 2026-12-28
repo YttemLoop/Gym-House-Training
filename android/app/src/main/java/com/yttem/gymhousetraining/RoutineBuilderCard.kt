@@ -18,6 +18,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
@@ -39,7 +40,8 @@ import androidx.compose.ui.unit.dp
 @Composable
 fun RoutineBuilderCard(viewModel: RoutineViewModel) {
     val persistedState by viewModel.uiState.collectAsStateWithLifecycle()
-    val routineId = remember { "routine-${UUID.randomUUID()}" }
+    var routineId by remember { mutableStateOf("routine-${UUID.randomUUID()}") }
+    var isEditingSavedRoutine by remember { mutableStateOf(false) }
     var routineName by remember { mutableStateOf("Mi rutina") }
     var mode by remember { mutableStateOf(RoutineMode.PERSONAL) }
     var fidelity by remember { mutableStateOf(RoutineFidelity.FAITHFUL) }
@@ -53,6 +55,21 @@ fun RoutineBuilderCard(viewModel: RoutineViewModel) {
     var entryError by remember { mutableStateOf<String?>(null) }
     val days = remember {
         mutableStateListOf(RoutineDay(id = "day-1", label = "Sesión A", exercises = emptyList()))
+    }
+
+    LaunchedEffect(persistedState.loadedVersion) {
+        val loaded = persistedState.loadedVersion ?: return@LaunchedEffect
+        routineId = loaded.routineId
+        routineName = persistedState.routines.firstOrNull { it.id == loaded.routineId }?.name ?: routineName
+        mode = loaded.mode
+        fidelity = loaded.fidelity
+        professionalSource = loaded.professionalSource.orEmpty()
+        days.clear()
+        days.addAll(loaded.days)
+        selectedDayIndex = 0
+        isEditingSavedRoutine = true
+        clearEditor()
+        viewModel.clearLoadedVersion()
     }
 
     fun clearEditor() {
@@ -331,7 +348,7 @@ fun RoutineBuilderCard(viewModel: RoutineViewModel) {
                 },
                 modifier = Modifier.fillMaxWidth().testTag("routine_save_draft"),
                 enabled = routineName.isNotBlank() && exerciseCount > 0 && editingExerciseId == null && !persistedState.isSaving
-            ) { Text("Guardar borrador") }
+            ) { Text(if (isEditingSavedRoutine) "Guardar nueva versión" else "Guardar borrador") }
             if (persistedState.isSaving) {
                 Text("Guardando rutina…", style = MaterialTheme.typography.bodySmall)
             }
@@ -343,13 +360,23 @@ fun RoutineBuilderCard(viewModel: RoutineViewModel) {
             }
             if (persistedState.routines.isNotEmpty()) {
                 Text("Rutinas guardadas", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                if (persistedState.isLoadingVersion) {
+                    Text("Cargando versión guardada…", style = MaterialTheme.typography.bodySmall)
+                }
                 persistedState.routines.forEach { routine ->
                     val savedSessionLabel = if (routine.sessionCount == 1) "sesión" else "sesiones"
                     val savedExerciseLabel = if (routine.exerciseCount == 1) "ejercicio" else "ejercicios"
-                    Text(
-                        "${routine.name} · v${routine.currentVersionNumber} · ${routine.sessionCount} $savedSessionLabel · ${routine.exerciseCount} $savedExerciseLabel",
-                        style = MaterialTheme.typography.bodySmall
-                    )
+                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text(
+                            "${routine.name} · v${routine.currentVersionNumber} · ${routine.sessionCount} $savedSessionLabel · ${routine.exerciseCount} $savedExerciseLabel",
+                            style = MaterialTheme.typography.bodySmall
+                        )
+                        OutlinedButton(
+                            onClick = { routine.currentVersionId?.let(viewModel::loadVersion) },
+                            enabled = routine.currentVersionId != null && !persistedState.isLoadingVersion,
+                            modifier = Modifier.fillMaxWidth().testTag("routine_load_${routine.id}")
+                        ) { Text("Cargar y editar") }
+                    }
                 }
             }
             Text(
