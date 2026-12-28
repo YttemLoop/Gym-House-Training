@@ -56,7 +56,7 @@ Estado: UI inicial y primer constructor de rutinas añadidos; build y pruebas CI
 ## Próxima iteración técnica
 1. Confirmar build y tests del workflow 52311850417 y de la ejecución que incluya el nuevo test UI.
 2. Persistir perfiles, rutinas y versiones con Room; definir migraciones y política de borrado.
-3. Completar editor: reordenar/eliminar/editar ejercicios, editar sesiones y validar campos.
+3. Completar editor: editar sesiones, validar campos en pruebas instrumentadas y añadir duplicado/archivo de rutinas.
 4. Implementar catálogo de ejercicios y preferencias.
 5. Conectar ubicaciones e inventario a la validación de compatibilidad.
 6. Implementar generador determinista de propuestas con explicación.
