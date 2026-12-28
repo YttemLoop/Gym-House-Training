@@ -2,7 +2,7 @@
 
 Fecha: 28-12-2026  
 Rama: `feature/compose-onboarding-home-shell`  
-Estado: UI inicial y primer dominio de rutinas añadidos; compilación y pruebas CI pendientes de superar.
+Estado: UI inicial y primer constructor de rutinas añadidos; build y pruebas CI pendientes de superar.
 
 ## Alcance implementado
 - Tema Material 3 inicial con paleta verde/neutral.
@@ -10,47 +10,53 @@ Estado: UI inicial y primer dominio de rutinas añadidos; compilación y pruebas
 - Las opciones son editables antes de completar; edad, molestias y recuperación no se exigen.
 - Navegación inferior: Inicio, Entrenar, Progreso y Perfil.
 - Inicio: resumen de objetivo/disponibilidad y selección visual de ubicación Casa / Urbanización / Vacaciones.
-- Entrenar: vista de sesión ilustrativa y tarjeta de temporizador.
+- Entrenar: vista de sesión ilustrativa, primer constructor de rutinas y tarjeta de temporizador.
 - Progreso: estado informativo sin métricas ficticias.
 - Perfil: resumen de las elecciones del onboarding.
-- Etiquetas de test para flujos críticos.
 - Nuevo dominio Kotlin puro para rutinas: modalidad personal/propuesta/profesional, versiones, sesiones, parámetros opcionales, restricciones y alternativas expresamente autorizadas.
-- Política inicial de ejecución: las rutinas personales/propuestas pueden ofrecer alternativas conocidas; las profesionales solo ofrecen alternativas expresamente autorizadas y nunca se reescriben silenciosamente. Conflictos con restricciones bloquean la ejecución propuesta.
+- Primer constructor Compose: crear un borrador, elegir modalidad, añadir sesiones, añadir ejercicios, indicar series/repeticiones/descanso y guardar snapshot de RoutineVersion en estado de pantalla.
+- La modalidad «Propuesta» se muestra como borrador manual en esta fase; el generador adaptativo real aún no está conectado.
+- La rutina profesional muestra controles de fidelidad y referencia opcional. La selección de alternativas autorizadas está advertida como pendiente de configuración por ejercicio.
+- Política de dominio: las rutinas personales/propuestas pueden ofrecer alternativas conocidas; las profesionales solo ofrecen alternativas expresamente autorizadas y nunca se reescriben silenciosamente. Conflictos con restricciones bloquean la ejecución propuesta.
 - Tests unitarios añadidos para fidelidad profesional, alternativas autorizadas, conflicto con restricciones y parámetros desconocidos.
+- Prueba instrumentada añadida para crear y guardar un borrador personal.
 
 ## Decisiones de implementación
-- Mantener esta primera iteración en un único módulo y archivo para validar flujo y estructura antes de extraer paquetes.
+- Mantener esta primera iteración en un único módulo Android y componentes Compose separados para validar flujo antes de introducir más capas.
 - Usar Material 3 estándar; no incorporar bibliotecas externas ni recursos gráficos todavía.
-- Los datos del onboarding viven solo en estado Compose en memoria. No hay Room/DataStore en esta iteración.
+- Los datos del onboarding y los borradores de rutina viven solo en estado Compose en memoria. No hay Room/DataStore en esta iteración.
 - Las ubicaciones son opciones de demostración, no entidades persistidas ni inventarios reales.
-- No se incluyen aún catálogo real, editor Compose de rutinas, cargas recomendadas, series ejecutables ni sesión de entrenamiento completa.
+- No se incluyen aún catálogo real, edición/eliminación/reordenación de ejercicios, cargas, progresión, generador adaptativo ni sesión de entrenamiento completa.
 - Motor del temporizador implementado en Kotlin puro con reloj monotónico inyectable, estados IDLE/RUNNING/PAUSED/COMPLETED/OVERTIME/INTERRUPTED, precedencia de ajustes, pausa/reanudación, ampliación y posposición del aviso.
-- Tarjeta de temporizador conectada a Entrenar: iniciar 90 s, pausar, reanudar, añadir 30 s, posponer aviso y finalizar.
 - El temporizador no avanza automáticamente a la siguiente serie.
 
 ## Limitaciones conocidas
-- Al cerrar el proceso, se pierde el estado del onboarding.
+- Al cerrar el proceso, se pierde el estado del onboarding y los borradores.
 - No existe edición persistente del perfil.
 - El selector de ubicación solo cambia el contexto visible; no filtra ejercicios todavía.
 - No hay pantalla de inventario ni catálogo.
-- El dominio de rutinas aún no está conectado a pantallas ni persistencia Room.
+- El constructor no persiste, no valida equivalencias de ejercicios y aún no registra alternativas profesionales por ejercicio.
+- No hay control de versiones editable ni historial de cambios persistido.
 - El temporizador no conserva el estado tras destrucción del proceso y todavía no envía notificaciones, sonido ni vibración.
 - No existe todavía motor de planificación ni prescripción de cargas.
-- Las pruebas unitarias e instrumentadas están añadidas, pero no se han ejecutado correctamente todavía.
+- Las pruebas instrumentadas y unitarias están añadidas, pero no se han ejecutado correctamente todavía.
 
 ## Pruebas añadidas
 - Unit tests del motor: precedencia de ajustes, pausa/reanudación, extensión, finalización sin avance automático, tiempo excedido, posposición, extensión tras cero y temporizador desactivado.
+- Tests de RoutinePolicy: no sustituir automáticamente en rutina profesional, filtrar alternativas explícitamente autorizadas, permitir alternativas conocidas en rutina personal, bloquear conflicto con restricciones y conservar parámetros vacíos.
 - Prueba Compose para iniciar y ampliar temporizador.
-- Tests de RoutinePolicy: no sustituir automáticamente en rutina profesional, filtrar alternativas explícitamente autorizadas, permitir alternativas conocidas en rutina personal, bloquear conflicto de restricción y conservar parámetros vacíos.
+- Prueba Compose ROUT-UI-01 para crear y guardar un borrador personal desde Entrenar.
 - Primera ejecución CI (run 52306595681): falló en `:app:checkDebugAarMetadata` porque faltaba `android.useAndroidX=true`; las pruebas instrumentadas quedaron omitidas.
-- Corrección de configuración ubicada en `android/gradle.properties` (commit `2b41672`); archivo raíz mal ubicado eliminado en `42b523e`.
-- Nueva ejecución asociada al commit de tests: run `52308618277`, estado **queued** al registrar esta actualización. No declarar ningún test como Pass hasta recibir evidencia.
+- Run 52308618277: cancelado antes de concluir.
+- Run 52308712159: fallo; revisar logs para determinar causa exacta.
+- Run 52311850417: CI ejecutándose al registrar esta actualización. Incluye la primera versión del constructor y la política de artefactos APK de retención corta. No declarar ningún test como Pass hasta recibir evidencia.
 
 ## Próxima iteración técnica
-1. Confirmar build y tests del workflow 52308618277.
-2. Conectar el dominio de rutinas a un editor Compose de tres modalidades.
-3. Definir persistencia Room y migraciones para rutinas/versiones.
+1. Confirmar build y tests del workflow 52311850417 y de la ejecución que incluya el nuevo test UI.
+2. Persistir perfiles, rutinas y versiones con Room; definir migraciones y política de borrado.
+3. Completar editor: reordenar/eliminar/editar ejercicios, editar sesiones y validar campos.
 4. Implementar catálogo de ejercicios y preferencias.
 5. Conectar ubicaciones e inventario a la validación de compatibilidad.
-6. Implementar sesión guiada e historial con snapshot de versión.
-7. Completar temporizador: preferencias globales/por plan/por ejercicio/puntuales, persistencia, recuperación y avisos.
+6. Implementar generador determinista de propuestas con explicación.
+7. Implementar sesión guiada e historial con snapshot de versión.
+8. Completar temporizador: preferencias globales/por plan/por ejercicio/puntuales, persistencia, recuperación y avisos.
