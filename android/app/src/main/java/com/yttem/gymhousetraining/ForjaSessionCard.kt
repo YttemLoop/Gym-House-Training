@@ -1,18 +1,27 @@
 package com.yttem.gymhousetraining
 
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -20,14 +29,23 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+
+private val ForjaShape = RoundedCornerShape(
+    topStart = 20.dp,
+    topEnd = 20.dp,
+    bottomEnd = 4.dp,
+    bottomStart = 20.dp
+)
 
 @Composable
 fun ForjaSessionCard(viewModel: WorkoutSessionViewModel, currentLocation: String) {
@@ -43,133 +61,163 @@ fun ForjaSessionCard(viewModel: WorkoutSessionViewModel, currentLocation: String
     var editingSetId by remember { mutableStateOf<String?>(null) }
 
     LaunchedEffect(Unit) { viewModel.startOrResume(currentLocation) }
-
     LaunchedEffect(exercise?.exerciseNameSnapshot) {
         exercise?.exerciseNameSnapshot?.let { exerciseName = it }
     }
-
-    val load = loadText.replace(',', '.').toDoubleOrNull()
-    val reps = repsText.toIntOrNull()
-
-    LaunchedEffect(uiState.isSavingSet, uiState.error, completedSets, editingSetId) {
-        val editedId = editingSetId
-        if (
-            editedId != null &&
-            !uiState.isSavingSet &&
-            uiState.error == null &&
-            completedSets.any { it.id == editedId && it.loadValue == load && it.repetitions == reps }
-        ) {
+    LaunchedEffect(uiState.lastSavedSetId) {
+        if (uiState.lastSavedSetId != null && uiState.lastSavedSetId == editingSetId) {
             editingSetId = null
         }
     }
 
+    val load = loadText.replace(',', '.').toDoubleOrNull()
+    val reps = repsText.toIntOrNull()
     val isPaused = session?.session?.status == "PAUSED"
-    val canRegister = !uiState.isLoading && !uiState.isSavingSet && session != null && !isPaused &&
-        exerciseName.isNotBlank() && load != null && load.isFinite() && load >= 0.0 &&
-        reps != null && reps in 1..999
+    val isFinished = session?.session?.status == "FINISHED"
+    val canRegister = !uiState.isLoading && !uiState.isSavingSet && session != null &&
+        !isPaused && !isFinished && exerciseName.isNotBlank() &&
+        load != null && load.isFinite() && load >= 0.0 && reps != null && reps in 1..999
 
-    Card(modifier = Modifier.fillMaxWidth()) {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        shape = ForjaShape,
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.34f))
+    ) {
         Column(
             modifier = Modifier.fillMaxWidth().padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+            verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                Text(
-                    "FORJA · SESIÓN LIBRE",
-                    style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.primary,
-                    fontWeight = FontWeight.Bold
-                )
-                Text(
-                    when (session?.session?.status) {
+                Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                    Text("FORJA", style = MaterialTheme.typography.labelLarge, color = TempleTokens.action)
+                    Text("SESIÓN DE ENTRENAMIENTO", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                SessionStatusChip(
+                    label = when (session?.session?.status) {
                         "PAUSED" -> "PAUSADA"
                         "FINISHED" -> "FINALIZADA"
                         "INTERRUPTED" -> "INTERRUMPIDA"
-                        null -> if (uiState.isLoading) "CARGANDO" else "SIN SESIÓN"
+                        null -> if (uiState.isLoading) "RECUPERANDO" else "SIN SESIÓN"
                         else -> "EN CURSO"
                     },
-                    style = MaterialTheme.typography.labelSmall,
-                    color = if (isPaused) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.primary,
-                    fontWeight = FontWeight.Bold
+                    paused = isPaused,
+                    finished = isFinished
                 )
             }
-            Text(
-                "Ubicación de esta sesión: ${session?.session?.locationName ?: currentLocation}. Los registros se guardan en este dispositivo.",
-                style = MaterialTheme.typography.bodyMedium
-            )
+
+            Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Box(modifier = Modifier.size(7.dp).background(TempleTokens.action, RoundedCornerShape(50)))
+                Spacer(Modifier.width(8.dp))
+                Text("ENTRENANDO EN", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Spacer(Modifier.width(6.dp))
+                Text(session?.session?.locationName ?: currentLocation, style = MaterialTheme.typography.labelLarge)
+                Spacer(Modifier.weight(1f))
+                Text("LOCAL · PRIVADO", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
 
             if (uiState.isLoading) {
-                Text("Recuperando tu sesión…", style = MaterialTheme.typography.bodyMedium)
+                Text("Recuperando tu sesión…", color = MaterialTheme.colorScheme.onSurfaceVariant)
             } else if (session == null) {
-                Text(
-                    uiState.error ?: "No se ha podido abrir una sesión.",
-                    color = MaterialTheme.colorScheme.error
-                )
+                Text(uiState.error ?: "No se ha podido abrir una sesión.", color = MaterialTheme.colorScheme.error)
             } else {
-                OutlinedTextField(
-                    value = exerciseName,
-                    onValueChange = { exerciseName = it; inputError = null },
-                    label = { Text("Ejercicio") },
-                    placeholder = { Text("Escribe el ejercicio") },
-                    singleLine = true,
-                    enabled = completedSets.isEmpty(),
-                    modifier = Modifier.fillMaxWidth().testTag("forja_exercise_name")
-                )
-
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ) {
-                    Text(
-                        if (editingSetId == null) "Serie ${completedSets.size + 1}" else "Editar serie",
-                        style = MaterialTheme.typography.headlineSmall,
-                        fontWeight = FontWeight.Bold
-                    )
-                    Text(
-                        "${completedSets.size} guardadas",
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("EJERCICIO ACTUAL", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    OutlinedTextField(
+                        value = exerciseName,
+                        onValueChange = { exerciseName = it; inputError = null },
+                        placeholder = { Text("Ej. Press de suelo con mancuernas") },
+                        singleLine = true,
+                        enabled = completedSets.isEmpty() && !isFinished,
+                        textStyle = MaterialTheme.typography.titleMedium,
+                        modifier = Modifier.fillMaxWidth().testTag("forja_exercise_name"),
+                        shape = RoundedCornerShape(12.dp)
                     )
                 }
 
-                Text("Peso · kg", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
-                StepperEditor(
-                    value = loadText,
-                    onValueChange = { loadText = it; inputError = null },
-                    decrementLabel = "Reducir peso",
-                    incrementLabel = "Aumentar peso",
-                    decrement = {
-                        val current = loadText.replace(',', '.').toDoubleOrNull() ?: 0.0
-                        loadText = (current - 0.5).coerceAtLeast(0.0).formatLoad()
-                    },
-                    increment = {
-                        val current = loadText.replace(',', '.').toDoubleOrNull() ?: 0.0
-                        loadText = (current + 0.5).formatLoad()
-                    },
-                    keyboardType = KeyboardType.Decimal,
-                    testTag = "forja_load"
-                )
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = ForjaShape,
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.24f))
+                ) {
+                    Column(modifier = Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween
+                        ) {
+                            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                Text(
+                                    if (editingSetId == null) "SERIE \${String.format("%02d", completedSets.size + 1)}" else "EDITANDO SERIE",
+                                    style = MaterialTheme.typography.labelLarge,
+                                    color = TempleTokens.action
+                                )
+                                Text(
+                                    if (editingSetId == null) "Prepara el siguiente registro" else "Los demás registros no cambiarán",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                            Text(
+                                "\${completedSets.size} REGISTRADAS",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
 
-                Text("Repeticiones", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
-                StepperEditor(
-                    value = repsText,
-                    onValueChange = { repsText = it; inputError = null },
-                    decrementLabel = "Reducir repeticiones",
-                    incrementLabel = "Aumentar repeticiones",
-                    decrement = {
-                        val current = repsText.toIntOrNull() ?: 1
-                        repsText = (current - 1).coerceAtLeast(1).toString()
-                    },
-                    increment = {
-                        val current = repsText.toIntOrNull() ?: 0
-                        repsText = (current + 1).coerceAtMost(999).toString()
-                    },
-                    keyboardType = KeyboardType.Number,
-                    testTag = "forja_reps"
-                )
+                        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                            StepperEditor(
+                                value = loadText,
+                                onValueChange = { loadText = it; inputError = null },
+                                label = "CARGA",
+                                unit = "kg",
+                                decrementLabel = "Reducir peso",
+                                incrementLabel = "Aumentar peso",
+                                decrement = {
+                                    val current = loadText.replace(',', '.').toDoubleOrNull() ?: 0.0
+                                    loadText = (current - 0.5).coerceAtLeast(0.0).formatLoad()
+                                },
+                                increment = {
+                                    val current = loadText.replace(',', '.').toDoubleOrNull() ?: 0.0
+                                    loadText = (current + 0.5).formatLoad()
+                                },
+                                keyboardType = KeyboardType.Decimal,
+                                testTag = "forja_load",
+                                modifier = Modifier.weight(1f)
+                            )
+                            StepperEditor(
+                                value = repsText,
+                                onValueChange = { repsText = it; inputError = null },
+                                label = "REPETICIONES",
+                                unit = "reps",
+                                decrementLabel = "Reducir repeticiones",
+                                incrementLabel = "Aumentar repeticiones",
+                                decrement = {
+                                    val current = repsText.toIntOrNull() ?: 1
+                                    repsText = (current - 1).coerceAtLeast(1).toString()
+                                },
+                                increment = {
+                                    val current = repsText.toIntOrNull() ?: 0
+                                    repsText = (current + 1).coerceAtMost(999).toString()
+                                },
+                                keyboardType = KeyboardType.Number,
+                                testTag = "forja_reps",
+                                modifier = Modifier.weight(1f)
+                            )
+                        }
+
+                        Text(
+                            "Toca la cifra para escribirla. Usa − y + para ajustar en pasos pequeños.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
 
                 inputError?.let { Text(it, color = MaterialTheme.colorScheme.error) }
                 uiState.error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
@@ -189,9 +237,24 @@ fun ForjaSessionCard(viewModel: WorkoutSessionViewModel, currentLocation: String
                         }
                     },
                     enabled = canRegister,
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp).testTag("forja_register_set")
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = TempleTokens.action,
+                        contentColor = TempleTokens.onAction,
+                        disabledContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+                        disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant
+                    ),
+                    shape = RoundedCornerShape(topStart = 12.dp, topEnd = 12.dp, bottomEnd = 4.dp, bottomStart = 12.dp),
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 68.dp).testTag("forja_register_set")
                 ) {
-                    Text(if (uiState.isSavingSet) "Guardando…" else if (editingSetId == null) "Registrar serie" else "Guardar cambios")
+                    Text(
+                        when {
+                            uiState.isSavingSet -> "GUARDANDO…"
+                            editingSetId != null -> "GUARDAR CAMBIOS"
+                            else -> "REGISTRAR SERIE"
+                        },
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold
+                    )
                 }
 
                 if (isPaused) {
@@ -199,7 +262,7 @@ fun ForjaSessionCard(viewModel: WorkoutSessionViewModel, currentLocation: String
                         onClick = viewModel::resumeSession,
                         modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).testTag("forja_resume_session")
                     ) { Text("Reanudar sesión") }
-                } else {
+                } else if (!isFinished) {
                     OutlinedButton(
                         onClick = viewModel::pauseSession,
                         modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).testTag("forja_pause_session")
@@ -207,55 +270,75 @@ fun ForjaSessionCard(viewModel: WorkoutSessionViewModel, currentLocation: String
                 }
 
                 if (completedSets.isNotEmpty()) {
-                    Text(
-                        "SERIES REGISTRADAS",
-                        style = MaterialTheme.typography.labelLarge,
-                        color = MaterialTheme.colorScheme.primary,
-                        fontWeight = FontWeight.Bold
-                    )
-                    completedSets.forEachIndexed { index, set ->
-                        Card(
-                            colors = CardDefaults.cardColors(
-                                containerColor = MaterialTheme.colorScheme.surfaceVariant
-                            )
+                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween
                         ) {
-                            Row(
-                                modifier = Modifier.fillMaxWidth().padding(12.dp),
-                                horizontalArrangement = Arrangement.spacedBy(10.dp)
+                            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                Text("YUNQUE", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+                                Text("SERIES REGISTRADAS", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            }
+                            Text(
+                                "\${completedSets.size} \${if (completedSets.size == 1) "serie" else "series"}",
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                        completedSets.forEachIndexed { index, set ->
+                            Card(
+                                modifier = Modifier.fillMaxWidth(),
+                                shape = RoundedCornerShape(12.dp),
+                                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.18f))
                             ) {
-                                Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                                    Text("SERIE ${index + 1}", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                    Text(
-                                        "${set.repetitions} reps · ${set.loadValue.formatLoad()} kg",
-                                        style = MaterialTheme.typography.titleMedium,
-                                        fontWeight = FontWeight.Bold
-                                    )
+                                Row(
+                                    modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                                ) {
+                                    Text(String.format("%02d", index + 1), style = MaterialTheme.typography.titleMedium, color = TempleTokens.action, fontWeight = FontWeight.Bold)
+                                    Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                        Text("\${set.loadValue.formatLoad()} kg", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                                        Text("\${set.repetitions} repeticiones", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                    }
+                                    OutlinedButton(
+                                        onClick = {
+                                            editingSetId = set.id
+                                            loadText = set.loadValue.formatLoad()
+                                            repsText = set.repetitions.toString()
+                                            inputError = null
+                                        },
+                                        modifier = Modifier.heightIn(min = 48.dp).testTag("forja_edit_set_\${index + 1}"),
+                                        shape = RoundedCornerShape(8.dp)
+                                    ) { Text("Editar") }
                                 }
-                                OutlinedButton(
-                                    onClick = {
-                                        editingSetId = set.id
-                                        loadText = set.loadValue.formatLoad()
-                                        repsText = set.repetitions.toString()
-                                        inputError = null
-                                    },
-                                    modifier = Modifier.heightIn(min = 48.dp).testTag("forja_edit_set_${index + 1}")
-                                ) { Text("Editar") }
                             }
                         }
+                        OutlinedButton(
+                            onClick = {
+                                completedSets.lastOrNull()?.let { viewModel.deleteSet(it.id) }
+                                if (editingSetId == completedSets.lastOrNull()?.id) editingSetId = null
+                            },
+                            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("forja_undo_set")
+                        ) { Text("Deshacer última serie") }
                     }
-                    OutlinedButton(
-                        onClick = {
-                            completedSets.lastOrNull()?.let { viewModel.deleteSet(it.id) }
-                            editingSetId = null
-                        },
-                        modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).testTag("forja_undo_set")
-                    ) { Text("Deshacer última serie") }
                 } else {
-                    Text(
-                        "Aún no hay series. Cuando registres la primera, el ejercicio quedará asociado a esta sesión.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
+                    Surface(
+                        modifier = Modifier.fillMaxWidth(),
+                        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f),
+                        shape = RoundedCornerShape(12.dp)
+                    ) {
+                        Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Text("AÚN NO HAY REGISTROS", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+                            Text(
+                                "La primera serie fijará el ejercicio a esta sesión. Después podrás editar cada registro sin alterar los demás.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
                 }
             }
         }
@@ -263,39 +346,62 @@ fun ForjaSessionCard(viewModel: WorkoutSessionViewModel, currentLocation: String
 }
 
 @Composable
+private fun SessionStatusChip(label: String, paused: Boolean, finished: Boolean) {
+    val color = when {
+        finished -> TempleTokens.success
+        paused -> TempleTokens.straw
+        else -> TempleTokens.success
+    }
+    Surface(
+        color = color.copy(alpha = 0.14f),
+        contentColor = color,
+        shape = RoundedCornerShape(50),
+        border = BorderStroke(1.dp, color.copy(alpha = 0.42f))
+    ) {
+        Text(label, modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp), style = MaterialTheme.typography.labelSmall)
+    }
+}
+
+@Composable
 private fun StepperEditor(
     value: String,
     onValueChange: (String) -> Unit,
+    label: String,
+    unit: String,
     decrementLabel: String,
     incrementLabel: String,
     decrement: () -> Unit,
     increment: () -> Unit,
     keyboardType: KeyboardType,
-    testTag: String
+    testTag: String,
+    modifier: Modifier = Modifier
 ) {
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
-        OutlinedButton(
-            onClick = decrement,
-            modifier = Modifier.weight(1f).heightIn(min = 64.dp)
-                .semantics { contentDescription = decrementLabel }
-                .testTag("${testTag}_minus")
-        ) { Text("−", style = MaterialTheme.typography.headlineMedium) }
+    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(label, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         OutlinedTextField(
             value = value,
             onValueChange = onValueChange,
+            textStyle = MaterialTheme.typography.headlineSmall.copy(textAlign = TextAlign.Center),
             keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
             singleLine = true,
-            modifier = Modifier.weight(2f).heightIn(min = 64.dp).testTag("${testTag}_input")
+            modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp).testTag("\${testTag}_input"),
+            shape = RoundedCornerShape(10.dp)
         )
-        OutlinedButton(
-            onClick = increment,
-            modifier = Modifier.weight(1f).heightIn(min = 64.dp)
-                .semantics { contentDescription = incrementLabel }
-                .testTag("${testTag}_plus")
-        ) { Text("+", style = MaterialTheme.typography.headlineMedium) }
+        Text(unit, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            OutlinedButton(
+                onClick = decrement,
+                modifier = Modifier.weight(1f).heightIn(min = 48.dp).semantics { contentDescription = decrementLabel }.testTag("\${testTag}_minus"),
+                shape = RoundedCornerShape(8.dp),
+                contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)
+            ) { Text("−", style = MaterialTheme.typography.titleLarge) }
+            OutlinedButton(
+                onClick = increment,
+                modifier = Modifier.weight(1f).heightIn(min = 48.dp).semantics { contentDescription = incrementLabel }.testTag("\${testTag}_plus"),
+                shape = RoundedCornerShape(8.dp),
+                contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)
+            ) { Text("+", style = MaterialTheme.typography.titleLarge) }
+        }
     }
 }
 
