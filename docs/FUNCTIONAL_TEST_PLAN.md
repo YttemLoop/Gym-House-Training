@@ -114,6 +114,8 @@ Estados distintos: Diseñado (requisito documentado), Implementado (código), Co
 - A11Y-04 P1: controles táctiles cómodos y separados.
 - A11Y-05 P1: estados no dependen solo del color.
 
+- ROUT-22 P0: cargar desde UI una rutina guardada, editar un ejercicio y guardar. Esperado: se crea la versión siguiente y la versión anterior permanece disponible sin cambios. Test instrumentado añadido; pendiente de CI.
+
 ## 3. Automatización requerida
 Unitarias de dominio: selección de plan, precedencia de descansos, cálculo monotónico, transiciones de temporizador, combinaciones de discos, progresión, bloqueos de seguridad, sesiones cortas, versionado inmutable, validación de modo de fidelidad y límites de adaptación.
 Persistencia: DAO CRUD, migraciones Room, borrado y snapshot histórico.
