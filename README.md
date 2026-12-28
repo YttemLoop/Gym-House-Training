@@ -8,6 +8,12 @@ La aplicación permitirá configurar varios gimnasios o ubicaciones de entrenami
 
 Consulta [Gimnasios y equipamiento](docs/GYMS_AND_EQUIPMENT.md).
 
+## Plan de entrenamiento
+
+El diseño contempla rutinas de cuerpo completo, ciclos flexibles, progresión basada en rendimiento y recuperación, sesiones cortas y días de recuperación/descanso.
+
+Consulta [Diseño de ejercicios, rutinas y progresión](docs/PROGRAMMING_AND_EXERCISE_LIBRARY.md).
+
 ## Documentación
 - [Visión](docs/VISION.md)
 - [Especificación funcional](docs/FUNCTIONAL_SPEC.md)
