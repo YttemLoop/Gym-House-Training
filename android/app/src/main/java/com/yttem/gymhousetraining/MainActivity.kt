@@ -5,6 +5,8 @@ import android.os.SystemClock
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.lifecycle.ViewModelProvider
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -280,8 +282,18 @@ private fun HomeScreen(
 @Composable
 private fun TrainingScreen(location: String, routineViewModel: RoutineViewModel, workoutSessionViewModel: WorkoutSessionViewModel) {
     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        Text("Entrenar", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
-        Text("Ubicación activa: $location", color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold)
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = androidx.compose.ui.Alignment.Bottom
+        ) {
+            Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                Text("FORJA", style = MaterialTheme.typography.labelLarge, color = TempleTokens.action)
+                Text("Tu sesión", style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold)
+            }
+            Text(location.uppercase(), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        Text("Entrena con intención. Ajusta cada serie a cómo te encuentras hoy.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         ForjaSessionCard(workoutSessionViewModel, location)
         RestTimerCard()
         RoutineBuilderCard(routineViewModel)
@@ -308,10 +320,34 @@ private fun RestTimerCard() {
     } else timerSnapshot.remainingSeconds
     val timeLabel = "%02d:%02d".format(shownSeconds / 60, shownSeconds % 60)
 
-    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)) {
+    Card(
+        shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp, bottomEnd = 4.dp, bottomStart = 20.dp),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.30f)),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
+    ) {
         Column(Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Text("DESCANSO", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
-            Text(timeLabel, style = MaterialTheme.typography.displayMedium, fontWeight = FontWeight.Bold, modifier = Modifier.testTag("rest_timer_value"))
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
+            ) {
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text("TEMPLE · RECUPERACIÓN", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+                    Text("Descanso", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                }
+                Text(
+                    when (timerSnapshot.status) {
+                        RestTimerStatus.RUNNING -> "EN MARCHA"
+                        RestTimerStatus.PAUSED -> "PAUSADO"
+                        RestTimerStatus.COMPLETED, RestTimerStatus.OVERTIME -> "COMPLETADO"
+                        RestTimerStatus.INTERRUPTED -> "INTERRUMPIDO"
+                        RestTimerStatus.IDLE -> "PREPARADO"
+                    },
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            Text(timeLabel, style = MaterialTheme.typography.displayLarge, color = TempleTokens.blue, fontWeight = FontWeight.Bold, modifier = Modifier.testTag("rest_timer_value"))
             when (timerSnapshot.status) {
                 RestTimerStatus.IDLE -> Text("Elige cuándo empezar a descansar.")
                 RestTimerStatus.RUNNING -> Text("Descansa el tiempo que necesites.")
@@ -368,7 +404,7 @@ private fun RestTimerCard() {
                 }
             }
             Text(
-                "El temporizador nunca inicia la siguiente serie por su cuenta. En esta iteración, el estado no se conserva si Android destruye el proceso; la persistencia y los avisos externos quedan para la siguiente fase.",
+                "El descanso se adapta a ti. El temporizador nunca inicia la siguiente serie por su cuenta.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
