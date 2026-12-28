@@ -44,8 +44,12 @@ class ForjaSessionCardTest {
         database.close()
     }
 
-    private fun showForja() {
-        composeRule.setContent { ForjaSessionCard(viewModel, "Casa") }
+    private fun showForja(darkTheme: Boolean = true) {
+        composeRule.setContent {
+            TempleTheme(darkTheme = darkTheme) {
+                ForjaSessionCard(viewModel, "Casa")
+            }
+        }
         composeRule.waitUntil(timeoutMillis = 5_000) {
             viewModel.uiState.value.session != null
         }
@@ -123,6 +127,13 @@ class ForjaSessionCardTest {
         composeRule.onNodeWithText("EJERCICIO ACTUAL").assertIsDisplayed()
         composeRule.onNodeWithText("CARGA").assertIsDisplayed()
         composeRule.onNodeWithText("REPETICIONES").assertIsDisplayed()
+        composeRule.onNodeWithText("REGISTRAR SERIE").assertIsDisplayed()
+    }
+
+    @Test
+    fun forjaRendersInLightTheme() {
+        showForja(darkTheme = false)
+        composeRule.onNodeWithText("FORJA").assertIsDisplayed()
         composeRule.onNodeWithText("REGISTRAR SERIE").assertIsDisplayed()
     }
 
