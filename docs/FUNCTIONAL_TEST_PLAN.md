@@ -1,9 +1,9 @@
 # Plan de pruebas funcionales y criterios de aceptación
 
-Versión 1.0 · 28-12-2026 · Todos los casos comienzan como Pendiente. No declarar pruebas ejecutadas sin evidencia.
+Versión 1.1 · 28-12-2026 · Todos los casos comienzan como Pendiente. No declarar pruebas ejecutadas sin evidencia.
 
 ## 1. Convenciones y Definition of Done
-IDs estables: ONB, PRO, LOC, EQP, PLAN, SES, TMR, SAFE, HIS, PRV, A11Y. Prioridad P0 bloquea uso seguro/flujo principal; P1 importante; P2 mejora. Registrar versión, dispositivo/Android, datos de prueba, pasos, resultado esperado/real, evidencia y defecto. Resultado: Pass / Fail / Blocked / Not run. Un P0 fallido impide declarar listo el MVP.
+IDs estables: ONB, PRO, LOC, EQP, ROUT, PLAN, SES, TMR, SAFE, HIS, PRV, A11Y. Prioridad P0 bloquea uso seguro/flujo principal; P1 importante; P2 mejora. Registrar versión, dispositivo/Android, datos de prueba, pasos, resultado esperado/real, evidencia y defecto. Resultado: Pass / Fail / Blocked / Not run. Un P0 fallido impide declarar listo el MVP.
 Estados distintos: Diseñado (requisito documentado), Implementado (código), Compilado (build correcto), Probado (casos ejecutados con evidencia), Publicado (artefacto disponible).
 
 ## 2. Casos de prueba
@@ -20,6 +20,21 @@ Estados distintos: Diseñado (requisito documentado), Implementado (código), Co
 - PRO-03 P1: reducir minutos disponibles. Esperado: ofrece reducción de ejercicios/series; no recorta descansos por defecto.
 - PRO-04 P2: cambiar nivel de guía. Esperado: cambia explicaciones, no reglas.
 - PRO-05 P1: cambiar kg/lb y volver. Esperado: misma carga física, sin redondeo silencioso.
+
+### Rutinas y preferencias
+- ROUT-01 P0: crear rutina personal desde cero con dos sesiones y ejercicios ordenados. Esperado: borrador guardado y editable.
+- ROUT-02 P1: añadir, mover, duplicar y eliminar ejercicio. Esperado: orden estable y sin pérdida de otros parámetros.
+- ROUT-03 P1: marcar favoritos y ejercicios evitados. Esperado: propuestas personales respetan preferencias cuando hay alternativa válida.
+- ROUT-04 P1: no existe alternativa compatible con preferencia. Esperado: explicar conflicto; no inventar ejercicio.
+- ROUT-05 P0: generar propuesta de app. Esperado: explicar criterios y permitir aceptar, editar o rechazar antes de activar.
+- ROUT-06 P0: registrar rutina profesional fiel. Esperado: conserva ejercicios y parámetros exactos; valores desconocidos siguen vacíos.
+- ROUT-07 P0: falta equipo en rutina profesional. Esperado: no sustituye; pausa/omite elemento y recomienda consultar profesional.
+- ROUT-08 P0: molestia o restricción entra en conflicto con rutina profesional. Esperado: bloquea propuesta de ejecución conflictiva, no reescribe prescripción.
+- ROUT-09 P0: modo de adaptación logística. Esperado: solo aplica alternativas expresamente autorizadas.
+- ROUT-10 P0: editar rutina ya utilizada. Esperado: nueva versión; sesión antigua conserva snapshot original.
+- ROUT-11 P1: archivar/duplicar rutina. Esperado: historial intacto y nueva identidad al duplicar.
+- ROUT-12 P1: modificar rutina profesional. Esperado: muestra advertencia, registra autoría/fecha y diferencia edición de prescripción original.
+- ROUT-13 P1: rutina personal y profesional coexisten. Esperado: selector claro; no se mezclan modalidades ni permisos.
 
 ### Ubicaciones/equipamiento
 - LOC-01 P0: crear casa, urbanización y vacaciones. Esperado: tres ubicaciones independientes.
@@ -92,12 +107,12 @@ Estados distintos: Diseñado (requisito documentado), Implementado (código), Co
 - A11Y-05 P1: estados no dependen solo del color.
 
 ## 3. Automatización requerida
-Unitarias de dominio: selección de plan, precedencia de descansos, cálculo monotónico, transiciones de temporizador, combinaciones de discos, progresión, bloqueos de seguridad, sesiones cortas y replanificación.
+Unitarias de dominio: selección de plan, precedencia de descansos, cálculo monotónico, transiciones de temporizador, combinaciones de discos, progresión, bloqueos de seguridad, sesiones cortas, versionado inmutable, validación de modo de fidelidad y límites de adaptación.
 Persistencia: DAO CRUD, migraciones Room, borrado y snapshot histórico.
-UI/instrumentadas: onboarding, elegir ubicación, iniciar sesión, guardar serie, extender descanso, volver de segundo plano, finalizar e historial; permisos concedidos/denegados; recreación Activity y proceso interrumpido; accesibilidad automatizada más revisión TalkBack.
+UI/instrumentadas: onboarding, crear/editar rutina, añadir ejercicio, configurar preferencias, registrar rutina profesional, confirmar adaptación autorizada, detectar conflicto por equipo, iniciar sesión, guardar serie, extender descanso, volver de segundo plano, finalizar e historial; permisos concedidos/denegados; recreación Activity y proceso interrumpido; accesibilidad automatizada más revisión TalkBack.
 
 ## 4. Fixtures sintéticos
-Perfiles principiante sin edad (2 días/30 min), intermedio con semana variable (3/45), avanzado (4/60); casa con mancuernas ajustables y discos enumerados; urbanización con mancuernas, banco y espaldera; hotel solo suelo/peso corporal; estados de recuperación buena, fatiga alta, dolor nuevo y restricción profesional. No usar datos reales de salud.
+Perfiles principiante sin edad (2 días/30 min), intermedio con semana variable (3/45), avanzado (4/60); casa con mancuernas ajustables y discos enumerados; urbanización con mancuernas, banco y espaldera; hotel solo suelo/peso corporal; estados de recuperación buena, fatiga alta, dolor nuevo y restricción profesional. Rutinas de prueba: personal con sesiones A/B, propuesta con dos preferencias satisfechas y rutina profesional con parámetros exactos, alternativa expresamente autorizada y conflicto de material. No usar datos reales de salud.
 
 ## 5. Definition of Done por requisito
 1. Implementación identificada en una versión.
