@@ -15,6 +15,8 @@ Modelo conceptual sujeto a revisión antes de fijar Room. Minimizar datos person
 - WorkoutSession: id, profileId, planId opcional, gymLocationId, inicio, fin, esfuerzo, notas, estado y snapshot de contexto de plan/equipamiento relevante.
 - ExerciseSet: id, sesión, ejercicio/variante, número, repeticiones, carga, unidad, RIR/RPE y fecha.
 - DiscomfortEntry: id, perfil, sesión opcional, zona, momento, intensidad, descripción y fecha.
+- RestTimerPreference: id, scopeType (global/plan/exercise), scopeId opcional, defaultDurationSeconds, delayPresetsSeconds, extensionPresetsSeconds, soundEnabled, vibrationEnabled, notificationEnabled, updatedAt.
+- RestTimerState: sessionId, exerciseId opcional, setNumber opcional, status (idle/running/paused/completed/overtime/interrupted), configuredDurationSeconds, remainingAtAnchorSeconds, anchorElapsedRealtimeMillis opcional, startedAt, pausedAt, completedAt, lastAction, updatedAt.
 
 ## Reglas del modelo
 - En MVP, un perfil personal local puede ser suficiente; mantener IDs y relaciones compatibles con futura gestión explícita de varios perfiles sin asumir que una cuenta compartida de dispositivo sea segura.
@@ -29,5 +31,8 @@ Modelo conceptual sujeto a revisión antes de fijar Room. Minimizar datos person
 - Usar IDs estables y unidades explícitas; no mezclar carga externa y peso corporal.
 - Permitir borrar datos; recoger solo lo necesario.
 - No almacenar diagnósticos ni derivar conclusiones médicas a partir de registros de molestias.
+- El estado del temporizador debe persistir sin almacenar ticks por segundo. La referencia monotónica no es válida tras reiniciar dispositivo; marcar como interrumpido si no puede verificarse.
+- Los ajustes puntuales no sobrescriben preferencias guardadas salvo acción explícita.
+- Mantener snapshots de configuración relevantes en cada sesión para que cambios futuros no alteren el pasado.
 
 Pendiente definir enumeraciones, relaciones, índices, migraciones y política de retención antes de implementar persistencia definitiva.
