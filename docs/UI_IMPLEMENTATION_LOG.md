@@ -26,7 +26,8 @@ Estado: UI inicial y primer constructor de rutinas añadidos; build y pruebas CI
 - Usar Material 3 estándar; no incorporar bibliotecas externas ni recursos gráficos todavía.
 - Los datos del onboarding y los borradores de rutina viven solo en estado Compose en memoria. No hay Room/DataStore en esta iteración.
 - Las ubicaciones son opciones de demostración, no entidades persistidas ni inventarios reales.
-- Se ha añadido edición, eliminación y reordenación de ejercicios dentro de una sesión del borrador; los identificadores se conservan al editar o mover. Estas operaciones siguen en memoria y no equivalen a persistencia ni a historial de versiones.\n- No se incluyen aún catálogo real, edición/eliminación/reordenación de sesiones, cargas, progresión, generador adaptativo ni sesión de entrenamiento completa.
+- Se ha añadido edición, eliminación y reordenación de ejercicios dentro de una sesión del borrador; los identificadores se conservan al editar o mover. Estas operaciones siguen en memoria y no equivalen a persistencia ni a historial de versiones.
+- No se incluyen aún catálogo real, edición/eliminación/reordenación de sesiones, cargas, progresión, generador adaptativo ni sesión de entrenamiento completa.
 - Motor del temporizador implementado en Kotlin puro con reloj monotónico inyectable, estados IDLE/RUNNING/PAUSED/COMPLETED/OVERTIME/INTERRUPTED, precedencia de ajustes, pausa/reanudación, ampliación y posposición del aviso.
 - El temporizador no avanza automáticamente a la siguiente serie.
 
@@ -51,7 +52,9 @@ Estado: UI inicial y primer constructor de rutinas añadidos; build y pruebas CI
 - Run 52308712159: fallo; revisar logs para determinar causa exacta.
 - Run 52311850417 (commit 047d9a7): build y pruebas unitarias **Pass**; APK de depuración generada y artefacto publicado (10,794,269 bytes; caduca 29-12-2026 14:11:55 UTC). Las pruebas instrumentadas seguían ejecutándose al registrar esta actualización; el resultado final no está confirmado.
 - Run 52312488623 (commit 60a38c9): build y unit tests **Pass**; APK generada y artefacto publicado (10,795,371 bytes; caduca 29-12-2026 14:14:53 UTC). Incluye validación de entradas y test Compose añadido. Las pruebas instrumentadas siguen en ejecución; no se declara CI global Pass.
-- Run 52312892640 (commit 9373fc9): build, unit tests y publicación de APK **Pass**; pruebas instrumentadas **Fail/Blocked por infraestructura**. El emulador no llegó a aparecer en ADB (`emulator-5554 not found`) y el job terminó con `Timeout waiting for emulator to boot`; no se ejecutó la suite Compose. La release estable `latest-dev` sí quedó creada y publicada.\n- Run 52317283975 (commit a030000f, editor de ejercicios): build y unit tests en ejecución al actualizar este registro; el test instrumentado de edición/reordenación/eliminación está pendiente de ejecución.\n- Run 52317326146 (commit 0a7049c, tests Compose adicionales): en cola al actualizar este registro.
+- Run 52312892640 (commit 9373fc9): build, unit tests y publicación de APK **Pass**; pruebas instrumentadas **Fail/Blocked por infraestructura**. El emulador no llegó a aparecer en ADB (`emulator-5554 not found`) y el job terminó con `Timeout waiting for emulator to boot`; no se ejecutó la suite Compose. La release estable `latest-dev` sí quedó creada y publicada.
+- Run 52317283975 (commit a030000f, editor de ejercicios): build y unit tests en ejecución al actualizar este registro; el test instrumentado de edición/reordenación/eliminación está pendiente de ejecución.
+- Run 52317326146 (commit 0a7049c, tests Compose adicionales): en cola al actualizar este registro.
 
 ## Actualización de calidad y alcance — 28-12-2026
 - Se añadieron Product Blueprint, Quality Gates, User Research y Agent Team.
