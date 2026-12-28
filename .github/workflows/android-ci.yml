@@ -2,12 +2,13 @@ name: Android CI
 
 on:
   pull_request:
+    types: [opened, reopened, ready_for_review]
     branches: [main]
     paths:
       - "android/**"
       - ".github/workflows/android-ci.yml"
   push:
-    branches: [main]
+    branches: [main, feature/compose-onboarding-home-shell]
     paths:
       - "android/**"
       - ".github/workflows/android-ci.yml"
