@@ -148,7 +148,7 @@ abstract class WorkoutSessionDao {
     abstract suspend fun deleteSet(setId: String)
 
     @Query("UPDATE workout_sessions SET status = :status, updatedAtEpochMillis = :now, finishedAtEpochMillis = :finishedAt WHERE id = :sessionId")
-    abstract suspend fun setSessionStatus(sessionId: String, status: String, now: Long, finishedAt: Long? = null)
+    abstract suspend fun setSessionStatus(sessionId: String, status: String, now: Long, finishedAt: Long?)
 
     @Update
     abstract suspend fun updateSession(session: WorkoutSessionEntity)
@@ -319,6 +319,7 @@ class WorkoutSessionViewModel(
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (_: Exception) {
+                observingSession = false
                 mutableUiState.update {
                     it.copy(isLoading = false, error = "No se pudo recuperar la sesión guardada.")
                 }
