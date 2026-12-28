@@ -3,14 +3,45 @@ package com.yttem.gymhousetraining
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.foundation.layout.*
-import androidx.compose.material3.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+
+private val Forest = Color(0xFF245B4A)
+private val ForestDark = Color(0xFF173E33)
+private val Canvas = Color(0xFFF5F6F2)
+private val Accent = Color(0xFFD8E9DF)
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -19,16 +50,279 @@ class MainActivity : ComponentActivity() {
     }
 }
 
+private enum class MainTab(val label: String, val marker: String) {
+    HOME("Inicio", "⌂"),
+    TRAIN("Entrenar", "↗"),
+    PROGRESS("Progreso", "↗"),
+    PROFILE("Perfil", "○")
+}
+
+@Composable
+private fun GymHouseTheme(content: @Composable () -> Unit) {
+    MaterialTheme(
+        colorScheme = lightColorScheme(
+            primary = Forest,
+            onPrimary = Color.White,
+            secondary = ForestDark,
+            background = Canvas,
+            surface = Color.White,
+            secondaryContainer = Accent
+        ),
+        content = content
+    )
+}
+
 @Composable
 private fun GymHouseTrainingApp() {
-    MaterialTheme(colorScheme = lightColorScheme()) {
-        Surface(modifier = Modifier.fillMaxSize()) {
-            Column(Modifier.fillMaxSize().padding(24.dp), horizontalAlignment = Alignment.Start, verticalArrangement = Arrangement.Center) {
-                Text("GYM HOUSE", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
-                Text("Training", fontSize = 36.sp, fontWeight = FontWeight.Bold)
-                Text("Tu entrenamiento, tu equipo, tu progreso.", Modifier.padding(top = 12.dp), style = MaterialTheme.typography.bodyLarge)
-                Text("Estamos preparando tu espacio de entrenamiento.", Modifier.padding(top = 32.dp), style = MaterialTheme.typography.bodyMedium)
+    var onboardingComplete by remember { mutableStateOf(false) }
+    var selectedTab by remember { mutableStateOf(MainTab.HOME) }
+    var selectedLocation by remember { mutableStateOf("Casa") }
+    var goal by remember { mutableStateOf("Fuerza general") }
+    var experience by remember { mutableStateOf("Estoy retomando") }
+    var daysPerWeek by remember { mutableStateOf("3 días") }
+    var minutes by remember { mutableStateOf("30–45 min") }
+
+    GymHouseTheme {
+        Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+            if (!onboardingComplete) {
+                OnboardingScreen(
+                    goal = goal,
+                    onGoalChange = { goal = it },
+                    experience = experience,
+                    onExperienceChange = { experience = it },
+                    daysPerWeek = daysPerWeek,
+                    onDaysChange = { daysPerWeek = it },
+                    minutes = minutes,
+                    onMinutesChange = { minutes = it },
+                    onFinish = { onboardingComplete = true }
+                )
+            } else {
+                MainShell(
+                    selectedTab = selectedTab,
+                    onTabChange = { selectedTab = it },
+                    selectedLocation = selectedLocation,
+                    onLocationChange = { selectedLocation = it },
+                    goal = goal,
+                    experience = experience,
+                    daysPerWeek = daysPerWeek,
+                    minutes = minutes
+                )
             }
+        }
+    }
+}
+
+@Composable
+private fun OnboardingScreen(
+    goal: String,
+    onGoalChange: (String) -> Unit,
+    experience: String,
+    onExperienceChange: (String) -> Unit,
+    daysPerWeek: String,
+    onDaysChange: (String) -> Unit,
+    minutes: String,
+    onMinutesChange: (String) -> Unit,
+    onFinish: () -> Unit
+) {
+    Column(
+        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
+        verticalArrangement = Arrangement.spacedBy(18.dp)
+    ) {
+        Text("GYM HOUSE TRAINING", color = Forest, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+        Text("Tu entrenamiento.\nTus reglas.", style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold)
+        Text(
+            "Creamos un plan que encaje contigo, con tu tiempo y con el material que tienes. Puedes cambiarlo cuando quieras.",
+            style = MaterialTheme.typography.bodyLarge
+        )
+        ChoiceSection("¿Qué te gustaría conseguir?", listOf("Fuerza general", "Ganar músculo", "Resistencia", "Salud y actividad", "Movilidad", "Aún no lo sé"), goal, onGoalChange)
+        ChoiceSection("¿Cómo describirías tu experiencia?", listOf("Principiante", "Estoy retomando", "Intermedio", "Avanzado", "No estoy seguro"), experience, onExperienceChange)
+        ChoiceSection("¿Cuántos días suelen encajarte?", listOf("2 días", "3 días", "4 días", "Variable"), daysPerWeek, onDaysChange)
+        ChoiceSection("¿Cuánto tiempo tienes normalmente?", listOf("15–20 min", "30–45 min", "45–60 min", "Variable"), minutes, onMinutesChange)
+        Text("La edad y los datos de recuperación son opcionales. Podrás completar tu perfil más adelante.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Button(onClick = onFinish, modifier = Modifier.fillMaxWidth().height(54.dp).testTag("onboarding_continue")) {
+            Text("Crear mi espacio")
+        }
+        Text("No hay un plan definitivo: lo ajustaremos contigo.", style = MaterialTheme.typography.labelMedium, color = Forest)
+    }
+}
+
+@Composable
+private fun ChoiceSection(
+    title: String,
+    options: List<String>,
+    selected: String,
+    onSelect: (String) -> Unit
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+        androidx.compose.foundation.layout.FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            options.forEach { option ->
+                FilterChip(
+                    selected = selected == option,
+                    onClick = { onSelect(option) },
+                    label = { Text(option) }
+                )
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun MainShell(
+    selectedTab: MainTab,
+    onTabChange: (MainTab) -> Unit,
+    selectedLocation: String,
+    onLocationChange: (String) -> Unit,
+    goal: String,
+    experience: String,
+    daysPerWeek: String,
+    minutes: String
+) {
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = {
+                    Column {
+                        Text("GYM HOUSE", style = MaterialTheme.typography.labelSmall, color = Forest, fontWeight = FontWeight.Bold)
+                        Text("Training", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                    }
+                }
+            )
+        },
+        bottomBar = {
+            NavigationBar {
+                MainTab.entries.forEach { tab ->
+                    NavigationBarItem(
+                        selected = selectedTab == tab,
+                        onClick = { onTabChange(tab) },
+                        icon = { Text(tab.marker, style = MaterialTheme.typography.titleLarge) },
+                        label = { Text(tab.label) },
+                        modifier = Modifier.testTag("tab_${tab.name.lowercase()}")
+                    )
+                }
+            }
+        }
+    ) { padding ->
+        Column(
+            modifier = Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp)
+        ) {
+            when (selectedTab) {
+                MainTab.HOME -> HomeScreen(selectedLocation, onLocationChange, goal, experience, daysPerWeek, minutes, onStart = { onTabChange(MainTab.TRAIN) })
+                MainTab.TRAIN -> TrainingScreen(selectedLocation)
+                MainTab.PROGRESS -> PlaceholderScreen(
+                    title = "Tu progreso, a tu ritmo",
+                    body = "Aquí verás tendencias de fuerza, constancia y evolución. No compararemos ejercicios que no sean equivalentes ni convertiremos el descanso en una penalización.",
+                    note = "El historial y las métricas se activarán cuando incorporemos el almacenamiento local."
+                )
+                MainTab.PROFILE -> ProfileScreen(goal, experience, daysPerWeek, minutes, selectedLocation)
+            }
+        }
+    }
+}
+
+@Composable
+private fun HomeScreen(
+    location: String,
+    onLocationChange: (String) -> Unit,
+    goal: String,
+    experience: String,
+    days: String,
+    minutes: String,
+    onStart: () -> Unit
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        Text("Hola. ¿Qué te viene bien hoy?", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+        Text("Tu plan es una propuesta, no una obligación.", style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Card(colors = CardDefaults.cardColors(containerColor = ForestDark)) {
+            Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text("TU OBJETIVO", color = Accent, style = MaterialTheme.typography.labelMedium)
+                Text(goal, color = Color.White, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+                Text("$experience · $days · $minutes", color = Color.White.copy(alpha = 0.88f))
+                Text("Ajustaremos la sesión al tiempo y a tu energía de hoy.", color = Color.White)
+            }
+        }
+        Text("¿Dónde vas a entrenar?", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            listOf("Casa", "Urbanización", "Vacaciones").forEach { place ->
+                FilterChip(selected = location == place, onClick = { onLocationChange(place) }, label = { Text(place) })
+            }
+        }
+        Card {
+            Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text("Tu siguiente paso", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                Text("Sesión adaptable de cuerpo completo", style = MaterialTheme.typography.titleLarge)
+                Text("La lista definitiva de ejercicios dependerá del equipamiento registrado en esta ubicación.")
+                Button(onClick = onStart, modifier = Modifier.fillMaxWidth().testTag("home_start_training")) {
+                    Text("Ver entrenamiento")
+                }
+                OutlinedButton(onClick = { onLocationChange("Vacaciones") }, modifier = Modifier.fillMaxWidth()) {
+                    Text("Estoy en otra ubicación")
+                }
+            }
+        }
+        Text("También puedes elegir una sesión corta o descansar. No tienes que recuperar entrenamientos pendientes.", style = MaterialTheme.typography.bodyMedium)
+    }
+}
+
+@Composable
+private fun TrainingScreen(location: String) {
+    Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        Text("Entrenar", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+        Text("Ubicación activa: $location", color = Forest, fontWeight = FontWeight.SemiBold)
+        Card {
+            Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text("Sesión de ejemplo", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                Text("Antes de entrenar, registraremos el equipamiento real de esta ubicación y validaremos cada ejercicio.")
+                Text("• Preparación y movilidad cómoda\n• Trabajo principal adaptado\n• Vuelta a la calma opcional")
+                Text("Los ejercicios, cargas y series todavía no se prescriben en esta versión de interfaz.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                OutlinedButton(onClick = { }, modifier = Modifier.fillMaxWidth(), enabled = false) {
+                    Text("Sesión guiada — siguiente fase")
+                }
+            }
+        }
+        PlaceholderScreen(
+            title = "Descansos configurables",
+            body = "El temporizador tendrá ajustes generales y por ejercicio, pausa, reanudación, ampliación y retraso del aviso.",
+            note = "No inicia la siguiente serie automáticamente. La implementación funcional viene después de la capa de dominio y persistencia."
+        )
+    }
+}
+
+@Composable
+private fun ProfileScreen(goal: String, experience: String, days: String, minutes: String, location: String) {
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text("Tu perfil", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+        Text("Editable cuando quieras. Los datos no imprescindibles se pueden dejar vacíos.")
+        InfoCard("Objetivo", goal)
+        InfoCard("Experiencia", experience)
+        InfoCard("Disponibilidad", "$days · $minutes")
+        InfoCard("Última ubicación seleccionada", location)
+        InfoCard("Privacidad", "Diseño offline-first. Sin cuenta obligatoria en el MVP.")
+    }
+}
+
+@Composable
+private fun PlaceholderScreen(title: String, body: String, note: String) {
+    Card {
+        Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Text(body)
+            Text(note, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+}
+
+@Composable
+private fun InfoCard(title: String, value: String) {
+    Card {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(title, style = MaterialTheme.typography.labelMedium, color = Forest)
+            Text(value, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
         }
     }
 }
