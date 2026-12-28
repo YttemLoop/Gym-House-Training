@@ -282,7 +282,7 @@ private fun TrainingScreen(location: String, routineViewModel: RoutineViewModel,
     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
         Text("Entrenar", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
         Text("Ubicación activa: $location", color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold)
-        ForjaSessionCard(workoutSessionViewModel)
+        ForjaSessionCard(workoutSessionViewModel, location)
         RestTimerCard()
         RoutineBuilderCard(routineViewModel)
     }
