@@ -43,15 +43,13 @@ fun ForjaSessionCard() {
     var exerciseName by remember { mutableStateOf("") }
     var loadText by remember { mutableStateOf("0") }
     var repsText by remember { mutableStateOf("8") }
-    var restText by remember { mutableStateOf("90") }
     var inputError by remember { mutableStateOf<String?>(null) }
     val completedSets = remember { mutableStateListOf<ForjaSetRecord>() }
 
     val load = loadText.replace(',', '.').toDoubleOrNull()
     val reps = repsText.toIntOrNull()
-    val rest = restText.toIntOrNull()
     val canRegister = exerciseName.isNotBlank() && load != null && load >= 0.0 &&
-        reps != null && reps > 0 && rest != null && rest in 0..600
+        reps != null && reps > 0
 
     Card(modifier = Modifier.fillMaxWidth()) {
         Column(
@@ -110,15 +108,6 @@ fun ForjaSessionCard() {
                 testTag = "forja_reps"
             )
 
-            OutlinedTextField(
-                value = restText,
-                onValueChange = { restText = it.filter(Char::isDigit).take(3); inputError = null },
-                label = { Text("Descanso después de registrar (segundos)") },
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                singleLine = true,
-                modifier = Modifier.fillMaxWidth().testTag("forja_rest_seconds")
-            )
-
             inputError?.let { Text(it, color = MaterialTheme.colorScheme.error) }
             Button(
                 onClick = {
@@ -132,7 +121,7 @@ fun ForjaSessionCard() {
                         )
                         inputError = null
                     } else {
-                        inputError = "Revisa el ejercicio, el peso, las repeticiones y el descanso."
+                        inputError = "Revisa el ejercicio, el peso y las repeticiones."
                     }
                 },
                 enabled = canRegister,
