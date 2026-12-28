@@ -61,6 +61,12 @@ class MainActivityTest {
     }
 
     @Test
+    fun restTimerPresetUpdatesThePrimaryAction() {
+        openTraining()
+        composeRule.onNodeWithTag("rest_timer_preset_120").performScrollTo().performClick()
+        composeRule.onNodeWithText("Iniciar descanso · 120 s").assertIsDisplayed()
+    }
+    @Test
     fun restTimerCanStartAndBeExtended() {
         openTraining()
         composeRule.onNodeWithTag("rest_timer_start").performClick()
