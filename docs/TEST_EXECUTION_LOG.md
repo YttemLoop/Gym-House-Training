@@ -6,18 +6,22 @@ Este documento es el registro de evidencias reales. El plan de pruebas define qu
 - Fecha de creación: 28-12-2026.
 - Versión de app: no asignada para esta campaña.
 - Dispositivo/emulador: pendiente.
-- Build/commit de código bajo prueba: pendiente.
-- Estado de ejecución: **pruebas UI instrumentadas añadidas, aún no ejecutadas**.
-- Motivo: se ha implementado una primera carcasa Compose; no se ha ejecutado todavía Gradle ni un emulador Android. El temporizador, persistencia y lógica de entrenamiento siguen sin implementarse.
+- Build/commit de código bajo prueba: rama `feature/compose-onboarding-home-shell`.
+- Estado: **CI ejecutada; build bloqueada por configuración AndroidX**.
+- Motivo: faltaba `android.useAndroidX=true` en `gradle.properties`. El fallo ocurre en `:app:checkDebugAarMetadata`, antes de compilar el código Kotlin o ejecutar tests.
+- Corrección aplicada: añadido `gradle.properties` con AndroidX habilitado y opciones Gradle básicas. Pendiente nueva ejecución CI para verificar la corrección.
 
-## Campaña UI-01 — Onboarding y navegación Compose
+## Campaña UI-01 — Onboarding, navegación y temporizador
 - Fecha: 28-12-2026.
-- Alcance: primera iteración de onboarding y shell principal.
-- Commit de implementación: ver PR de la rama `feature/compose-onboarding-home-shell`.
-- Estado: **Pending**; CI añadida, ejecución pendiente.
-- Pruebas añadidas: completar onboarding, navegar por Entrenar/Progreso/Perfil, seleccionar ubicación, iniciar y ampliar temporizador; unit tests de política y transiciones del temporizador.
-- Estado CI observado: workflow Android CI en cola para el último commit; ejecuciones previas canceladas por commits posteriores (concurrency cancel-in-progress).
-- No se declara ninguna prueba como Pass hasta recibir el resultado del workflow.
+- Alcance: primera iteración Compose y motor de temporizador.
+- PR: https://github.com/YttemLoop/Gym-House-Training/pull/1
+- Workflow observado: run `52306595681`.
+- Build and unit tests: **Fail** por ausencia de `android.useAndroidX=true`.
+- Android instrumented tests: **Skipped**, porque el job de compilación falló.
+- Causa raíz: configuración Gradle del proyecto, no un fallo de test funcional.
+- Corrección: commit `5ca1a00e05593ce179067cd3d6541d89d323e34b`, añade `gradle.properties`.
+- Resultado tras corrección: pendiente de nueva ejecución CI.
+- Pruebas añadidas, aún no ejecutadas: completar onboarding, navegar por Entrenar/Progreso/Perfil, seleccionar ubicación, iniciar y ampliar temporizador; unit tests de política y transiciones del temporizador.
 
 ## Plantilla por campaña
 
@@ -37,8 +41,8 @@ Este documento es el registro de evidencias reales. El plan de pruebas define qu
 ## Registro histórico
 | Fecha | Alcance | Resultado | Evidencia |
 |---|---|---|---|
-| 28-12-2026 | Especificación UX, temporizador y plan de pruebas | Documentación creada y verificada; sin ejecución de pruebas de app | Historial GitHub |
-| 28-12-2026 | UI-01: onboarding y navegación Compose | Implementación y pruebas instrumentadas añadidas; ejecución pendiente | PR feature/compose-onboarding-home-shell |
+| 28-12-2026 | Especificación UX, temporizador y plan de pruebas | Documentación creada; sin ejecución de pruebas de app | Historial GitHub |
+| 28-12-2026 | UI-01: onboarding y navegación Compose | CI ejecutada; build bloqueada por configuración AndroidX; instrumented tests omitidas | Workflow 52306595681; commit correctivo 5ca1a00 |
 
 ## Reglas
 1. Cada ejecución debe usar un commit identificable.
