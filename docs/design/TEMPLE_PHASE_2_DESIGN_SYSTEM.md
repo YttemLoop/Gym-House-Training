@@ -1,7 +1,7 @@
 # Temple — Fase 2: sistema visual y tokens
 
 - Fecha: 2026-12-28
-- Estado: propuesta para aprobación; no implementar hasta aprobar esta fase.
+- Estado: **aprobada por el usuario el 2026-12-28**. Implementación inicial de paletas clara/oscura en `TempleTheme.kt`; resto del sistema sigue pendiente.
 - Fase 1: aprobada por el usuario el 2026-12-28. Dirección elegida: **A — FORJA**.
 - Nueva decisión: peso y repeticiones se editan por serie mediante botones −/+ y teclado numérico.
 - Plataforma: Android, Kotlin, Jetpack Compose; Material 3 solo como infraestructura.
