@@ -71,3 +71,10 @@ Añadir cada decisión con fecha, contexto, alternativas y consecuencias. No bor
 - Room es fuente local de verdad para rutinas guardadas. Cada guardado crea una nueva RoutineVersion dentro de una transacción; las versiones anteriores no se modifican. UI consume el repositorio mediante ViewModel/StateFlow.
 - Motivo: evitar pérdida de rutinas y preservar fidelidad histórica desde el primer dato persistente.
 - Consecuencia: Room schema v1 contiene routines, routine_versions, routine_days y routine_exercises; migraciones futuras deben ser explícitas y probadas. El backup automático permanece desactivado; exportación/restauración manual queda pendiente.
+
+
+## D-016 — Registro de series FORJA por serie
+- Fecha: 28-12-2026 · Estado: Aprobada la interacción; implementación inicial en validación.
+- Peso y repeticiones son propiedades individuales de cada serie. Se editan inline mediante −/+ y toque en la cifra para teclado numérico. Registrar crea un snapshot; deshacer revierte el último registro. Cambiar una serie no debe modificar las demás.
+- Motivo: rapidez con una mano y precisión de entrada, sin imponer diales ni gestos mantenidos.
+- Consecuencia: incremento de peso inicial de 0,5 kg como control provisional configurable más adelante; la unidad y el paso deberán proceder de equipo/preferencias reales antes de integrarse con inventario. La sesión libre actual no persiste; Room para sesiones/series es requisito antes de declarar el flujo completo.
