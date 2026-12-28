@@ -100,6 +100,26 @@ class MainActivityTest {
     }
 
     @Test
+    fun savedRoutineCanBeLoadedEditedAndSavedAsNewVersion() {
+        openTraining()
+        addExercise("Remo")
+        composeRule.onNodeWithTag("routine_save_draft").performScrollTo().performClick()
+        composeRule.onNodeWithText("Mi rutina guardada · versión 1").assertExists()
+
+        composeRule.onNodeWithText("Cargar y editar").performScrollTo().performClick()
+        composeRule.onNodeWithTag("routine_exercise_row_0_0").assertTextContains("remo")
+        composeRule.onNodeWithTag("routine_edit_exercise_0_0").performScrollTo().performClick()
+        val nameField = composeRule.onNodeWithTag("routine_exercise_name")
+        nameField.performScrollTo().performTextClearance()
+        nameField.performTextInput("Remo con mancuerna")
+        composeRule.onNodeWithTag("routine_add_exercise").performScrollTo().performClick()
+        composeRule.onNodeWithTag("routine_save_draft").performScrollTo().performClick()
+
+        composeRule.onNodeWithText("Mi rutina guardada · versión 2").assertExists()
+        composeRule.onNodeWithText(Regex("Mi rutina · v2 · 1 sesión · 1 ejercicio")).assertExists()
+    }
+
+    @Test
     fun userCanEditAnExerciseWithoutDuplicatingIt() {
         openTraining()
         addExercise("Remo")
