@@ -38,3 +38,21 @@
 
 ## Estándar de evidencia futura
 Registrar URL, fecha, versión de app si se conoce, paráfrasis breve, contexto del usuario, área, confianza, contraejemplos e hipótesis verificable. No presentar comentarios anecdóticos como consenso general ni atribuir opiniones de otras apps a Gym House Training. Validar con pruebas directas de usabilidad.
+
+
+## Validación adicional de comentarios — 28-12-2026
+
+Dos hilos revisados directamente aportan señales más concretas:
+
+- En r/jefit, una persona describe rutinas con ejercicios que reaparecen tras borrarlos, sesiones duplicadas, errores de reloj y pérdida de rutinas tras cambiar de plan. Otras respuestas valoran poder gestionar rutinas y cambiar ejercicios en plena sesión; también se mencionan carencias con superseries/giant sets. https://www.reddit.com/r/jefit/comments/1tx2efd/best_jefit_alternatives/
+- En r/Hevy, una persona destaca la fluidez y la ausencia de funciones superfluas; otros usuarios piden un catálogo más amplio, medios/guías para ejercicios personalizados y temporizador de intervalos HIIT. https://www.reddit.com/r/Hevy/comments/1wa1zzr/hevy_seems_even_more_amazing_after_using_other/
+
+### Requisitos refinados
+1. Las operaciones de añadir, borrar, reordenar y completar deben ser idempotentes o protegidas contra doble toque; no generar ejercicios/sesiones duplicados.
+2. Una edición de rutina nunca debe borrar historial ni versiones previas. Antes de importar o regenerar planes, conservar copia/snapshot y pedir confirmación.
+3. Los cambios en vivo deben ser rápidos, pero la aplicación debe registrar plan original, sustitución y motivo.
+4. Superseries, circuitos y giant sets requieren un modelo de bloques explícito; HIIT/intervalos será una función P1 separada del descanso de fuerza.
+5. El catálogo necesita material visual validado y ejercicios personalizados con metadatos completos; permitir ejercicios propios no sustituye un catálogo bien mantenido.
+6. No añadir wearables hasta que temporizador, sesión activa y recuperación tras interrupción sean fiables en el teléfono.
+
+Estas observaciones siguen siendo anecdóticas. No son una encuesta representativa ni feedback de Gym House Training.
