@@ -32,7 +32,10 @@ class MainActivityTest {
     @Test
     fun onboardingCanBeCompletedAndHomeIsShown() {
         composeRule.onNodeWithTag("onboarding_continue").performClick()
-        composeRule.onNodeWithText("Hola. ¿Qué te viene bien hoy?").assertIsDisplayed()
+        composeRule.onNodeWithText("¿Qué te viene bien hoy?").assertIsDisplayed()
+        composeRule.onNodeWithText("TU ESPACIO DE ENTRENAMIENTO").assertIsDisplayed()
+        composeRule.onNodeWithText("TU OBJETIVO ACTUAL").assertIsDisplayed()
+        composeRule.onNodeWithText("TU SIGUIENTE PASO").assertIsDisplayed()
         composeRule.onNodeWithTag("tab_home").assertExists()
     }
 
@@ -54,7 +57,7 @@ class MainActivityTest {
     fun userCanSelectAnotherTrainingLocationOnHome() {
         composeRule.onNodeWithTag("onboarding_continue").performClick()
         composeRule.onNodeWithText("Urbanización").performClick()
-        composeRule.onNodeWithText("Ubicación activa: Urbanización").assertExists()
+        composeRule.onNodeWithText("La propuesta tendrá en cuenta el equipamiento disponible en urbanización.").assertExists()
     }
 
     @Test
