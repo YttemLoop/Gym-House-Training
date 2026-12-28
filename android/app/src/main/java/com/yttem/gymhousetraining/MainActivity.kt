@@ -289,19 +289,9 @@ private fun TrainingScreen(location: String, routineViewModel: RoutineViewModel)
     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
         Text("Entrenar", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
         Text("Ubicación activa: $location", color = Forest, fontWeight = FontWeight.SemiBold)
-        Card {
-            Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text("Sesión de ejemplo", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-                Text("Antes de entrenar, registraremos el equipamiento real de esta ubicación y validaremos cada ejercicio.")
-                Text("• Preparación y movilidad cómoda\n• Trabajo principal adaptado\n• Vuelta a la calma opcional")
-                Text("Los ejercicios, cargas y series todavía no se prescriben en esta versión de interfaz.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                OutlinedButton(onClick = { }, modifier = Modifier.fillMaxWidth(), enabled = false) {
-                    Text("Sesión guiada — siguiente fase")
-                }
-            }
-        }
-        RoutineBuilderCard(routineViewModel)
+        ForjaSessionCard()
         RestTimerCard()
+        RoutineBuilderCard(routineViewModel)
     }
 }
 
