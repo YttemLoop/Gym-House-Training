@@ -130,5 +130,9 @@ Este documento es el registro de evidencias reales. El plan de pruebas define qu
 - Corrección aplicada: usar `assertIsDisplayed` y coincidencia de texto parcial. Se mantienen los tests y su intención funcional.
 - Room schema se amplía de v1 a v2 con `workout_sessions`, `workout_session_exercises` y `workout_sets`; migración explícita 1→2. La verificación CI de schema se actualiza a `2.json`.
 - Añadido test instrumentado de reapertura de base de datos para sesión/serie, y tests FORJA con Room in-memory para registrar, editar y deshacer.
-- Run `52339494985`, commit `199e7bf`: **Pending** en la última consulta; jobs todavía no publicados. Este run incluye la corrección de matchers y la implementación Room v2. No declarar build/tests Pass hasta que termine.
+- Run `52339494985`, commit `199e7bf`: cancelado por commits posteriores antes de iniciar jobs; no aporta resultado de validación.
 - La APK `latest-dev` no se considera actualizada con esta implementación hasta que el run correspondiente complete build y publicación.
+
+
+- Run `52338830278`, commit `cde11e6`: build, unit tests, exportación schema v1 y publicación de APK **Pass**. Instrumented tests **In progress** en la última consulta. Este commit contiene la corrección de matchers de Compose, pero es anterior a la persistencia de sesiones.
+- Run `52340325211`, commit `9d80f91`: **Pending**; corresponde al código de persistencia Room v2, FORJA conectado y tests de sesión. Debe ser la ejecución que valide el nuevo esquema y el flujo de sesión.
