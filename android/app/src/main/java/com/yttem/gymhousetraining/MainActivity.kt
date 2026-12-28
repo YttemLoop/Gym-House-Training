@@ -109,7 +109,8 @@ private fun GymHouseTrainingApp(routineViewModel: RoutineViewModel, workoutSessi
                     experience = experience,
                     daysPerWeek = daysPerWeek,
                     minutes = minutes,
-                    routineViewModel = routineViewModel
+                    routineViewModel = routineViewModel,
+                    workoutSessionViewModel = workoutSessionViewModel
                 )
             }
         }
@@ -186,7 +187,8 @@ private fun MainShell(
     experience: String,
     daysPerWeek: String,
     minutes: String,
-    routineViewModel: RoutineViewModel
+    routineViewModel: RoutineViewModel,
+    workoutSessionViewModel: WorkoutSessionViewModel
 ) {
     Scaffold(
         topBar = {
