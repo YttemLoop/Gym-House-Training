@@ -14,6 +14,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: write
   contents: read
 
 # Queue newer builds rather than cancelling the run producing the latest candidate APK.
@@ -44,6 +45,23 @@ jobs:
         working-directory: android
         run: gradle --no-daemon :app:testDebugUnitTest :app:assembleDebug
 
+      - name: Remove previous debug APK artifacts
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const artifacts = await github.paginate(github.rest.actions.listArtifactsForRepo, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              per_page: 100
+            });
+            for (const artifact of artifacts.filter(item => item.name === "gym-house-training-debug-apk" && !item.expired)) {
+              await github.rest.actions.deleteArtifact({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                artifact_id: artifact.id
+              });
+            }
+
       - name: Publish latest debug APK artifact
         uses: actions/upload-artifact@v4
         with:
@@ -71,5 +89,8 @@ jobs:
         with:
           api-level: 35
           arch: x86_64
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          emulator-boot-timeout: 600
           working-directory: android
           script: gradle --no-daemon :app:connectedDebugAndroidTest
