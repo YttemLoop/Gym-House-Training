@@ -149,3 +149,12 @@ Estado: UI inicial y primer constructor de rutinas añadidos; build y pruebas CI
 - Se han actualizado pruebas instrumentadas para verificar los nuevos bloques de Inicio y el texto de ubicación.
 - Incidencia CI detectada y corregida: diez interpolaciones Kotlin en `ForjaSessionCard.kt` estaban escapadas como texto literal (`\\${...}`), causando errores de compilación en la línea de los textos de serie e historial. El escape accidental se ha eliminado en un commit específico.
 - Validación pendiente: confirmar que GitHub Actions ejecuta build/unit/instrumented tests sobre el último commit; no se ha publicado una APK nueva ni se declara la UI validada visualmente en dispositivo.
+
+
+## Actualización 28-12-2026 — coherencia visual de pantallas secundarias
+
+- Onboarding: cada bloque de elección se presenta ahora como una superficie Temple independiente, con contorno sutil, forma asimétrica y separación consistente. Se conserva la selección por chips, sin añadir pasos obligatorios ni pedir datos sensibles.
+- Perfil: encabezado jerárquico y tarjetas de información con el mismo lenguaje de superficies, contornos y esquinas que Inicio/FORJA. Los datos se muestran como valores actuales; todavía no se presentan como controles editables porque la edición persistente del perfil no está implementada.
+- Progreso: el estado vacío usa una tarjeta de superficie secundaria y se ha corregido el texto para no afirmar que el almacenamiento local está pendiente; Room ya está incorporado, pero el historial/analítica de progreso aún no está implementado.
+- Se mantiene la distinción entre funcionalidad existente y placeholders: la pantalla Progreso no muestra métricas ficticias ni gráficas con datos inventados.
+- Estado de validación: revisión estática del código y actualización de pruebas; falta ejecución CI sobre el HEAD actual y revisión visual real en emulador/dispositivo.
