@@ -158,7 +158,7 @@ fun RoutineBuilderCard(viewModel: RoutineViewModel) {
             }
 
             Text("Sesiones", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 days.forEachIndexed { index, day ->
                     FilterChip(
                         selected = selectedDayIndex == index,
@@ -190,14 +190,16 @@ fun RoutineBuilderCard(viewModel: RoutineViewModel) {
                     value = setsText,
                     onValueChange = { setsText = it; entryError = null },
                     label = { Text("Series") },
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.weight(1f).testTag("routine_sets"),
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     singleLine = true
                 )
                 OutlinedTextField(
                     value = repsText,
                     onValueChange = { repsText = it; entryError = null },
                     label = { Text("Reps (8–12)") },
-                    modifier = Modifier.weight(2f),
+                    modifier = Modifier.weight(2f).testTag("routine_reps"),
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     singleLine = true
                 )
             }
@@ -205,7 +207,8 @@ fun RoutineBuilderCard(viewModel: RoutineViewModel) {
                 value = restText,
                 onValueChange = { restText = it; entryError = null },
                 label = { Text("Descanso en segundos (opcional)") },
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().testTag("routine_rest_seconds"),
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                 singleLine = true
             )
             Button(
