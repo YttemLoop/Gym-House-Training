@@ -7,6 +7,7 @@ import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.Index
 import androidx.room.Insert
+import androidx.room.OnConflictStrategy
 import androidx.room.PrimaryKey
 import androidx.room.Query
 import androidx.room.Relation
@@ -14,7 +15,7 @@ import androidx.room.RoomDatabase
 import androidx.room.Transaction
 import androidx.room.TypeConverter
 import androidx.room.TypeConverters
-import androidx.room.Upsert
+import androidx.room.Update
 import kotlinx.coroutines.flow.Flow
 
 @Entity(tableName = "routines")
@@ -153,8 +154,11 @@ abstract class RoutineDao {
     @Query("SELECT COALESCE(MAX(versionNumber), 0) FROM routine_versions WHERE routineId = :routineId")
     abstract suspend fun latestVersionNumber(routineId: String): Int
 
-    @Upsert
-    abstract suspend fun upsertRoutine(routine: RoutineEntity)
+    @Insert(onConflict = OnConflictStrategy.ABORT)
+    abstract suspend fun insertRoutine(routine: RoutineEntity)
+
+    @Update
+    abstract suspend fun updateRoutine(routine: RoutineEntity)
 
     @Insert
     abstract suspend fun insertVersion(version: RoutineVersionEntity)
@@ -176,8 +180,13 @@ abstract class RoutineDao {
         days: List<RoutineDayEntity>,
         exercises: List<RoutineExerciseEntity>
     ): Int {
+        val existingRoutine = getRoutine(routine.id)
         val nextVersion = latestVersionNumber(routine.id) + 1
-        upsertRoutine(routine.copy(currentVersionNumber = nextVersion))
+        val updatedRoutine = routine.copy(
+            currentVersionNumber = nextVersion,
+            createdAtEpochMillis = existingRoutine?.createdAtEpochMillis ?: routine.createdAtEpochMillis
+        )
+        if (existingRoutine == null) insertRoutine(updatedRoutine) else updateRoutine(updatedRoutine)
         insertVersion(version.copy(versionNumber = nextVersion))
         if (days.isNotEmpty()) insertDays(days)
         if (exercises.isNotEmpty()) insertExercises(exercises)
