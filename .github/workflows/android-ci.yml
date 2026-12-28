@@ -26,7 +26,7 @@ concurrency:
 jobs:
   build-and-unit-test:
     name: Build, unit tests and debug APK
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -91,7 +91,8 @@ jobs:
   instrumented-tests:
     name: Android instrumented tests
     needs: build-and-unit-test
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -104,10 +105,12 @@ jobs:
 
       - name: Run Compose UI tests on emulator
         uses: reactivecircus/android-emulator-runner@v2
+        env:
+          ANDROID_I_WANT_MY_TCG: yes
         with:
           api-level: 35
           arch: x86_64
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-metrics -no-snapshot -wipe-data -camera-back none
           disable-animations: true
           emulator-boot-timeout: 600
           working-directory: android
