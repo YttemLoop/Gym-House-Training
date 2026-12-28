@@ -39,6 +39,11 @@ Este documento es el registro de evidencias reales. El plan de pruebas define qu
 - Pruebas instrumentadas añadidas para crear/guardar un borrador personal y para editar, eliminar y reordenar ejercicios. La campaña que contiene la primera prueba (`52312488623`) terminó con fallo en el job instrumentado por infraestructura/emulador; los nuevos casos todavía esperan una ejecución posterior.\n- ROUT-16/17/18: automatización Compose añadida en la rama; resultado **Pending CI**, no declarar Pass hasta ejecución real.
 - Validación de campos añadida para rangos de repeticiones y valores numéricos. Prueba negativa incluida en el plan, pendiente de automatizar y ejecutar.
 
+## Corrección de infraestructura CI — 28-12-2026
+- Causa raíz confirmada por log: el runner Linux arranca el emulador con `-accel off`; el binario rechaza el modo sin acelerador salvo que se fuerce TCG mediante `ANDROID_I_WANT_MY_TCG=yes`.
+- Corrección aplicada en `.github/workflows/android-ci.yml`: runner fijado a `ubuntu-24.04`, `ANDROID_I_WANT_MY_TCG=yes`, `-no-metrics`, `-no-snapshot`, `-wipe-data` y timeout de job 30 min. La nueva ejecución debe confirmar si TCG es suficientemente estable y rápido; no declarar resuelto hasta ejecutar los tests.
+- Se mantiene la distinción entre bloqueo de infraestructura y fallo funcional.
+
 ## Política de APK y almacenamiento
 - La CI publica `app-debug.apk` como artefacto descargable solo si el build y las pruebas unitarias pasan. En push de la rama de desarrollo también actualiza el release estable `latest-dev` con el mismo archivo.
 - Nombre único de artefacto: `gym-house-training-debug-apk`.
