@@ -13,6 +13,14 @@ Arquitectura objetivo para Android nativo: Kotlin, Jetpack Compose, Material 3, 
 La primera migración puede permanecer en un único módulo Gradle con paquetes por capa/función. No dividir en múltiples módulos hasta que tamaño, build o límites de equipo lo justifiquen.
 
 ## Arquitectura Android
+
+### Estado implementado (primera porción vertical)
+- Room 2.8.5 + KSP con schema v1 para rutinas, versiones, sesiones de rutina y ejercicios.
+- RoomRoutineRepository transaccional; cada guardado crea una nueva versión.
+- RoutineViewModel expone StateFlow y la pantalla Compose consume el estado; no hay acceso DAO desde UI.
+- Persistencia aún limitada al constructor de rutinas. Perfil, onboarding, ubicaciones, inventario, sesiones de entrenamiento y preferencias siguen pendientes.
+- Pruebas instrumentadas de reapertura de base de datos y preservación de versiones añadidas; resultado CI pendiente.
+
 - Repositorios como frontera entre UI y fuentes de datos.
 - Coroutines y Flow para operaciones asíncronas; ningún trabajo de disco/red en el hilo principal.
 - Room será fuente local de verdad para perfiles, ubicaciones, inventario, rutinas, sesiones y series.
