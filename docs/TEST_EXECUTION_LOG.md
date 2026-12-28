@@ -67,7 +67,7 @@ Este documento es el registro de evidencias reales. El plan de pruebas define qu
 | 28-12-2026 | Especificación UX, temporizador y plan de pruebas | Documentación creada; sin ejecución de pruebas de app | Historial GitHub |
 | 28-12-2026 | UI-01: onboarding y navegación Compose | Build inicial falló por configuración AndroidX; instrumentadas omitidas; corregido | Workflow 52306595681 |
 | 28-12-2026 | ROUT-01: dominio y política de rutinas | Build y unit tests Pass; instrumentadas bloqueadas por timeout de emulador | Workflow 52308712159 |
-| 28-12-2026 | ROUT-UI-01: constructor Compose | Implementación y test añadidos; APK previa disponible; build de la versión más reciente pendiente | Workflows 52311850417 y 52312488623 |
+| 28-12-2026 | ROUT-UI-01: constructor Compose | Borrador, edición, eliminación y reordenación de ejercicios implementados; nuevos tests Compose añadidos, pendientes de ejecución | Rama `feature/compose-onboarding-home-shell`; workflow posterior por confirmar |
 
 ## Reglas
 1. Cada ejecución debe usar un commit identificable.
