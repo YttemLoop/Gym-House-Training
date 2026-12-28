@@ -155,3 +155,13 @@ Perfiles principiante sin edad (2 días/30 min), intermedio con semana variable 
 - VIS-08 P0: instalación offline limpia. Esperado: Archivo está disponible desde recursos empaquetados; no hay descarga de fuente en runtime.
 
 La prueba automatizada Compose comprueba etiquetas y jerarquía visible; los contrastes, escalado y tamaños compactos requieren revisión visual en emulador/dispositivo. Todos estos casos siguen pendientes de la ejecución CI y validación visual.
+
+
+## Inicio — regresión visual Temple/FORJA (28-12-2026)
+- HOME-VIS-01 P0: completar onboarding. Esperado: Inicio presenta el encabezado «¿Qué te viene bien hoy?», el bloque «TU OBJETIVO ACTUAL» y la tarjeta «TU SIGUIENTE PASO».
+- HOME-VIS-02 P0: cambiar ubicación a Urbanización. Esperado: el texto de la propuesta refleja la ubicación seleccionada; no muestra una ubicación anterior.
+- HOME-VIS-03 P1: revisar CTA «VER MI ENTRENAMIENTO». Esperado: usa color de acción FORJA, contraste legible y altura táctil mínima de 60 dp.
+- HOME-VIS-04 P1: recorrer navegación inferior. Esperado: Inicio, Entrenar, Progreso y Perfil tienen marcadores visuales distintos y etiquetas textuales persistentes.
+- HOME-VIS-05 P1: tema claro/oscuro y ancho compacto 360 dp. Esperado: tarjetas, texto y chips no se recortan; el selector de ubicación puede desplazarse o envolver según el ancho disponible.
+
+La prueba instrumentada cubre los textos y el cambio de ubicación; la revisión de color, contraste, escalado y distribución requiere emulador/dispositivo y permanece pendiente.
