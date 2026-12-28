@@ -30,7 +30,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 @Composable
-fun ForjaSessionCard(viewModel: WorkoutSessionViewModel) {
+fun ForjaSessionCard(viewModel: WorkoutSessionViewModel, currentLocation: String) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val session = uiState.session
     val exercise = session?.exercises?.firstOrNull()?.exercise
@@ -42,7 +42,7 @@ fun ForjaSessionCard(viewModel: WorkoutSessionViewModel) {
     var inputError by remember { mutableStateOf<String?>(null) }
     var editingSetId by remember { mutableStateOf<String?>(null) }
 
-    LaunchedEffect(Unit) { viewModel.startOrResume() }\n\n    LaunchedEffect(exercise?.exerciseNameSnapshot) {
+    LaunchedEffect(Unit) { viewModel.startOrResume(currentLocation) }\n\n    LaunchedEffect(exercise?.exerciseNameSnapshot) {
         exercise?.exerciseNameSnapshot?.let { exerciseName = it }
     }
 
