@@ -103,3 +103,11 @@ Este documento es el registro de evidencias reales. El plan de pruebas define qu
 - Publicación del artefacto temporal y sustitución del asset latest-dev: **Pass** mediante GitHub CLI.
 - Job instrumentado: **In progress** en la última comprobación. El emulador ya no termina inmediatamente con el error de aceleración; la ejecución debe cerrarse antes de confirmar que TCG ha resuelto el problema.
 - APK publicada por este run todavía no contiene Room. La siguiente ejecución pendiente debe compilar el código Room y ejecutar RoutinePersistenceTest.
+
+
+## Estado consolidado al 28-12-2026 — última comprobación
+
+- Run 52320382812, commit cad8642: build, unit tests, APK y publicación latest-dev **Pass**; instrumented tests **In progress** con TCG. No contiene Room.
+- Run 52321655986, commit b72a6a5: **Pending** por concurrencia; contiene Room, ViewModel, prueba de persistencia, guardia anti-doble guardado y exportación de schema en CI.
+- Los runs intermedios que quedaron en cola fueron cancelados por nuevas actualizaciones de la misma rama; no se consideran pruebas fallidas ni aprobadas.
+- La APK que sirve ahora el enlace latest-dev corresponde al build cad8642, anterior a Room. No instalarla esperando persistencia de rutinas.
