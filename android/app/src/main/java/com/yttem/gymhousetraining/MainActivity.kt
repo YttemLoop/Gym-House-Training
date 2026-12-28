@@ -324,6 +324,7 @@ private fun TrainingScreen(location: String, routineViewModel: RoutineViewModel,
 }
 
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun RestTimerCard() {
     val timer = remember { RestTimerEngine { SystemClock.elapsedRealtime() } }
