@@ -10,9 +10,15 @@ Modelo conceptual sujeto a revisión antes de fijar Room. Minimizar datos person
 - Exercise: id, nombre, descripción, músculos principales/secundarios, patrón, requisitos de equipamiento, instrucciones, respiración, errores, precauciones, dificultad, nivel técnico y media opcional.
 - ExerciseVariant: id, baseExerciseId, nombre, patrón, requisitos, estabilidad requerida, rango, regresión/progresión y criterios de equivalencia.
 - TrainingTemplate: id, nombre, objetivo, experiencia sugerida, descripción y reglas iniciales. Una plantilla no fija capacidades por edad.
-- WorkoutPlan: id, profileId, templateId opcional, nombre, calendario, objetivos, estado, versión de reglas y fecha de revisión.
+- **Routine**: id, profileId, name, mode (personal / app_proposal / professional), status (draft / active / paused / archived), goalTags, preferredSplit, createdAt, updatedAt, activeVersionId.
+- **RoutineVersion**: id, routineId, versionNumber, createdAt, sourceType, sourceNotes, fidelityMode (faithful / authorized_logistics / review_required), professionalMetadata opcional, reviewDate opcional, immutableSnapshot.
+- **RoutineDay**: id, routineVersionId, order, label, scheduleMode (fixed_days / flexible_sequence), preferredDay opcional.
+- **RoutineExercise**: id, routineDayId, exerciseVariantId, order, blockType, sets, repsMin, repsMax, loadValue opcional, loadUnit opcional, effortTarget opcional, restSeconds opcional, notes, constraints, allowedAlternatives.
+- **ExercisePreference**: id, profileId, exerciseVariantId o category, preference (favorite / neutral / avoid), reason opcional, updatedAt.
+- **RoutineChange**: id, routineId, fromVersionId, toVersionId, changedAt, changeSource (user / app_suggestion / professional_update), reason, confirmationState.
+- WorkoutPlan: id, profileId, templateId opcional, name, calendar, objectives, state, rulesVersion y fecha de revisión.
 - PlannedExercise: id, planId, exerciseVariantId, orden, series, rango de repeticiones, esfuerzo objetivo, descanso y reglas de sustitución.
-- WorkoutSession: id, profileId, planId opcional, gymLocationId, inicio, fin, esfuerzo, notas, estado y snapshot de contexto de plan/equipamiento relevante.
+- WorkoutSession: id, profileId, planId opcional, routineVersionId opcional, gymLocationId, inicio, fin, esfuerzo, notas, estado, deviationsSnapshot y snapshot de contexto de plan/equipamiento relevante.
 - ExerciseSet: id, sesión, ejercicio/variante, número, repeticiones, carga, unidad, RIR/RPE y fecha.
 - DiscomfortEntry: id, perfil, sesión opcional, zona, momento, intensidad, descripción y fecha.
 - RestTimerPreference: id, scopeType (global/plan/exercise), scopeId opcional, defaultDurationSeconds, delayPresetsSeconds, extensionPresetsSeconds, soundEnabled, vibrationEnabled, notificationEnabled, updatedAt.
@@ -25,6 +31,10 @@ Modelo conceptual sujeto a revisión antes de fijar Room. Minimizar datos person
 - Cada perfil puede tener muchas ubicaciones de entrenamiento; cada equipo pertenece a una ubicación.
 - Una sesión registra perfil, ubicación y contexto de programa concretos.
 - El historial no cambia si se modifica posteriormente el inventario o la plantilla.
+- **Cada cambio de rutina crea una RoutineVersion nueva; nunca actualizar versiones utilizadas por sesiones anteriores.**
+- **Las rutinas profesionales deben conservar parámetros originales, fuente, fecha, modo de fidelidad y límites autorizados. No inferir autorización a partir de una preferencia del usuario.**
+- **Los parámetros omitidos permanecen nulos; no completar cargas, repeticiones o descansos por conjetura.**
+- **Guardar por separado el planificado, lo realizado y las desviaciones confirmadas durante la sesión.**
 - Archivar una ubicación no elimina sesiones ni registros históricos.
 - Para mancuernas ajustables, almacenar peso de barra/mango, discos por unidad, máximo permitido y combinaciones montables. No inferir cargas por un rango aproximado.
 - Distinguir pares de mancuernas de unidades individuales.
