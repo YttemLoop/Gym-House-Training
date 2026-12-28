@@ -29,7 +29,6 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -42,11 +41,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
-
-private val Forest = Color(0xFF245B4A)
-private val ForestDark = Color(0xFF173E33)
-private val Canvas = Color(0xFFF5F6F2)
-private val Accent = Color(0xFFD8E9DF)
 
 class MainActivity : ComponentActivity() {
     private lateinit var routineViewModel: RoutineViewModel
@@ -70,19 +64,7 @@ private enum class MainTab(val label: String, val marker: String) {
 }
 
 @Composable
-private fun GymHouseTheme(content: @Composable () -> Unit) {
-    MaterialTheme(
-        colorScheme = lightColorScheme(
-            primary = Forest,
-            onPrimary = Color.White,
-            secondary = ForestDark,
-            background = Canvas,
-            surface = Color.White,
-            secondaryContainer = Accent
-        ),
-        content = content
-    )
-}
+private fun GymHouseTheme(content: @Composable () -> Unit) = TempleTheme(content = content)
 
 @Composable
 private fun GymHouseTrainingApp(routineViewModel: RoutineViewModel) {
@@ -141,7 +123,7 @@ private fun OnboardingScreen(
         modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
         verticalArrangement = Arrangement.spacedBy(18.dp)
     ) {
-        Text("GYM HOUSE TRAINING", color = Forest, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+        Text("GYM HOUSE TRAINING", color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
         Text("Tu entrenamiento.\nTus reglas.", style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold)
         Text(
             "Creamos un plan que encaje contigo, con tu tiempo y con el material que tienes. Puedes cambiarlo cuando quieras.",
@@ -155,7 +137,7 @@ private fun OnboardingScreen(
         Button(onClick = onFinish, modifier = Modifier.fillMaxWidth().height(54.dp).testTag("onboarding_continue")) {
             Text("Crear mi espacio")
         }
-        Text("No hay un plan definitivo: lo ajustaremos contigo.", style = MaterialTheme.typography.labelMedium, color = Forest)
+        Text("No hay un plan definitivo: lo ajustaremos contigo.", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
     }
 }
 
@@ -202,7 +184,7 @@ private fun MainShell(
             TopAppBar(
                 title = {
                     Column {
-                        Text("GYM HOUSE", style = MaterialTheme.typography.labelSmall, color = Forest, fontWeight = FontWeight.Bold)
+                        Text("GYM HOUSE", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
                         Text("Training", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                     }
                 }
@@ -253,12 +235,12 @@ private fun HomeScreen(
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Text("Hola. ¿Qué te viene bien hoy?", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
         Text("Tu plan es una propuesta, no una obligación.", style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Card(colors = CardDefaults.cardColors(containerColor = ForestDark)) {
+        Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primary)) {
             Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text("TU OBJETIVO", color = Accent, style = MaterialTheme.typography.labelMedium)
-                Text(goal, color = Color.White, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-                Text("$experience · $days · $minutes", color = Color.White.copy(alpha = 0.88f))
-                Text("Ajustaremos la sesión al tiempo y a tu energía de hoy.", color = Color.White)
+                Text("TU OBJETIVO", color = MaterialTheme.colorScheme.onPrimary, style = MaterialTheme.typography.labelMedium)
+                Text(goal, color = MaterialTheme.colorScheme.onPrimary, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+                Text("$experience · $days · $minutes", color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.88f))
+                Text("Ajustaremos la sesión al tiempo y a tu energía de hoy.", color = MaterialTheme.colorScheme.onPrimary)
             }
         }
         Text("¿Dónde vas a entrenar?", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
@@ -387,7 +369,7 @@ private fun PlaceholderScreen(title: String, body: String, note: String) {
 private fun InfoCard(title: String, value: String) {
     Card {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(title, style = MaterialTheme.typography.labelMedium, color = Forest)
+            Text(title, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
             Text(value, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
         }
     }
