@@ -350,10 +350,10 @@ fun ForjaSessionCard(viewModel: WorkoutSessionViewModel, currentLocation: String
 @Composable
 private fun SessionStatusChip(label: String, paused: Boolean, finished: Boolean, interrupted: Boolean) {
     val color = when {
-        interrupted -> TempleTokens.danger
-        paused -> TempleTokens.straw
-        finished -> TempleTokens.blue
-        else -> TempleTokens.success
+        interrupted -> TempleTokens.statusDanger
+        paused -> TempleTokens.action
+        finished -> TempleTokens.recovery
+        else -> TempleTokens.statusSuccess
     }
     Surface(
         color = color.copy(alpha = 0.14f),
