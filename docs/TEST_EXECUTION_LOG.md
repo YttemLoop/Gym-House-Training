@@ -7,8 +7,16 @@ Este documento es el registro de evidencias reales. El plan de pruebas define qu
 - Versión de app: no asignada para esta campaña.
 - Dispositivo/emulador: pendiente.
 - Build/commit de código bajo prueba: pendiente.
-- Estado de ejecución: **sin pruebas funcionales ejecutadas en esta campaña**.
-- Motivo: este trabajo ha actualizado especificaciones y documentación; no se ha implementado el temporizador ni se ha ejecutado una build Android.
+- Estado de ejecución: **pruebas UI instrumentadas añadidas, aún no ejecutadas**.
+- Motivo: se ha implementado una primera carcasa Compose; no se ha ejecutado todavía Gradle ni un emulador Android. El temporizador, persistencia y lógica de entrenamiento siguen sin implementarse.
+
+## Campaña UI-01 — Onboarding y navegación Compose
+- Fecha: 28-12-2026.
+- Alcance: primera iteración de onboarding y shell principal.
+- Commit de implementación: ver PR de la rama `feature/compose-onboarding-home-shell`.
+- Estado: **Pending**; CI añadida, ejecución pendiente.
+- Pruebas añadidas: completar onboarding, navegar por Entrenar/Progreso/Perfil y seleccionar ubicación.
+- No se declara ninguna prueba como Pass hasta recibir el resultado del workflow.
 
 ## Plantilla por campaña
 
@@ -28,7 +36,8 @@ Este documento es el registro de evidencias reales. El plan de pruebas define qu
 ## Registro histórico
 | Fecha | Alcance | Resultado | Evidencia |
 |---|---|---|---|
-| 28-12-2026 | Especificación UX, temporizador y plan de pruebas | Documentación creada y verificada en GitHub; sin ejecución de pruebas de app | Commits documentales enlazados en README y repositorio |
+| 28-12-2026 | Especificación UX, temporizador y plan de pruebas | Documentación creada y verificada; sin ejecución de pruebas de app | Historial GitHub |
+| 28-12-2026 | UI-01: onboarding y navegación Compose | Implementación y pruebas instrumentadas añadidas; ejecución pendiente | PR feature/compose-onboarding-home-shell |
 
 ## Reglas
 1. Cada ejecución debe usar un commit identificable.
