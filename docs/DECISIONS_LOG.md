@@ -78,3 +78,12 @@ Añadir cada decisión con fecha, contexto, alternativas y consecuencias. No bor
 - Peso y repeticiones son propiedades individuales de cada serie. Se editan inline mediante −/+ y toque en la cifra para teclado numérico. Registrar crea un snapshot; cualquier serie registrada puede editarse mediante acción explícita y se reemplaza sin duplicación; deshacer revierte el último registro. Cambiar una serie no debe modificar las demás.
 - Motivo: rapidez con una mano y precisión de entrada, sin imponer diales ni gestos mantenidos.
 - Consecuencia: incremento de peso inicial de 0,5 kg como control provisional configurable más adelante; la unidad y el paso deberán proceder de equipo/preferencias reales antes de integrarse con inventario. La sesión libre actual no persiste; Room para sesiones/series es requisito antes de declarar el flujo completo.
+
+
+## D-017 — Sesiones y series persistidas localmente
+- Fecha: 28-12-2026 · Estado: Aprobada para primera implementación; validación CI pendiente.
+- Room schema v2 añade `workout_sessions`, `workout_session_exercises` y `workout_sets`. Una sesión conserva estado, fechas, ubicación declarada y referencias opcionales a la rutina/version de origen. Cada ejercicio de sesión conserva un snapshot de nombre y parámetros; cada serie tiene ID estable, posición, carga/unidad, repeticiones, RPE/RIR opcionales, estado y timestamp.
+- El guardado de una serie es transaccional. Editar usa el ID de la serie existente; si el ID ya no existe, la operación falla en lugar de insertar una serie nueva. El ViewModel impide dobles envíos mientras una escritura está en curso. Deshacer elimina solo la última serie.
+- Motivo: evitar pérdida de entrenamiento y preservar el contexto exacto de lo realizado aunque cambien rutinas o catálogo.
+- Consecuencia: migración explícita `MIGRATION_1_2`, sin borrado destructivo. FORJA abre/recupera sesión activa, registra/edita/deshace series y pausa/reanuda. La integración con rutina, ubicación persistida, temporizador persistente, cierre/resumen, historial y exportación quedan pendientes.
+- Unidad de carga actual: kg en sesión libre; paso de UI provisional de 0,5 kg. Debe integrarse con preferencias e inventario antes de ofrecer configuración avanzada.
