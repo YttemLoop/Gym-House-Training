@@ -13,6 +13,8 @@ import kotlinx.coroutines.launch
 data class RoutineUiState(
     val routines: List<RoutineSummary> = emptyList(),
     val isSaving: Boolean = false,
+    val isLoadingVersion: Boolean = false,
+    val loadedVersion: RoutineVersion? = null,
     val message: String? = null,
     val error: String? = null
 )
@@ -59,6 +61,39 @@ class RoutineViewModel(
                 }
             }
         }
+    }
+
+    fun loadVersion(versionId: String) {
+        if (mutableUiState.value.isLoadingVersion) return
+        viewModelScope.launch {
+            mutableUiState.update {
+                it.copy(isLoadingVersion = true, loadedVersion = null, message = null, error = null)
+            }
+            try {
+                val version = repository.loadVersion(versionId)
+                mutableUiState.update {
+                    it.copy(
+                        isLoadingVersion = false,
+                        loadedVersion = version,
+                        error = if (version == null) "No se pudo encontrar esa versión de la rutina." else null
+                    )
+                }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                mutableUiState.update {
+                    it.copy(
+                        isLoadingVersion = false,
+                        loadedVersion = null,
+                        error = "No se pudo cargar la rutina. La versión guardada permanece intacta."
+                    )
+                }
+            }
+        }
+    }
+
+    fun clearLoadedVersion() {
+        mutableUiState.update { it.copy(loadedVersion = null) }
     }
 
     fun clearMessage() {
