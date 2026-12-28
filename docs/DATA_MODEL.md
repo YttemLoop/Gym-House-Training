@@ -21,9 +21,9 @@ El modelo conceptual separa perfil, contexto de salud declarado, ubicaciones, eq
 - DiscomfortEntry: id, profileId, sessionId optional, zone, timing, perceived intensity, description and timestamp.
 - RestTimerPreference / RestTimerState: configuración por alcance y estado con referencia monotónica; no guardar ticks por segundo.
 
-## Esquema Room implementado — versión 1
+## Esquema Room implementado — versión 2
 
-La primera persistencia real cubre únicamente rutinas:
+La persistencia local cubre rutinas versionadas y el primer ciclo de sesión/series:
 
 | Tabla | Responsabilidad |
 |---|---|
@@ -31,12 +31,17 @@ La primera persistencia real cubre únicamente rutinas:
 | routine_versions | Snapshot/versionado inmutable; índice único (routineId, versionNumber) |
 | routine_days | Sesiones ordenadas por versión |
 | routine_exercises | Ejercicios ordenados por sesión, parámetros y conjuntos de etiquetas |
+| workout_sessions | Sesión, estado, ubicación declarada, referencias opcionales a rutina/version y estado reservado del temporizador |
+| workout_session_exercises | Ejercicio ejecutado y snapshot de nombre/parámetros de origen, independiente de cambios posteriores en catálogo o rutina |
+| workout_sets | Registro individual por serie: carga/unidad, repeticiones, RPE/RIR opcionales, estado, fecha y nota |
 
-Relaciones con borrado en cascada desde rutina → versión → sesión → ejercicio. Guardar una versión se ejecuta en una transacción: calcula el siguiente número, inserta versión y detalles y actualiza la rutina actual. Las filas de persistencia tienen IDs propios para permitir copiar los mismos IDs de dominio a nuevas versiones sin colisiones.
+Relaciones: rutina → versión → día → ejercicio; sesión → ejercicio de sesión → serie. Las relaciones de ejecución usan claves foráneas con borrado en cascada. El guardado de una serie y la creación inicial del ejercicio de sesión se realizan dentro de una transacción. Los identificadores de sesión, ejercicio y serie son estables; editar una serie actualiza su fila y no crea otra. Deshacer elimina solo la última serie. Los taps repetidos se bloquean en ViewModel mientras el guardado está en curso.
 
-Room almacena sets de etiquetas mediante un TypeConverter; el modelo de dominio permanece independiente de Room. El repositorio mapea entidades y dominios; el ViewModel expone StateFlow a Compose. El esquema se exporta desde KSP a android/app/schemas.
+La migración explícita `MIGRATION_1_2` conserva las cuatro tablas de rutinas y añade las tres tablas de ejecución; no se utiliza destructive migration. El schema se exporta desde KSP a `android/app/schemas` y CI comprueba la versión 2.
 
-**Límites de la versión 1:** no hay todavía edición/carga de rutinas guardadas desde UI, archivo/duplicado, perfil persistente, ubicaciones/equipo, catálogo, sesiones de entrenamiento, exportación ni migraciones desde una versión anterior. Room schema v1 es el primer esquema; debe añadirse cada migración antes de publicar datos persistentes a usuarios.
+La UI FORJA abre o recupera una sesión activa al entrar en Entrenar, muestra el estado, registra/edita/deshace series y permite pausar/reanudar. Los datos se guardan en Room y se recuperan al recrear la vista o reabrir la base local. La sesión libre todavía no está conectada a rutinas guardadas, inventario ni catálogo.
+
+**Límites de la versión 2:** no están conectados a UI la finalización/resumen de sesión ni la recuperación de una sesión finalizada como nuevo entrenamiento; el temporizador aún no escribe/recupera su estado aunque la entidad reserva sus campos. No hay todavía persistencia de perfil, preferencias, ubicaciones, inventario ni exportación/importación. Migración y tests instrumentados deben pasar CI antes de declarar esta versión validada.
 
 ## Reglas de integridad
 - Cada cambio crea una RoutineVersion nueva; nunca actualizar versiones utilizadas por sesiones anteriores.
