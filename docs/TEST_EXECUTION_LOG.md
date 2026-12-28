@@ -24,7 +24,9 @@ Este documento es el registro de evidencias reales. El plan de pruebas define qu
   - Build y pruebas unitarias: **Pass**.
   - Android instrumented tests: **Fail/Blocked por infraestructura**. Los logs muestran que el emulador `emulator-5554` no llegó a estar disponible y terminó con `Timeout waiting for emulator to boot`; no se alcanzó a ejecutar la suite Compose.
   - No atribuir este resultado a un fallo funcional de la app.
-- Workflow `52311850417`: estado **In progress** en la última comprobación. Job de build/unit tests en ejecución; todavía sin artefacto publicado en el momento de la consulta.
+- Workflow `52311850417` (commit `047d9a7`): build y unit tests **Pass**; artefacto APK publicado. Las pruebas instrumentadas continuaban en ejecución en la última comprobación; resultado global aún no cerrado.
+- Artefacto `gym-house-training-debug-apk`, ID `18054799987`, tamaño 10,794,269 bytes, creado 28-12-2026 14:11:57 UTC, expiración 29-12-2026 14:11:55 UTC. Es la APK de ese commit, anterior a los últimos cambios de validación UI.
+- Workflow `52312488623` (commit `60a38c9`): build y unit tests en ejecución para el código más reciente; artefacto aún pendiente.
 
 ## Campaña ROUT-UI-01 — Constructor Compose
 - Fecha: 28-12-2026.
@@ -32,7 +34,7 @@ Este documento es el registro de evidencias reales. El plan de pruebas define qu
 - Flujo implementado: seleccionar modalidad personal/propuesta/profesional; añadir sesiones; añadir ejercicios; configurar series, rango de repeticiones y descanso; guardar borrador como snapshot de dominio.
 - La modalidad de propuesta todavía no genera ejercicios automáticamente; la interfaz lo explica.
 - Los borradores siguen en memoria y se pierden al cerrar la app; Room aún no está integrado.
-- Prueba instrumentada añadida para crear un borrador personal. Estado: **Pending CI**.
+- Prueba instrumentada añadida para crear un borrador personal. Estado: **Pending CI**; la ejecución que contiene esta prueba es la `52312488623`.
 - Validación de campos añadida para rangos de repeticiones y valores numéricos. Prueba negativa incluida en el plan, pendiente de automatizar y ejecutar.
 
 ## Política de APK y almacenamiento
@@ -63,7 +65,7 @@ Este documento es el registro de evidencias reales. El plan de pruebas define qu
 | 28-12-2026 | Especificación UX, temporizador y plan de pruebas | Documentación creada; sin ejecución de pruebas de app | Historial GitHub |
 | 28-12-2026 | UI-01: onboarding y navegación Compose | Build inicial falló por configuración AndroidX; instrumentadas omitidas; corregido | Workflow 52306595681 |
 | 28-12-2026 | ROUT-01: dominio y política de rutinas | Build y unit tests Pass; instrumentadas bloqueadas por timeout de emulador | Workflow 52308712159 |
-| 28-12-2026 | ROUT-UI-01: constructor Compose | Implementación y test añadidos; CI posterior pendiente | Workflow 52311850417 y commits posteriores |
+| 28-12-2026 | ROUT-UI-01: constructor Compose | Implementación y test añadidos; APK previa disponible; build de la versión más reciente pendiente | Workflows 52311850417 y 52312488623 |
 
 ## Reglas
 1. Cada ejecución debe usar un commit identificable.
