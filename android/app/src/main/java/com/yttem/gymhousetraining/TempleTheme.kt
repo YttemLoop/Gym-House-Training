@@ -39,7 +39,12 @@ object TempleTokens {
     val lightMuted = Color(0xFF555E68)
     val lightAction = Color(0xFF855B0A)
     val lightBlue = Color(0xFF315DB2)
+    val lightSuccess = Color(0xFF246B49)
+    val lightDanger = Color(0xFFB9362B)
 
+    val recovery: Color get() = if (isDark) blue else lightBlue
+    val statusSuccess: Color get() = if (isDark) success else lightSuccess
+    val statusDanger: Color get() = if (isDark) danger else lightDanger
     val action: Color get() = if (isDark) straw else lightAction
     val onAction: Color get() = if (isDark) Color(0xFF28200A) else Color.White
     val isDark: Boolean get() = activeDarkTheme
