@@ -244,7 +244,11 @@ fun RoutineBuilderCard(viewModel: RoutineViewModel) {
             entryError?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
 
             val exerciseCount = days.sumOf { it.exercises.size }
-            Text("${days.size} sesiones · $exerciseCount ejercicios añadidos", fontWeight = FontWeight.Medium)
+            val sessionCount = days.size
+            val sessionLabel = if (sessionCount == 1) "sesión" else "sesiones"
+            val exerciseLabel = if (exerciseCount == 1) "ejercicio" else "ejercicios"
+            val exerciseVerb = if (exerciseCount == 1) "añadido" else "añadidos"
+            Text("$sessionCount $sessionLabel · $exerciseCount $exerciseLabel $exerciseVerb", fontWeight = FontWeight.Medium)
             days.forEachIndexed { dayIndex, day ->
                 if (day.exercises.isNotEmpty()) {
                     Text(day.label, style = MaterialTheme.typography.labelLarge)
@@ -325,8 +329,10 @@ fun RoutineBuilderCard(viewModel: RoutineViewModel) {
             if (persistedState.routines.isNotEmpty()) {
                 Text("Rutinas guardadas", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
                 persistedState.routines.forEach { routine ->
+                    val savedSessionLabel = if (routine.sessionCount == 1) "sesión" else "sesiones"
+                    val savedExerciseLabel = if (routine.exerciseCount == 1) "ejercicio" else "ejercicios"
                     Text(
-                        "${routine.name} · v${routine.currentVersionNumber} · ${routine.sessionCount} sesiones · ${routine.exerciseCount} ejercicios",
+                        "${routine.name} · v${routine.currentVersionNumber} · ${routine.sessionCount} $savedSessionLabel · ${routine.exerciseCount} $savedExerciseLabel",
                         style = MaterialTheme.typography.bodySmall
                     )
                 }
