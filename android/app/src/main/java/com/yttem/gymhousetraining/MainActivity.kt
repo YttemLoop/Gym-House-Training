@@ -48,6 +48,7 @@ import kotlinx.coroutines.delay
 
 class MainActivity : ComponentActivity() {
     private lateinit var routineViewModel: RoutineViewModel
+    private lateinit var workoutSessionViewModel: WorkoutSessionViewModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -56,7 +57,11 @@ class MainActivity : ComponentActivity() {
             this,
             RoutineViewModelFactory(app.container.routineRepository)
         )[RoutineViewModel::class.java]
-        setContent { GymHouseTrainingApp(routineViewModel) }
+        workoutSessionViewModel = ViewModelProvider(
+            this,
+            WorkoutSessionViewModelFactory(app.container.workoutSessionRepository)
+        )[WorkoutSessionViewModel::class.java]
+        setContent { GymHouseTrainingApp(routineViewModel, workoutSessionViewModel) }
     }
 }
 
@@ -71,7 +76,7 @@ private enum class MainTab(val label: String, val marker: String) {
 private fun GymHouseTheme(content: @Composable () -> Unit) = TempleTheme(content = content)
 
 @Composable
-private fun GymHouseTrainingApp(routineViewModel: RoutineViewModel) {
+private fun GymHouseTrainingApp(routineViewModel: RoutineViewModel, workoutSessionViewModel: WorkoutSessionViewModel) {
     var onboardingComplete by remember { mutableStateOf(false) }
     var selectedTab by remember { mutableStateOf(MainTab.HOME) }
     var selectedLocation by remember { mutableStateOf("Casa") }
@@ -214,7 +219,7 @@ private fun MainShell(
         ) {
             when (selectedTab) {
                 MainTab.HOME -> HomeScreen(selectedLocation, onLocationChange, goal, experience, daysPerWeek, minutes, onStart = { onTabChange(MainTab.TRAIN) })
-                MainTab.TRAIN -> TrainingScreen(selectedLocation, routineViewModel)
+                MainTab.TRAIN -> TrainingScreen(selectedLocation, routineViewModel, workoutSessionViewModel)
                 MainTab.PROGRESS -> PlaceholderScreen(
                     title = "Tu progreso, a tu ritmo",
                     body = "Aquí verás tendencias de fuerza, constancia y evolución. No compararemos ejercicios que no sean equivalentes ni convertiremos el descanso en una penalización.",
@@ -271,11 +276,11 @@ private fun HomeScreen(
 }
 
 @Composable
-private fun TrainingScreen(location: String, routineViewModel: RoutineViewModel) {
+private fun TrainingScreen(location: String, routineViewModel: RoutineViewModel, workoutSessionViewModel: WorkoutSessionViewModel) {
     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
         Text("Entrenar", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
         Text("Ubicación activa: $location", color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold)
-        ForjaSessionCard()
+        ForjaSessionCard(workoutSessionViewModel)
         RestTimerCard()
         RoutineBuilderCard(routineViewModel)
     }
