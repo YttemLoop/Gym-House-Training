@@ -48,6 +48,18 @@ fun ForjaSessionCard(viewModel: WorkoutSessionViewModel, currentLocation: String
         exercise?.exerciseNameSnapshot?.let { exerciseName = it }
     }
 
+    LaunchedEffect(uiState.isSavingSet, uiState.error, completedSets, editingSetId) {
+        val editedId = editingSetId
+        if (
+            editedId != null &&
+            !uiState.isSavingSet &&
+            uiState.error == null &&
+            completedSets.any { it.id == editedId && it.loadValue == load && it.repetitions == reps }
+        ) {
+            editingSetId = null
+        }
+    }
+
     val load = loadText.replace(',', '.').toDoubleOrNull()
     val reps = repsText.toIntOrNull()
     val isPaused = session?.session?.status == "PAUSED"
@@ -170,7 +182,6 @@ fun ForjaSessionCard(viewModel: WorkoutSessionViewModel, currentLocation: String
                                 repetitions = requireNotNull(reps),
                                 setId = editingSetId
                             )
-                            editingSetId = null
                             inputError = null
                         } else {
                             inputError = "Revisa el ejercicio, el peso y las repeticiones."
