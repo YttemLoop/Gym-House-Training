@@ -26,7 +26,7 @@ Prototipo Compose 0.1.0. Incluye onboarding básico, navegación Inicio/Entrenar
 - [Registro de ejecución](docs/TEST_EXECUTION_LOG.md)
 
 ## Skills y agentes
-- Skills compatibles con el formato abierto Agent Skills en .agents/skills/.
+- Skills compatibles con el formato abierto [Agent Skills](https://agentskills.io/specification) en .agents/skills/.
 - Definiciones de agentes reutilizables en .github/agents/.
 - Roles y handoffs: docs/AGENT_TEAM.md.
 - Estas definiciones son instrucciones reutilizables; no implican que agentes autónomos estén ejecutándose.
