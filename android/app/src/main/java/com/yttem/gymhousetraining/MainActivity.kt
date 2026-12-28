@@ -270,7 +270,7 @@ private fun HomeScreen(
 private fun TrainingScreen(location: String, routineViewModel: RoutineViewModel) {
     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
         Text("Entrenar", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
-        Text("Ubicación activa: $location", color = Forest, fontWeight = FontWeight.SemiBold)
+        Text("Ubicación activa: $location", color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold)
         ForjaSessionCard()
         RestTimerCard()
         RoutineBuilderCard(routineViewModel)
@@ -297,7 +297,7 @@ private fun RestTimerCard() {
 
     Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)) {
         Column(Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Text("DESCANSO", style = MaterialTheme.typography.labelMedium, color = Forest, fontWeight = FontWeight.Bold)
+            Text("DESCANSO", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
             Text(timeLabel, style = MaterialTheme.typography.displayMedium, fontWeight = FontWeight.Bold, modifier = Modifier.testTag("rest_timer_value"))
             when (timerSnapshot.status) {
                 RestTimerStatus.IDLE -> Text("Elige cuándo empezar a descansar.")
