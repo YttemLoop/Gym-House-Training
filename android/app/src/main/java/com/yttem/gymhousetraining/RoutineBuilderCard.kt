@@ -26,13 +26,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
 /**
- * In-memory routine editor. Persistence and immutable history remain separate follow-up work.
+ * Routine editor. Unsaved changes remain local to this screen; saved versions are persisted through the ViewModel.
  * Exercise identity is stable while editing or reordering within the current draft.
  */
 @Composable
 fun RoutineBuilderCard(viewModel: RoutineViewModel) {
     val persistedState by viewModel.uiState.collectAsState()
-    val routineId = remember { "routine-\${UUID.randomUUID()}" }
+    val routineId = remember { "routine-${UUID.randomUUID()}" }
     var routineName by remember { mutableStateOf("Mi rutina") }
     var mode by remember { mutableStateOf(RoutineMode.PERSONAL) }
     var fidelity by remember { mutableStateOf(RoutineFidelity.FAITHFUL) }
@@ -43,7 +43,6 @@ fun RoutineBuilderCard(viewModel: RoutineViewModel) {
     var restText by remember { mutableStateOf("90") }
     var selectedDayIndex by remember { mutableStateOf(0) }
     var editingExerciseId by remember { mutableStateOf<String?>(null) }
-    var savedSummary by remember { mutableStateOf<String?>(null) }
     var entryError by remember { mutableStateOf<String?>(null) }
     val days = remember {
         mutableStateListOf(RoutineDay(id = "day-1", label = "Sesión A", exercises = emptyList()))
@@ -69,7 +68,6 @@ fun RoutineBuilderCard(viewModel: RoutineViewModel) {
             else -> "${exercise.repsMin}-${exercise.repsMax}"
         }
         restText = exercise.restSeconds?.toString().orEmpty()
-        savedSummary = null
         entryError = null
     }
 
@@ -82,7 +80,7 @@ fun RoutineBuilderCard(viewModel: RoutineViewModel) {
             Text("Crea tu propio programa o registra uno que te haya indicado un profesional.")
             OutlinedTextField(
                 value = routineName,
-                onValueChange = { routineName = it; savedSummary = null },
+                onValueChange = { routineName = it },
                 label = { Text("Nombre de la rutina") },
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true
@@ -92,18 +90,18 @@ fun RoutineBuilderCard(viewModel: RoutineViewModel) {
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     FilterChip(
                         selected = mode == RoutineMode.PERSONAL,
-                        onClick = { mode = RoutineMode.PERSONAL; savedSummary = null },
+                        onClick = { mode = RoutineMode.PERSONAL },
                         label = { Text("Personal") }
                     )
                     FilterChip(
                         selected = mode == RoutineMode.APP_PROPOSAL,
-                        onClick = { mode = RoutineMode.APP_PROPOSAL; savedSummary = null },
+                        onClick = { mode = RoutineMode.APP_PROPOSAL },
                         label = { Text("Adaptada") }
                     )
                 }
                 FilterChip(
                     selected = mode == RoutineMode.PROFESSIONAL,
-                    onClick = { mode = RoutineMode.PROFESSIONAL; savedSummary = null },
+                    onClick = { mode = RoutineMode.PROFESSIONAL },
                     label = { Text("Indicada por profesional") }
                 )
             }
@@ -122,7 +120,7 @@ fun RoutineBuilderCard(viewModel: RoutineViewModel) {
                 )
                 OutlinedTextField(
                     value = professionalSource,
-                    onValueChange = { professionalSource = it; savedSummary = null },
+                    onValueChange = { professionalSource = it },
                     label = { Text("Profesional o referencia (opcional)") },
                     modifier = Modifier.fillMaxWidth(),
                     singleLine = true
@@ -131,12 +129,12 @@ fun RoutineBuilderCard(viewModel: RoutineViewModel) {
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     FilterChip(
                         selected = fidelity == RoutineFidelity.FAITHFUL,
-                        onClick = { fidelity = RoutineFidelity.FAITHFUL; savedSummary = null },
+                        onClick = { fidelity = RoutineFidelity.FAITHFUL },
                         label = { Text("Fiel") }
                     )
                     FilterChip(
                         selected = fidelity == RoutineFidelity.AUTHORIZED_LOGISTICS,
-                        onClick = { fidelity = RoutineFidelity.AUTHORIZED_LOGISTICS; savedSummary = null },
+                        onClick = { fidelity = RoutineFidelity.AUTHORIZED_LOGISTICS },
                         label = { Text("Alternativas autorizadas") }
                     )
                 }
@@ -165,14 +163,13 @@ fun RoutineBuilderCard(viewModel: RoutineViewModel) {
                         days.add(RoutineDay("day-${UUID.randomUUID()}", label, emptyList()))
                         selectedDayIndex = index
                         clearEditor()
-                        savedSummary = null
-                    },
+                                    },
                     label = { Text("+ Sesión") }
                 )
             }
             OutlinedTextField(
                 value = exerciseName,
-                onValueChange = { exerciseName = it; savedSummary = null; entryError = null },
+                onValueChange = { exerciseName = it; entryError = null },
                 label = { Text("Ejercicio o variante") },
                 modifier = Modifier.fillMaxWidth().testTag("routine_exercise_name"),
                 singleLine = true
@@ -180,14 +177,14 @@ fun RoutineBuilderCard(viewModel: RoutineViewModel) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedTextField(
                     value = setsText,
-                    onValueChange = { setsText = it; savedSummary = null; entryError = null },
+                    onValueChange = { setsText = it; entryError = null },
                     label = { Text("Series") },
                     modifier = Modifier.weight(1f),
                     singleLine = true
                 )
                 OutlinedTextField(
                     value = repsText,
-                    onValueChange = { repsText = it; savedSummary = null; entryError = null },
+                    onValueChange = { repsText = it; entryError = null },
                     label = { Text("Repeticiones (p. ej. 8-12)") },
                     modifier = Modifier.weight(2f),
                     singleLine = true
@@ -195,7 +192,7 @@ fun RoutineBuilderCard(viewModel: RoutineViewModel) {
             }
             OutlinedTextField(
                 value = restText,
-                onValueChange = { restText = it; savedSummary = null; entryError = null },
+                onValueChange = { restText = it; entryError = null },
                 label = { Text("Descanso en segundos (opcional)") },
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true
@@ -234,8 +231,7 @@ fun RoutineBuilderCard(viewModel: RoutineViewModel) {
                         }
                         days[selectedDayIndex] = current.copy(exercises = updated)
                         clearEditor()
-                        savedSummary = null
-                    } else {
+                                    } else {
                         entryError = "Revisa el ejercicio, las series, el rango de repeticiones y el descanso."
                     }
                 },
@@ -273,8 +269,7 @@ fun RoutineBuilderCard(viewModel: RoutineViewModel) {
                                             val item = reordered.removeAt(exerciseIndex)
                                             reordered.add(exerciseIndex - 1, item)
                                             days[dayIndex] = day.copy(exercises = reordered)
-                                            savedSummary = null
-                                        }
+                                                                            }
                                     },
                                     enabled = exerciseIndex > 0,
                                     modifier = Modifier.testTag("routine_move_up_${dayIndex}_${exerciseIndex}")
@@ -286,8 +281,7 @@ fun RoutineBuilderCard(viewModel: RoutineViewModel) {
                                             val item = reordered.removeAt(exerciseIndex)
                                             reordered.add(exerciseIndex + 1, item)
                                             days[dayIndex] = day.copy(exercises = reordered)
-                                            savedSummary = null
-                                        }
+                                                                            }
                                     },
                                     enabled = exerciseIndex < day.exercises.lastIndex,
                                     modifier = Modifier.testTag("routine_move_down_${dayIndex}_${exerciseIndex}")
@@ -296,8 +290,7 @@ fun RoutineBuilderCard(viewModel: RoutineViewModel) {
                                     onClick = {
                                         days[dayIndex] = day.copy(exercises = day.exercises.filterNot { it.id == exercise.id })
                                         if (editingExerciseId == exercise.id) clearEditor()
-                                        savedSummary = null
-                                    },
+                                                                    },
                                     modifier = Modifier.testTag("routine_delete_exercise_${dayIndex}_${exerciseIndex}")
                                 ) { Text("Eliminar") }
                             }
@@ -308,14 +301,14 @@ fun RoutineBuilderCard(viewModel: RoutineViewModel) {
             Button(
                 onClick = {
                     val snapshot = RoutineVersion(
-                        routineId = "routine-${routineName.trim().lowercase().replace(" ", "-")}",
+                        routineId = routineId,
                         version = 1,
                         mode = mode,
                         fidelity = if (mode == RoutineMode.PROFESSIONAL) fidelity else RoutineFidelity.FAITHFUL,
                         professionalSource = professionalSource.takeIf { mode == RoutineMode.PROFESSIONAL && it.isNotBlank() },
                         days = days.toList()
                     )
-                    savedSummary = "${routineName.trim()} guardada como borrador · ${snapshot.days.size} sesiones · ${snapshot.days.sumOf { it.exercises.size }} ejercicios."
+                    viewModel.saveRoutine(routineName.trim(), snapshot)
                 },
                 modifier = Modifier.fillMaxWidth().testTag("routine_save_draft"),
                 enabled = routineName.isNotBlank() && exerciseCount > 0 && editingExerciseId == null && !persistedState.isSaving
@@ -333,13 +326,13 @@ fun RoutineBuilderCard(viewModel: RoutineViewModel) {
                 Text("Rutinas guardadas", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
                 persistedState.routines.forEach { routine ->
                     Text(
-                        "\${routine.name} · v\${routine.currentVersionNumber} · \${routine.sessionCount} sesiones · \${routine.exerciseCount} ejercicios",
+                        "${routine.name} · v${routine.currentVersionNumber} · ${routine.sessionCount} sesiones · ${routine.exerciseCount} ejercicios",
                         style = MaterialTheme.typography.bodySmall
                     )
                 }
             }
             Text(
-                "Primera versión: los borradores viven en memoria y se perderán al cerrar la app. La persistencia local, el catálogo validado y la edición de alternativas profesionales se implementarán después.",
+                "El borrador sin guardar vive en esta pantalla. Las rutinas guardadas se conservan localmente con versiones; el catálogo validado y la edición de alternativas profesionales llegarán en fases posteriores.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
