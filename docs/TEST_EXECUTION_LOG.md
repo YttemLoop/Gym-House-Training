@@ -7,9 +7,9 @@ Este documento es el registro de evidencias reales. El plan de pruebas define qu
 - Versión de app: no asignada para esta campaña.
 - Dispositivo/emulador: pendiente.
 - Build/commit de código bajo prueba: rama `feature/compose-onboarding-home-shell`.
-- Estado: **CI ejecutada; build bloqueada por configuración AndroidX**.
-- Motivo: faltaba `android.useAndroidX=true` en `gradle.properties`. El fallo ocurre en `:app:checkDebugAarMetadata`, antes de compilar el código Kotlin o ejecutar tests.
-- Corrección aplicada: añadido `gradle.properties` con AndroidX habilitado y opciones Gradle básicas. Pendiente nueva ejecución CI para verificar la corrección.
+- Estado: **primera ejecución CI fallida; corrección de configuración aplicada y revalidación pendiente**.
+- Motivo observado: faltaba `android.useAndroidX=true` en la raíz del proyecto Gradle Android (`android/gradle.properties`). El fallo ocurrió en `:app:checkDebugAarMetadata`, antes de compilar el código Kotlin o ejecutar tests.
+- Corrección aplicada en `android/gradle.properties`: AndroidX habilitado y opciones Gradle básicas.
 
 ## Campaña UI-01 — Onboarding, navegación y temporizador
 - Fecha: 28-12-2026.
@@ -19,8 +19,8 @@ Este documento es el registro de evidencias reales. El plan de pruebas define qu
 - Build and unit tests: **Fail** por ausencia de `android.useAndroidX=true`.
 - Android instrumented tests: **Skipped**, porque el job de compilación falló.
 - Causa raíz: configuración Gradle del proyecto, no un fallo de test funcional.
-- Corrección: commit `5ca1a00e05593ce179067cd3d6541d89d323e34b`, añade `gradle.properties`.
-- Resultado tras corrección: pendiente de nueva ejecución CI.
+- Corrección: archivo `android/gradle.properties` añadido en commit `2b41672d2a3a54a780bfdeef600f341db72f5186`; archivo raíz mal ubicado eliminado en `42b523e29110b556a0fd41751bc3b7ccbaacb87a`.
+- Revalidación tras la corrección: pendiente de confirmar nueva ejecución de CI.
 - Pruebas añadidas, aún no ejecutadas: completar onboarding, navegar por Entrenar/Progreso/Perfil, seleccionar ubicación, iniciar y ampliar temporizador; unit tests de política y transiciones del temporizador.
 
 ## Plantilla por campaña
@@ -42,7 +42,7 @@ Este documento es el registro de evidencias reales. El plan de pruebas define qu
 | Fecha | Alcance | Resultado | Evidencia |
 |---|---|---|---|
 | 28-12-2026 | Especificación UX, temporizador y plan de pruebas | Documentación creada; sin ejecución de pruebas de app | Historial GitHub |
-| 28-12-2026 | UI-01: onboarding y navegación Compose | CI ejecutada; build bloqueada por configuración AndroidX; instrumented tests omitidas | Workflow 52306595681; commit correctivo 5ca1a00 |
+| 28-12-2026 | UI-01: onboarding y navegación Compose | CI ejecutada; build bloqueada por configuración AndroidX; instrumented tests omitidas; ubicación corregida y revalidación pendiente | Workflow 52306595681; commits 2b41672 y 42b523e |
 
 ## Reglas
 1. Cada ejecución debe usar un commit identificable.
