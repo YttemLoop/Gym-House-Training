@@ -178,8 +178,8 @@ fun ForjaSessionCard(viewModel: WorkoutSessionViewModel, currentLocation: String
                                 onValueChange = { loadText = it; inputError = null },
                                 label = "CARGA",
                                 unit = "kg",
-                                decrementLabel = "Reducir peso",
-                                incrementLabel = "Aumentar peso",
+                                decrementLabel = "Reducir peso en medio kilogramo",
+                                incrementLabel = "Aumentar peso en medio kilogramo",
                                 decrement = {
                                     val current = loadText.replace(',', '.').toDoubleOrNull() ?: 0.0
                                     loadText = (current - 0.5).coerceAtLeast(0.0).formatLoad()
@@ -197,8 +197,8 @@ fun ForjaSessionCard(viewModel: WorkoutSessionViewModel, currentLocation: String
                                 onValueChange = { repsText = it; inputError = null },
                                 label = "REPETICIONES",
                                 unit = "reps",
-                                decrementLabel = "Reducir repeticiones",
-                                incrementLabel = "Aumentar repeticiones",
+                                decrementLabel = "Reducir una repetición",
+                                incrementLabel = "Aumentar una repetición",
                                 decrement = {
                                     val current = repsText.toIntOrNull() ?: 1
                                     repsText = (current - 1).coerceAtLeast(1).toString()
