@@ -207,4 +207,5 @@ abstract class RoutineDao {
 @TypeConverters(RoutineConverters::class)
 abstract class GymHouseDatabase : RoomDatabase() {
     abstract fun routineDao(): RoutineDao
+    abstract fun workoutSessionDao(): WorkoutSessionDao
 }
