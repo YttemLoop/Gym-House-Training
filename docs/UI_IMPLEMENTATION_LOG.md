@@ -49,7 +49,8 @@ Estado: UI inicial y primer constructor de rutinas añadidos; build y pruebas CI
 - Primera ejecución CI (run 52306595681): falló en `:app:checkDebugAarMetadata` porque faltaba `android.useAndroidX=true`; las pruebas instrumentadas quedaron omitidas.
 - Run 52308618277: cancelado antes de concluir.
 - Run 52308712159: fallo; revisar logs para determinar causa exacta.
-- Run 52311850417: CI ejecutándose al registrar esta actualización. Incluye la primera versión del constructor y la política de artefactos APK de retención corta. No declarar ningún test como Pass hasta recibir evidencia.
+- Run 52311850417 (commit 047d9a7): build y pruebas unitarias **Pass**; APK de depuración generada y artefacto publicado (10,794,269 bytes; caduca 29-12-2026 14:11:55 UTC). Las pruebas instrumentadas seguían ejecutándose al registrar esta actualización; el resultado final no está confirmado.
+- Run 52312488623 (commit 60a38c9): build/unit tests en ejecución para la versión posterior con validación de entradas y test Compose del constructor. Artefacto pendiente.
 
 ## Próxima iteración técnica
 1. Confirmar build y tests del workflow 52311850417 y de la ejecución que incluya el nuevo test UI.
