@@ -49,7 +49,7 @@ fun ForjaSessionCard(viewModel: WorkoutSessionViewModel) {
     val load = loadText.replace(',', '.').toDoubleOrNull()
     val reps = repsText.toIntOrNull()
     val isPaused = session?.session?.status == "PAUSED"
-    val canRegister = !uiState.isLoading && session != null && !isPaused &&
+    val canRegister = !uiState.isLoading && !uiState.isSavingSet && session != null && !isPaused &&
         exerciseName.isNotBlank() && load != null && load.isFinite() && load >= 0.0 &&
         reps != null && reps in 1..999
 
@@ -177,7 +177,7 @@ fun ForjaSessionCard(viewModel: WorkoutSessionViewModel) {
                     enabled = canRegister,
                     modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp).testTag("forja_register_set")
                 ) {
-                    Text(if (editingSetId == null) "Registrar serie" else "Guardar cambios")
+                    Text(if (uiState.isSavingSet) "Guardando…" else if (editingSetId == null) "Registrar serie" else "Guardar cambios")
                 }
 
                 if (isPaused) {
