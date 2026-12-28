@@ -51,7 +51,7 @@ Estado: UI inicial y primer constructor de rutinas añadidos; build y pruebas CI
 - Run 52308712159: fallo; revisar logs para determinar causa exacta.
 - Run 52311850417 (commit 047d9a7): build y pruebas unitarias **Pass**; APK de depuración generada y artefacto publicado (10,794,269 bytes; caduca 29-12-2026 14:11:55 UTC). Las pruebas instrumentadas seguían ejecutándose al registrar esta actualización; el resultado final no está confirmado.
 - Run 52312488623 (commit 60a38c9): build y unit tests **Pass**; APK generada y artefacto publicado (10,795,371 bytes; caduca 29-12-2026 14:14:53 UTC). Incluye validación de entradas y test Compose añadido. Las pruebas instrumentadas siguen en ejecución; no se declara CI global Pass.
-- Run 52312892640 (commit 9373fc9): pendiente; incorpora publicación de un enlace estable de release que reemplaza la APK anterior en cada build correcto.
+- Run 52312892640 (commit 9373fc9): build, unit tests y publicación de APK **Pass**; pruebas instrumentadas **Fail/Blocked por infraestructura**. El emulador no llegó a aparecer en ADB (`emulator-5554 not found`) y el job terminó con `Timeout waiting for emulator to boot`; no se ejecutó la suite Compose. La release estable `latest-dev` sí quedó creada y publicada.\n- Run 52317283975 (commit a030000f, editor de ejercicios): build y unit tests en ejecución al actualizar este registro; el test instrumentado de edición/reordenación/eliminación está pendiente de ejecución.\n- Run 52317326146 (commit 0a7049c, tests Compose adicionales): en cola al actualizar este registro.
 
 ## Próxima iteración técnica
 1. Confirmar build y tests del workflow 52311850417 y de la ejecución que incluya el nuevo test UI.
