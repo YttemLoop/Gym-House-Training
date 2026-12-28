@@ -73,7 +73,9 @@ class MainActivityTest {
         composeRule.onNodeWithText("Mis rutinas").assertExists()
         addExercise("Sentadilla goblet")
         composeRule.onNodeWithTag("routine_save_draft").performScrollTo().performClick()
-        composeRule.onNodeWithText(Regex("Mi rutina guardada como borrador.*1 ejercicios")).assertExists()
+        composeRule.onNodeWithText("Mi rutina guardada · versión 1").assertExists()
+        composeRule.onNodeWithText("Rutinas guardadas").assertExists()
+        composeRule.onNodeWithText(Regex("Mi rutina · v1 · 1 sesiones · 1 ejercicios")).assertExists()
     }
 
     @Test
