@@ -18,7 +18,8 @@ class AppContainer(application: Application) {
         application,
         GymHouseDatabase::class.java,
         "gym-house-training.db"
-    ).build()
+    ).addMigrations(MIGRATION_1_2).build()
 
     val routineRepository: RoutineRepository = RoomRoutineRepository(database.routineDao())
+    val workoutSessionRepository: WorkoutSessionRepository = RoomWorkoutSessionRepository(database.workoutSessionDao())
 }
