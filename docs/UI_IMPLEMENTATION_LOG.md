@@ -85,3 +85,10 @@ Estado: UI inicial y primer constructor de rutinas añadidos; build y pruebas CI
 - Test Compose de creación actualizado para comprobar que la rutina guardada aparece en el listado.
 - Límites actuales: solo se persisten rutinas; borradores no guardados siguen en memoria. Aún no se pueden cargar/editar rutinas persistidas desde UI; perfil, ubicación, inventario, sesión real, historial de entrenamientos y preferencias siguen pendientes.
 - Estado CI de esta implementación: workflow 52320893034 pendiente de ejecución al registrar este cambio. No declarar compilación ni tests aprobados hasta revisar el resultado.
+
+
+### Corrección de estado CI — 28-12-2026
+- El run 52320893034 y otros runs intermedios se cancelaron por nuevas actualizaciones de la rama; no ejecutaron la validación Room.
+- Run 52320382812: build/unit tests y publicación de APK correctos; instrumented tests en curso con TCG, código anterior a Room.
+- Run 52321655986: ejecución pendiente con el código Room más reciente (commit b72a6a5); incluye verificación y artifact del schema Room.
+- La APK latest-dev todavía no contiene Room. No presentar el nuevo guardado local como probado hasta completar run 52321655986.
