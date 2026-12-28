@@ -139,3 +139,13 @@ Estado: UI inicial y primer constructor de rutinas añadidos; build y pruebas CI
 - La tarjeta de descanso usa el azul de recuperación, cifra destacada y estado legible; el azul no se usa como color de la acción principal.
 - Añadido test de jerarquía visual FORJA y actualizado el test de navegación que todavía esperaba una pantalla de ejemplo.
 - Estado: código y documentación actualizados en `feature/forja-visual-system`; falta CI, revisión en emulador y publicación de APK. No afirmar que el usuario ya puede ver este diseño hasta que la nueva APK esté publicada.
+
+
+## Actualización 28-12-2026 — Home alineado con Temple/FORJA
+
+- Se ha refinado la pantalla Inicio para abandonar la tarjeta azul genérica como elemento dominante y aplicar jerarquía Temple: contexto breve, objetivo actual en superficie acero/hueso, selector de ubicación y siguiente paso en una tarjeta separada.
+- La acción «VER MI ENTRENAMIENTO» usa el color de acción FORJA y un objetivo táctil mínimo de 60 dp; la forma de esquina forjada se mantiene en las tarjetas principales.
+- Se han diferenciado los marcadores de navegación de Entrenar y Progreso (antes ambos usaban la misma flecha).
+- Se han actualizado pruebas instrumentadas para verificar los nuevos bloques de Inicio y el texto de ubicación.
+- Incidencia CI detectada y corregida: diez interpolaciones Kotlin en `ForjaSessionCard.kt` estaban escapadas como texto literal (`\\${...}`), causando errores de compilación en la línea de los textos de serie e historial. El escape accidental se ha eliminado en un commit específico.
+- Validación pendiente: confirmar que GitHub Actions ejecuta build/unit/instrumented tests sobre el último commit; no se ha publicado una APK nueva ni se declara la UI validada visualmente en dispositivo.
