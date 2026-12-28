@@ -94,3 +94,12 @@ Este documento es el registro de evidencias reales. El plan de pruebas define qu
 - No se ha generado ni validado una APK que incluya Room todavía.
 - Las pruebas instrumentadas anteriores no se ejecutaron porque el emulador se lanzó sin aceleración hardware. El log de QEMU identifica el error Software CPU emulation (-accel off) is not supported; el workflow fuerza ahora ANDROID_I_WANT_MY_TCG=yes y usa runner ubuntu-24.04.
 - Otra incidencia CI independiente: la acción softprops falló al actualizar metadata de la release con Resource not accessible by integration. Se ha sustituido por gh release upload --clobber; debe verificarse en el siguiente build.
+
+
+## Verificación de infraestructura TCG — run 52320382812
+
+- Commit bajo prueba: cad8642 (antes de incorporar Room).
+- Build, unit tests y APK: **Pass**.
+- Publicación del artefacto temporal y sustitución del asset latest-dev: **Pass** mediante GitHub CLI.
+- Job instrumentado: **In progress** en la última comprobación. El emulador ya no termina inmediatamente con el error de aceleración; la ejecución debe cerrarse antes de confirmar que TCG ha resuelto el problema.
+- APK publicada por este run todavía no contiene Room. La siguiente ejecución pendiente debe compilar el código Room y ejecutar RoutinePersistenceTest.
