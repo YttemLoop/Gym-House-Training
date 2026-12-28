@@ -92,3 +92,15 @@ Estado: UI inicial y primer constructor de rutinas añadidos; build y pruebas CI
 - Run 52320382812: build/unit tests y publicación de APK correctos; instrumented tests en curso con TCG, código anterior a Room.
 - Run 52321655986: ejecución pendiente con el código Room más reciente (commit b72a6a5); incluye verificación y artifact del schema Room.
 - La APK latest-dev todavía no contiene Room. No presentar el nuevo guardado local como probado hasta completar run 52321655986.
+
+
+## Actualización 28-12-2026 — Temple y FORJA vertical slice
+
+- El usuario aprobó la dirección FORJA y el sistema visual Temple.
+- Añadido `TempleTheme.kt`: esquemas semánticos claro/oscuro, selección según tema del sistema y roles de color. La paleta ya está conectada al shell Compose.
+- Añadido `ForjaSessionCard.kt`: sesión libre con nombre de ejercicio, peso por serie, repeticiones por serie, botones −/+ y teclado numérico, descanso configurable, registro de una pulsación y deshacer última serie.
+- Integrado FORJA en la pestaña Entrenar; se mantiene el temporizador y el constructor de rutinas existentes.
+- Añadido `ForjaSessionCardTest.kt`: verifica edición por stepper, registro, deshacer y bloqueo con ejercicio vacío.
+- Limitaciones explícitas: la sesión libre aún no se persiste; no se recupera tras cerrar la app; no está conectada a rutinas guardadas ni catálogo; no implementa edición retroactiva de series; no se ha validado TalkBack ni texto 200 %.
+- Archivo de fuente Archivo, icono adaptativo, splash y paquete de iconos propios pendientes. La generación del símbolo se aplazó por indisponibilidad temporal del generador de imágenes.
+- Estado CI de este cambio: pendiente de ejecutar/verificar; no marcar build ni tests como Pass hasta consultar el workflow.
