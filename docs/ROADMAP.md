@@ -21,7 +21,7 @@ Leyenda: [x] implementado y validado; [~] implementación en curso o pendiente d
 - [x] Constructor de borradores con sesiones y ejercicios.
 - [x] Edición, eliminación y reordenación de ejercicios en memoria.
 - [~] Aplicar tokens semánticos Temple en tema claro/oscuro; falta tipografía Archivo, revisión de contraste por componente, tamaños y estados.
-- [~] Pantalla FORJA inicial: edición de carga/repeticiones por serie, registro de una pulsación y deshacer; persistencia e integración con rutinas pendientes.
+- [~] Pantalla FORJA inicial: edición de carga/repeticiones por serie, edición de series ya registradas, registro de una pulsación y deshacer; persistencia e integración con rutinas pendientes.
 - [ ] Revisar contraste, TalkBack, escalado y tamaños táctiles.
 - [ ] Completar estados vacío, error, carga, offline y permisos.
 - [~] Ejecutar instrumented tests en CI. Causa raíz anterior: emulador sin aceleración hardware; se ha añadido modo TCG y se espera validación.
