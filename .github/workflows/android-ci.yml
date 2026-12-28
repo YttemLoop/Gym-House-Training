@@ -16,13 +16,14 @@ on:
 permissions:
   contents: read
 
+# Queue newer builds rather than cancelling the run producing the latest candidate APK.
 concurrency:
   group: android-ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build-and-unit-test:
-    name: Build and unit tests
+    name: Build, unit tests and debug APK
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -43,6 +44,14 @@ jobs:
         working-directory: android
         run: gradle --no-daemon :app:testDebugUnitTest :app:assembleDebug
 
+      - name: Publish latest debug APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: gym-house-training-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 1
+
   instrumented-tests:
     name: Android instrumented tests
     needs: build-and-unit-test
@@ -56,11 +65,6 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
-
-      - name: Set up Gradle 8.13
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: "8.13"
 
       - name: Run Compose UI tests on emulator
         uses: reactivecircus/android-emulator-runner@v2
