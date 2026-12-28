@@ -1,12 +1,12 @@
 # Temple — Fase 1: conceptos de pantalla de entrenamiento
 
 - Fecha: 2026-12-28
-- Estado: exploración de diseño; **pendiente de aprobación**
+- Estado: **aprobada por el usuario el 2026-12-28**; alternativa A — FORJA
 - Ámbito: tres alternativas para la pantalla de sesión activa.
 - Plataforma: Android nativo, Kotlin + Jetpack Compose.
 - Principio rector: la aplicación se adapta al usuario, no al contrario.
 
-> Este documento no aprueba todavía la marca Temple, la paleta ni la implementación. La fase 2 no comienza hasta recibir aprobación expresa de una alternativa.
+> Aprobación recibida: FORJA como estructura principal. La aprobación no incluye todavía tokens, paleta final ni implementación. La fase 2 queda documentada por separado y requiere su propia aprobación.
 
 ## 1. Criterios de diseño
 
@@ -114,7 +114,7 @@ El descanso puede usar azul → gris acero como transición de enfriamiento, sie
 - Registrar serie: un toque; confirmación visual inmediata y opción de deshacer.
 - Mantener pulsado: no es el patrón predeterminado ni requisito para registrar.
 - Repeticiones: cifra editable y controles +/−; dial solo como alternativa opcional, nunca única.
-- Carga: cifra editable y teclado numérico; selector de discos solo cuando el inventario real de la ubicación esté configurado.
+- Carga y repeticiones: edición por serie mediante botones −/+ y toque en la cifra para abrir teclado numérico. Cambiar una serie no altera las demás. El selector de discos solo se considera cuando el inventario real de la ubicación esté configurado.
 - Descanso: tiempo grande, pausa/reanudar, +15/+30/+60 configurables, posponer aviso y finalizar. Nunca iniciar la siguiente serie automáticamente.
 - RPE: opcional; selector con valor y etiqueta textual, sin inferirlo a partir de la carga.
 - Editar/omitir: acciones secundarias visibles, no escondidas en gestos.
