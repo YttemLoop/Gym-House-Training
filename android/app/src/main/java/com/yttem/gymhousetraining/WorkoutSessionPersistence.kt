@@ -225,7 +225,7 @@ abstract class WorkoutSessionDao {
 
 
 interface WorkoutSessionRepository {
-    suspend fun getOrCreateActiveSession(): String
+    suspend fun getOrCreateActiveSession(locationName: String?): String
     fun observeSession(sessionId: String): kotlinx.coroutines.flow.Flow<WorkoutSessionWithExercises?>
     suspend fun saveSet(sessionId: String, exerciseName: String, loadKg: Double, repetitions: Int, setId: String?): WorkoutSetEntity
     suspend fun deleteSet(setId: String)
@@ -237,14 +237,14 @@ class RoomWorkoutSessionRepository(
     private val now: () -> Long = System::currentTimeMillis,
     private val newId: () -> String = { UUID.randomUUID().toString() }
 ) : WorkoutSessionRepository {
-    override suspend fun getOrCreateActiveSession(): String {
+    override suspend fun getOrCreateActiveSession(locationName: String?): String {
         val timestamp = now()
         return dao.ensureSession(
             WorkoutSessionEntity(
                 id = newId(),
                 name = "Sesión libre",
                 status = "IN_PROGRESS",
-                locationName = null,
+                locationName = locationName,
                 sourceRoutineId = null,
                 sourceRoutineVersionId = null,
                 startedAtEpochMillis = timestamp,
@@ -306,12 +306,12 @@ class WorkoutSessionViewModel(
 
     private var observingSession = false
 
-    fun startOrResume() {
+    fun startOrResume(locationName: String?) {
         if (observingSession) return
         observingSession = true
         viewModelScope.launch {
             try {
-                val id = repository.getOrCreateActiveSession()
+                val id = repository.getOrCreateActiveSession(locationName)
                 activeSessionId = id
                 repository.observeSession(id).collect { session ->
                     mutableUiState.update { it.copy(session = session, isLoading = false) }
