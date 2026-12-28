@@ -40,6 +40,9 @@ Estados distintos: Diseñado (requisito documentado), Implementado (código), Co
 - ROUT-16 P1: editar un ejercicio existente. Esperado: actualizar sus parámetros sin duplicarlo ni cambiar su identidad.
 - ROUT-17 P1: eliminar un ejercicio. Esperado: eliminar solo el elemento seleccionado y actualizar el recuento.
 - ROUT-18 P1: reordenar ejercicios dentro de una sesión. Esperado: cambiar el orden sin alterar sus parámetros ni otras sesiones.
+- ROUT-19 P0: guardar una rutina personal y cerrar/reabrir la base local. Esperado: rutina y parámetros se recuperan sin pérdidas.
+- ROUT-20 P0: guardar una segunda versión de una rutina. Esperado: el número aumenta y la versión anterior permanece intacta.
+- ROUT-21 P1: provocar un error de persistencia al guardar. Esperado: no mostrar éxito y conservar el borrador en pantalla.
 
 ### Ubicaciones/equipamiento
 - LOC-01 P0: crear casa, urbanización y vacaciones. Esperado: tres ubicaciones independientes.
