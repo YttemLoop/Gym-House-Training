@@ -6,7 +6,7 @@ Aplicación Android nativa de entrenamiento personal adaptable a objetivos, expe
 **La aplicación se adapta al usuario, no al contrario.** El usuario controla duración, frecuencia, ubicación, ejercicios, guía y descansos. Puede reducir, sustituir, aplazar, omitir o descansar sin penalización. Las recomendaciones deben ser explicables y editables.
 
 ## Estado actual
-Prototipo Compose 0.1.0: onboarding básico, navegación Inicio/Entrenar/Progreso/Perfil, selector demostrativo de ubicación, temporizador de descanso y constructor de borradores de rutina. Los datos siguen en memoria; no hay catálogo, inventarios persistidos, sesión guiada, historial ni motor adaptativo. Consulta el [roadmap](docs/ROADMAP.md) y el [registro de implementación](docs/UI_IMPLEMENTATION_LOG.md). No presentar esta versión como producto terminado.
+Prototipo Compose 0.1.0. Incluye onboarding básico, navegación Inicio/Entrenar/Progreso/Perfil, selector demostrativo de ubicación, temporizador, constructor de rutinas y persistencia local de rutinas guardadas mediante Room con versionado inmutable. El borrador que aún no se ha guardado, el onboarding, perfil y ubicaciones siguen en memoria. No hay catálogo validado, inventarios persistidos, sesión guiada, historial de entrenamientos ni motor adaptativo. La nueva capa Room y sus pruebas están pendientes de validación CI. Consulta [roadmap](docs/ROADMAP.md), [registro de implementación](docs/UI_IMPLEMENTATION_LOG.md) y [registro de pruebas](docs/TEST_EXECUTION_LOG.md). No presentar esta versión como producto terminado.
 
 ## Producto y calidad
 - [Product Blueprint](docs/PRODUCT_BLUEPRINT.md): alcance P0/P1/P2 y viajes principales.
@@ -39,4 +39,4 @@ MVP offline-first, sin cuenta obligatoria ni envío de datos de entrenamiento/sa
 
 La APK es de depuración. El enlace se reemplaza en cada build de desarrollo correcto. La compilación no equivale a aprobación de pruebas instrumentadas ni a versión de producción.
 
-Tecnología: Kotlin, Jetpack Compose, AndroidX; Room y DataStore están previstos pero aún no integrados.
+Tecnología actual: Kotlin, Jetpack Compose, Room 2.8.5, KSP y ViewModel para el flujo de rutinas. DataStore y persistencia de perfil/equipamiento están pendientes.
