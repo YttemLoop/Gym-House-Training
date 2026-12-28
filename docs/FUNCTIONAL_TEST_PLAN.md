@@ -126,7 +126,7 @@ Perfiles principiante sin edad (2 días/30 min), intermedio con semana variable 
 - FORJA-01: dejar nombre de ejercicio vacío. Esperado: registrar serie deshabilitado.
 - FORJA-02: introducir ejercicio, aumentar peso con + y repeticiones con +. Esperado: valores visibles y editables antes de registrar.
 - FORJA-03: registrar serie. Esperado: snapshot con número, peso y repeticiones aparece una sola vez.
-- FORJA-04: editar una serie ya registrada. Esperado: permite cargar sus valores, modificarlos y guardar sin duplicar la serie.
+- FORJA-04: editar una serie ya registrada. Esperado: permite cargar sus valores, modificarlos y guardar sin duplicar la serie. Test Compose implementado; pendiente de CI.
 - FORJA-05: deshacer última serie. Esperado: desaparece el último registro y recupera sus valores para corrección.
 - FORJA-06: introducir peso negativo, decimal inválido o repeticiones cero. Esperado: no permite registrar.
 - FORJA-06: cambiar peso/repeticiones de la serie siguiente. Esperado: las series ya registradas no cambian.
