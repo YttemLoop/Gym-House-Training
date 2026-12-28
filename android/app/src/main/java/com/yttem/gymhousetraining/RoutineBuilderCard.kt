@@ -366,16 +366,36 @@ fun RoutineBuilderCard(viewModel: RoutineViewModel) {
                 persistedState.routines.forEach { routine ->
                     val savedSessionLabel = if (routine.sessionCount == 1) "sesión" else "sesiones"
                     val savedExerciseLabel = if (routine.exerciseCount == 1) "ejercicio" else "ejercicios"
-                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Text(
-                            "${routine.name} · v${routine.currentVersionNumber} · ${routine.sessionCount} $savedSessionLabel · ${routine.exerciseCount} $savedExerciseLabel",
-                            style = MaterialTheme.typography.bodySmall
+                    Card(
+                        shape = RoundedCornerShape(14.dp),
+                        colors = CardDefaults.cardColors(
+                            containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.42f)
+                        ),
+                        border = androidx.compose.foundation.BorderStroke(
+                            1.dp,
+                            MaterialTheme.colorScheme.outline.copy(alpha = 0.18f)
                         )
-                        OutlinedButton(
-                            onClick = { routine.currentVersionId?.let(viewModel::loadVersion) },
-                            enabled = routine.currentVersionId != null && !persistedState.isLoadingVersion,
-                            modifier = Modifier.fillMaxWidth().testTag("routine_load_${routine.id}")
-                        ) { Text("Cargar y editar") }
+                    ) {
+                        Column(
+                            modifier = Modifier.fillMaxWidth().padding(12.dp),
+                            verticalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            Text(
+                                "RUTINA GUARDADA",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = TempleTokens.action
+                            )
+                            Text(
+                                "${routine.name} · v${routine.currentVersionNumber} · ${routine.sessionCount} $savedSessionLabel · ${routine.exerciseCount} $savedExerciseLabel",
+                                style = MaterialTheme.typography.bodySmall,
+                                fontWeight = FontWeight.Medium
+                            )
+                            OutlinedButton(
+                                onClick = { routine.currentVersionId?.let(viewModel::loadVersion) },
+                                enabled = routine.currentVersionId != null && !persistedState.isLoadingVersion,
+                                modifier = Modifier.fillMaxWidth().testTag("routine_load_${routine.id}")
+                            ) { Text("Cargar y editar") }
+                        }
                     }
                 }
             }
