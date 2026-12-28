@@ -165,3 +165,14 @@ La prueba automatizada Compose comprueba etiquetas y jerarquía visible; los con
 - HOME-VIS-05 P1: tema claro/oscuro y ancho compacto 360 dp. Esperado: tarjetas, texto y chips no se recortan; el selector de ubicación puede desplazarse o envolver según el ancho disponible.
 
 La prueba instrumentada cubre los textos y el cambio de ubicación; la revisión de color, contraste, escalado y distribución requiere emulador/dispositivo y permanece pendiente.
+
+
+## Rutinas y descanso — regresión de UI (28-12-2026)
+- ROUT-UI-09 P0: abrir Constructor en ancho 360 dp. Esperado: selector de sesiones se adapta en varias líneas sin desbordamiento horizontal.
+- ROUT-UI-10 P0: introducir series, repeticiones y descanso. Esperado: teclado numérico en los tres campos.
+- ROUT-UI-11 P0: introducir 51 series, 1000 repeticiones o 601 s de descanso. Esperado: se rechaza el ejercicio y se muestra validación; ningún dato inválido se añade al borrador.
+- TMR-UI-13 P1: seleccionar cada preset 45/60/90/120/180 s. Esperado: cambia la duración y el texto de la acción primaria; no inicia el temporizador.
+- TMR-UI-14 P1: iniciar un preset. Esperado: el botón primario utiliza color de acción FORJA y el azul se reserva para el valor/estado de recuperación.
+- TMR-UI-15 P1: introducir manualmente valores 1 y 600 s y ajustar ±15 s. Esperado: se respetan los límites 1–600 s.
+
+Automatización añadida para ROUT-UI-11 (descanso 601 s) y TMR-UI-13 (preset 120 s). Pendiente de ejecución CI; los casos visuales compactos requieren revisión en dispositivo.
