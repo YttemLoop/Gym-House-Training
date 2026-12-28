@@ -1,26 +1,57 @@
 # Especificación funcional
 
-## Perfil
-Experiencia, objetivos, disponibilidad, preferencias y ejercicios excluidos. Datos personales mínimos y voluntarios.
+## Propósito y público
+Gym House Training será una aplicación Android configurable para personas adultas con distintos niveles de experiencia, condición física, objetivos, edades, disponibilidad y equipamiento. No estará diseñada alrededor de un único usuario tipo ni asignará capacidades por edad. Ofrece entrenamiento general y seguimiento; no diagnostica, trata lesiones ni sustituye una valoración profesional.
+
+## Perfil configurable
+El perfil permitirá configurar progresivamente, sin exigir un formulario extenso:
+- Edad o franja de edad opcional; no exigir fecha de nacimiento.
+- Experiencia: principiante, retomando, intermedio o avanzado, según autopercepción y experiencia reciente.
+- Condición física inicial: autovaloración sencilla (baja, media, alta) y objetivos; ajustar con sesiones, adherencia y recuperación. No inferir condición médica.
+- Objetivos priorizados: fuerza, hipertrofia, resistencia muscular, salud/actividad general, movilidad funcional o composición corporal.
+- Disponibilidad: días, duración preferida y flexibilidad semanal.
+- Preferencias y adherencia: ejercicios favoritos/rechazados, actividades alternativas, idioma, nivel de guía y notificaciones opcionales.
+- Recuperación: sueño, fatiga, estrés y tiempo desde la última sesión, siempre opcionales.
+- Molestias, restricciones conocidas e indicaciones profesionales: datos voluntarios, mínimos y privados en el dispositivo.
+- Gimnasios e inventario por ubicación.
+
+La edad será una variable de contexto para adaptar comunicación, recuperación y recomendaciones generales, pero nunca sustituirá la evaluación individual. No aplicar techos o mínimos de carga, volumen o dificultad por grupo de edad sin fundamento individual.
+
+## Personalización y motor de planes
+El motor combinará objetivos, experiencia, condición percibida/observada, disponibilidad, preferencias, recuperación, limitaciones declaradas y equipamiento real.
+
+Cada recomendación debe explicar brevemente por qué se propone, mostrar qué variables influyeron, poder editarse/sustituirse/rechazarse, diferenciar datos declarados de observaciones y estimaciones, y ajustarse gradualmente. El MVP utilizará reglas locales deterministas; no dependerá de IA generativa para decidir cargas o seguridad.
+
+Plantillas iniciales: inicio desde cero, vuelta tras pausa, fuerza general, hipertrofia, mantenimiento/actividad general y plan flexible con sesiones cortas. Son plantillas editables, no etiquetas permanentes ni programas asignados solo por edad.
 
 ## Gimnasios y equipamiento
-El usuario podrá crear y mantener varios gimnasios o ubicaciones de entrenamiento: casa, gimnasio de la urbanización, gimnasio comercial, hotel o ubicación temporal de vacaciones. Cada ubicación tendrá un inventario independiente y podrá marcarse como habitual, temporal, activa o archivada.
+El usuario podrá crear y mantener varios gimnasios o ubicaciones: casa, gimnasio de la urbanización, gimnasio comercial, hotel o ubicación temporal. Cada ubicación tendrá inventario independiente y podrá marcarse habitual, temporal, activa o archivada. Antes de iniciar la sesión se seleccionará la ubicación. Solo se propondrán ejercicios compatibles; si falta equipo, se ofrecerá una variante o la opción de omitirlo. Nunca se asumirá que el material de otro gimnasio está disponible.
 
-El usuario seleccionará dónde va a entrenar antes de iniciar la sesión. El generador de rutinas solo propondrá ejercicios compatibles con el equipamiento disponible en esa ubicación. Si falta un equipo, ofrecerá una variante equivalente o permitirá omitir el ejercicio; nunca asumirá que el material de otro gimnasio está disponible.
-
-El inventario registrará tipo de material, cantidad, características, cargas disponibles, incrementos, ajustes y notas. En mancuernas se podrá indicar si son pares o unidades sueltas y registrar pesos concretos o rangos discretos. Los detalles se desarrollan en [Gimnasios y equipamiento](GYMS_AND_EQUIPMENT.md).
+El inventario registrará tipo, cantidad, características, cargas disponibles, incrementos, ajustes y notas. En mancuernas se indicará si son pares, unidades sueltas o ajustables, con discos y combinaciones realmente posibles. Detalles en [Gimnasios y equipamiento](GYMS_AND_EQUIPMENT.md).
 
 ## Ejercicios
-Nombre y variantes; material; músculos principales y secundarios; patrón; posición inicial; pasos; respiración; errores; precauciones; dificultad y material visual validado.
+Nombre y variantes; material; músculos principales/secundarios; patrón; posición inicial; pasos; respiración; errores; precauciones; dificultad y material visual validado. La equivalencia de variantes considerará patrón, estabilidad, rango, carga y tolerancia, no solo el músculo.
 
 ## Planificación
-Calendario semanal, distribución equilibrada, entrenamiento y descanso, duración objetivo, sustituciones por falta de material y adaptación tras ausencias sin recuperar de golpe el volumen perdido. El plan tendrá en cuenta los gimnasios disponibles y podrá proponer una versión alternativa de la sesión según la ubicación elegida.
+Calendario flexible, distribución equilibrada, entrenamiento y descanso, duración objetivo, sesiones reducidas, sustituciones por falta de material y adaptación tras ausencias sin recuperar de golpe el volumen perdido.
 
 ## Sesión guiada
-Ejercicio actual/siguiente, series, repeticiones, carga objetivo, temporizador, registro real, RPE o repeticiones en reserva, molestias antes/durante/después y opciones de reducir, sustituir o finalizar. Cada sesión guardará el gimnasio en el que se realizó.
+Ejercicio actual/siguiente, series, repeticiones, carga objetivo, temporizador, registro real, RPE o repeticiones en reserva, molestias antes/durante/después y opciones de reducir, sustituir o finalizar. Cada sesión guardará ubicación, equipamiento y perfil/programa que la generó.
 
 ## Progreso
-Historial por ejercicio y grupo muscular, volumen y frecuencia contextualizados, evolución de cargas y repeticiones. Un estancamiento activa una revisión, no un aumento automático. El historial conservará la ubicación y el equipamiento utilizado para comparar resultados con contexto.
+Historial por ejercicio y grupo muscular, volumen y frecuencia contextualizados, evolución de cargas y repeticiones, adherencia, recuperación y tendencias de esfuerzo. Un estancamiento activa una revisión, no un aumento automático. Distinguir variantes no comparables.
+
+## Experiencia de usuario
+- Inicio con la siguiente acción clara: entrenar, continuar o revisar plan.
+- Onboarding por pasos cortos, con opción de omitir preguntas no esenciales.
+- Configuración avanzada accesible después, sin bloquear el primer uso.
+- Lenguaje claro y no culpabilizador; evitar rachas o mensajes que empujen a entrenar con dolor.
+- Acciones principales accesibles con una mano, objetivos táctiles cómodos, contraste suficiente y tipografía escalable.
+- Estados completos: inicial, vacío, carga, error, sin conexión, éxito y permiso denegado.
+- Información compleja presentada progresivamente; evitar pantallas saturadas.
+
+## Privacidad y control
+MVP offline-first, sin cuenta obligatoria ni envío de datos de salud a terceros. Recoger solo datos necesarios, hacer opcionales los datos sensibles, permitir editar y borrar perfil/historial y explicar el uso de cada dato. La sincronización futura será opt-in y requerirá un diseño específico de privacidad.
 
 ## MVP
-Perfil, varios gimnasios, inventario por ubicación, catálogo, planificación asistida, selector de gimnasio antes de entrenar, sesión guiada e historial local. Posteriormente, recomendaciones adaptativas, estadísticas, exportación y sincronización opcional.
+Perfil configurable, varias ubicaciones, inventario, catálogo, plantillas de planes, reglas explicables de adaptación, planificación semanal, sesión guiada e historial local. Posteriormente, personalización avanzada, estadísticas, exportación y sincronización opcional.
