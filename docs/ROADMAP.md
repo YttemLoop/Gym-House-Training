@@ -17,15 +17,15 @@
 - [x] Especificación de flujos y pantallas.
 - [x] Requisitos de temporizador y descansos ajustables.
 - [x] Matriz inicial de pruebas funcionales y aceptación.
-- [ ] Crear prototipo navegable de onboarding y pantallas principales.
+- [x] Primera iteración navegable de onboarding y navegación principal (prototipo Compose; datos aún en memoria).
 - [ ] Validar contraste, TalkBack, escalado de texto y tamaños táctiles.
 - [ ] Revisar diseño con personas de distintos niveles de experiencia y edades.
 
 ## Fase 2 — Esqueleto Android
 - [x] Estructura Android y pantalla Compose inicial.
 - [ ] Incorporar Gradle Wrapper.
-- [ ] Verificar compilación local y CI.
-- [ ] Crear Design System Compose y navegación.
+- [ ] Verificar compilación local y CI (workflow añadido; ejecución pendiente).
+- [x] Primera base visual Material 3 y navegación inferior Compose (pendiente consolidar componentes/tokens).
 
 ## Fase 3 — MVP local
 - [ ] Perfil configurable.
