@@ -1,0 +1,108 @@
+# Plan de pruebas funcionales y criterios de aceptación
+
+Versión 1.0 · 28-12-2026 · Todos los casos comienzan como Pendiente. No declarar pruebas ejecutadas sin evidencia.
+
+## 1. Convenciones y Definition of Done
+IDs estables: ONB, PRO, LOC, EQP, PLAN, SES, TMR, SAFE, HIS, PRV, A11Y. Prioridad P0 bloquea uso seguro/flujo principal; P1 importante; P2 mejora. Registrar versión, dispositivo/Android, datos de prueba, pasos, resultado esperado/real, evidencia y defecto. Resultado: Pass / Fail / Blocked / Not run. Un P0 fallido impide declarar listo el MVP.
+Estados distintos: Diseñado (requisito documentado), Implementado (código), Compilado (build correcto), Probado (casos ejecutados con evidencia), Publicado (artefacto disponible).
+
+## 2. Casos de prueba
+
+### Onboarding/perfil
+- ONB-01 P0: instalación limpia; completar objetivo/experiencia y omitir edad, recuperación y molestias. Esperado: permite seguir sin inventar datos.
+- ONB-02 P1: cerrar a mitad y reabrir. Esperado: recuperar progreso o reiniciar limpiamente, sin duplicados.
+- ONB-03 P1: cambiar objetivo con plan existente. Esperado: explicar impacto y confirmar cambios; historial intacto.
+- ONB-04 P1: experiencia «no estoy seguro». Esperado: calibración gradual, sin asumir nivel alto.
+- ONB-05 P1: semana variable y cambio de días. Esperado: reprograma sin acumular sesiones perdidas.
+- ONB-06 P1: campos opcionales vacíos. Esperado: no generan errores.
+- PRO-01 P0: perfil sin edad. Esperado: puede generar plan.
+- PRO-02 P1: perfiles equivalentes con edades distintas. Esperado: sin límites arbitrarios por edad sola.
+- PRO-03 P1: reducir minutos disponibles. Esperado: ofrece reducción de ejercicios/series; no recorta descansos por defecto.
+- PRO-04 P2: cambiar nivel de guía. Esperado: cambia explicaciones, no reglas.
+- PRO-05 P1: cambiar kg/lb y volver. Esperado: misma carga física, sin redondeo silencioso.
+
+### Ubicaciones/equipamiento
+- LOC-01 P0: crear casa, urbanización y vacaciones. Esperado: tres ubicaciones independientes.
+- LOC-02 P0: cambiar ubicación antes de entrenar. Esperado: material/ejercicios se recalculan y ubicación queda visible.
+- LOC-03 P1: archivar vacaciones tras sesión. Esperado: sale de activas y conserva historial.
+- LOC-04 P1: recordar última ubicación. Esperado: mostrarla y permitir cambiar antes de iniciar.
+- LOC-05 P0: ubicación solo suelo/peso corporal. Esperado: no sugerir mancuernas ni bancos.
+- LOC-06 P0: modificar inventario después de sesión. Esperado: snapshot histórico intacto.
+- EQP-01 P0: añadir equipo solo en casa. Esperado: no aparece en otros inventarios.
+- EQP-02 P0: registrar mango, discos y cantidades. Esperado: solo combinaciones físicamente posibles y simétricas si se requiere par.
+- EQP-03 P0: pedir carga no registrada. Esperado: no se recomienda.
+- EQP-04 P0: ejercicio sin alternativa validada. Esperado: explica y permite omitir/replanificar.
+- EQP-05 P1: añadir nueva carga. Esperado: solo afecta planes futuros o revisión confirmada.
+- EQP-06 P1: unidad suelta frente a par. Esperado: no propone ejercicio bilateral con equipo insuficiente.
+
+### Plan y sesión
+- PLAN-01 P0: generar plan con objetivo, experiencia y disponibilidad. Esperado: plan editable, explicado y con descansos.
+- PLAN-02 P0: inventario parcial. Esperado: no asumir material.
+- PLAN-03 P1: elegir sesión corta. Esperado: variante reducida sin alterar plan principal.
+- PLAN-04 P1: elegir descanso. Esperado: sin penalización ni sesión ficticia.
+- PLAN-05 P0: omitir sesiones. Esperado: siguiente sesión lógica, sin duplicar volumen.
+- PLAN-06 P0: progresión no cumplida. Esperado: no aumenta carga.
+- PLAN-07 P0: dos sesiones comparables cumplen rango superior, técnica, esfuerzo y ausencia de bloqueos. Esperado: sugiere incremento mínimo disponible, no lo impone.
+- SES-01 P0: guardar serie con repeticiones/carga y RIR opcional. Esperado: persistencia única.
+- SES-02 P1: editar serie. Esperado: corrige sin duplicar.
+- SES-03 P0: sustituir ejercicio. Esperado: conserva registros y explica alternativa.
+- SES-04 P1: omitir ejercicio. Esperado: marca omitido, no simula series.
+- SES-05 P0: pausar sesión, cerrar y reabrir. Esperado: recupera sin pérdidas/duplicados.
+- SES-06 P1: finalizar antes. Esperado: guarda lo realizado y resumen neutral.
+- SES-07 P0: cambiar ubicación en sesión activa. Esperado: advierte y requiere confirmar adaptación/suspensión.
+- SES-08 P1: introducir valores inválidos. Esperado: valida sin guardar corrupción.
+
+### Temporizador
+- TMR-01 P0: cambiar descanso global, cerrar/abrir. Esperado: persiste.
+- TMR-02 P1: fijar descanso específico. Esperado: prevalece sobre global solo en ese ejercicio.
+- TMR-03 P0: cambiar tiempo puntual. Esperado: no sobrescribe preferencia salvo acción explícita.
+- TMR-04 P0: +30 s. Esperado: añade exactamente 30 s.
+- TMR-05 P0: retrasar aviso 30 s. Esperado: aplaza 30 s desde la acción, sin iniciar serie.
+- TMR-06 P0: pausar, esperar y reanudar. Esperado: restante congelado durante pausa.
+- TMR-07 P0: llegar a cero. Esperado: aviso y estado terminado; no autoavance.
+- TMR-08 P1: dejar en cero. Esperado: estado estable sin alarma repetida.
+- TMR-09 P0: iniciar 90 s, segundo plano 30 s y volver. Esperado: restante cercano a 60 s (tolerancia UI 2 s).
+- TMR-10 P0: recrear Activity. Esperado: no reinicia ni duplica.
+- TMR-11 P1: denegar notificaciones. Esperado: temporizador interno sigue funcionando.
+- TMR-12 P1: configurar 0 s. Esperado: no arranca cuenta atrás automática.
+
+### Seguridad
+- SAFE-01 P0: dolor nuevo durante ejercicio. Esperado: ofrece detener/registrar y bloquea progresión.
+- SAFE-02 P0: hormigueo, entumecimiento, pérdida de fuerza o mareo. Esperado: detener y orientar a valoración sanitaria; no rutina alternativa terapéutica.
+- SAFE-03 P0: fatiga alta. Esperado: no progresa; ofrece reducir/descansar/reprogramar.
+- SAFE-04 P0: técnica inestable. Esperado: bloquea aumento.
+- SAFE-05 P0: restricción profesional. Esperado: no contradice; si no puede cumplirla, no propone el movimiento.
+- SAFE-06 P1: elegir descanso repetidamente. Esperado: sin culpa, penalización ni presión.
+- SAFE-07 P0: empeoramiento posterior. Esperado: no progresa automáticamente en siguiente sesión.
+- SAFE-08 P0: notas de molestias. Esperado: no diagnostica ni etiqueta lesión.
+
+### Historial/privacidad/accesibilidad
+- HIS-01 P0: cerrar/reabrir. Esperado: sesiones y series persisten.
+- HIS-02 P0: modificar plan/inventario. Esperado: snapshot pasado intacto.
+- HIS-03 P1: comparar variantes distintas. Esperado: advertencia de no equivalencia.
+- HIS-04 P2: filtrar ubicación/periodo. Esperado: no altera datos.
+- PRV-01 P0: usar MVP sin cuenta.
+- PRV-02 P0: modo avión; perfil/plan/sesión/temporizador funcionan localmente.
+- PRV-03 P0: borrar datos con alcance explícito y confirmación; eliminar registros asociados.
+- PRV-04 P0: inspección de tráfico confirma que MVP no envía datos de salud/entrenamiento.
+- A11Y-01 P0: TalkBack recorre onboarding/sesión/temporizador con etiquetas y orden lógico.
+- A11Y-02 P1: texto ampliado no recorta controles/datos.
+- A11Y-03 P1: contraste suficiente.
+- A11Y-04 P1: controles táctiles cómodos y separados.
+- A11Y-05 P1: estados no dependen solo del color.
+
+## 3. Automatización requerida
+Unitarias de dominio: selección de plan, precedencia de descansos, cálculo monotónico, transiciones de temporizador, combinaciones de discos, progresión, bloqueos de seguridad, sesiones cortas y replanificación.
+Persistencia: DAO CRUD, migraciones Room, borrado y snapshot histórico.
+UI/instrumentadas: onboarding, elegir ubicación, iniciar sesión, guardar serie, extender descanso, volver de segundo plano, finalizar e historial; permisos concedidos/denegados; recreación Activity y proceso interrumpido; accesibilidad automatizada más revisión TalkBack.
+
+## 4. Fixtures sintéticos
+Perfiles principiante sin edad (2 días/30 min), intermedio con semana variable (3/45), avanzado (4/60); casa con mancuernas ajustables y discos enumerados; urbanización con mancuernas, banco y espaldera; hotel solo suelo/peso corporal; estados de recuperación buena, fatiga alta, dolor nuevo y restricción profesional. No usar datos reales de salud.
+
+## 5. Definition of Done por requisito
+1. Implementación identificada en una versión.
+2. Prueba vinculada al requisito.
+3. Ejecutada en dispositivo/emulador compatible.
+4. Resultado Pass y evidencia (log, captura o reporte).
+5. Sin defectos P0/P1 abiertos que afecten el flujo.
+6. Documentación y roadmap reflejan el estado real.
