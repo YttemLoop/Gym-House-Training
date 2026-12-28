@@ -23,7 +23,7 @@
 
 ## Fase 2 — Esqueleto Android
 - [x] Estructura Android y pantalla Compose inicial.
-- [x] Configuración AndroidX requerida por Compose.
+- [x] Configuración AndroidX requerida por Compose en `android/gradle.properties`.
 - [ ] Incorporar Gradle Wrapper.
 - [ ] Verificar compilación, unit tests y CI (primera ejecución bloqueada por configuración; corrección aplicada, revalidación pendiente).
 - [x] Primera base visual Material 3 y navegación inferior Compose (pendiente consolidar componentes/tokens).
