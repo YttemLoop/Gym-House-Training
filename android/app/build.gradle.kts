@@ -33,7 +33,7 @@ val decodeArchivoFont by tasks.registering {
         val output = generatedArchivoResources.get().file("font/archivo_variable.ttf").asFile
         output.parentFile.mkdirs()
         output.writeBytes(
-            Base64.getDecoder().decode(archivoEncodedAsset.asFile.readText().trim())
+            Base64.getMimeDecoder().decode(archivoEncodedAsset.asFile.readText().trim())
         )
     }
 }
