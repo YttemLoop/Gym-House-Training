@@ -27,8 +27,15 @@ Estado: Implementación inicial añadida; compilación y ejecución pendientes.
 - No existe edición persistente del perfil.
 - El selector de ubicación solo cambia el contexto visible; no filtra ejercicios todavía.
 - No hay pantalla de inventario ni catálogo.
-- Temporizador descrito, pero no implementado.
+- Motor de dominio del temporizador implementado con reloj monotónico inyectable, precedencia de ajustes, pausa/reanudación, ampliación, posposición de aviso y estado de tiempo excedido.
+- Tarjeta de temporizador conectada a la pantalla Entrenar: iniciar 90 s, pausar, reanudar, añadir 30 s, posponer aviso y finalizar.
+- Persistencia tras cierre del proceso, notificaciones, sonido y vibración todavía no implementados.
 - No se ha ejecutado Gradle, build, pruebas instrumentadas ni prueba manual en dispositivo.
+
+## Pruebas añadidas
+- Pruebas unitarias del motor: precedencia de ajustes, pausa/reanudación, extensión, finalización sin avance automático, tiempo excedido, posposición de aviso, extensión tras cero y temporizador desactivado.
+- Prueba Compose para iniciar y ampliar el descanso.
+- Estado de todas las pruebas: Pendiente de ejecución en CI.
 
 ## Verificación prevista
 Workflow `.github/workflows/android-ci.yml`:
