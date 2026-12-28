@@ -101,6 +101,22 @@ class ForjaSessionCardTest {
     }
 
     @Test
+    fun sessionPauseAndResumeArePersistedAndControlSetEntry() {
+        showForja()
+        composeRule.onNodeWithTag("forja_pause_session").performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            viewModel.uiState.value.session?.session?.status == "PAUSED"
+        }
+        composeRule.onNodeWithTag("forja_register_set").assertIsNotEnabled()
+
+        composeRule.onNodeWithTag("forja_resume_session").performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            viewModel.uiState.value.session?.session?.status == "IN_PROGRESS"
+        }
+        composeRule.onNodeWithTag("forja_pause_session").assertIsDisplayed()
+    }
+
+    @Test
     fun invalidExerciseNamePreventsRegisteringSet() {
         showForja()
         composeRule.onNodeWithTag("forja_register_set").assertIsNotEnabled()
