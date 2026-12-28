@@ -2,12 +2,16 @@ package com.yttem.gymhousetraining
 
 import java.util.UUID
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -23,12 +27,15 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 
 /**
  * Routine editor. Unsaved changes remain local to this screen; saved versions are persisted through the ViewModel.
  * Exercise identity is stable while editing or reordering within the current draft.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun RoutineBuilderCard(viewModel: RoutineViewModel) {
     val persistedState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -71,12 +78,16 @@ fun RoutineBuilderCard(viewModel: RoutineViewModel) {
         entryError = null
     }
 
-    Card {
+    Card(
+        shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp, bottomEnd = 4.dp, bottomStart = 20.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.28f))
+    ) {
         Column(
             modifier = Modifier.fillMaxWidth().padding(18.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            Text("Mis rutinas", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Text("CONSTRUYE TU PLAN", style = MaterialTheme.typography.labelMedium, color = TempleTokens.action)\n            Text("Mis rutinas", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
             Text("Crea tu propio programa o registra uno que te haya indicado un profesional.")
             OutlinedTextField(
                 value = routineName,
@@ -204,7 +215,7 @@ fun RoutineBuilderCard(viewModel: RoutineViewModel) {
                         (reps.size == 2 && reps[0] != null && reps[1] != null && reps[0]!! <= reps[1]!!)
                     val validReps = reps.size in 1..2 && reps.all { it != null && it > 0 } && repsAreOrdered
                     val validSets = setsText.isBlank() || setsText.toIntOrNull()?.let { it > 0 } == true
-                    val validRest = restText.isBlank() || restText.toIntOrNull()?.let { it >= 0 } == true
+                    val validRest = restText.isBlank() || restText.toIntOrNull()?.let { it in 0..600 } == true
                     val sets = setsText.toIntOrNull()?.takeIf { it > 0 }
                     if (exerciseName.isNotBlank() && validReps && validSets && validRest) {
                         entryError = null
@@ -232,7 +243,7 @@ fun RoutineBuilderCard(viewModel: RoutineViewModel) {
                         days[selectedDayIndex] = current.copy(exercises = updated)
                         clearEditor()
                                     } else {
-                        entryError = "Revisa el ejercicio, las series, el rango de repeticiones y el descanso."
+                        entryError = "Revisa los datos: series y repeticiones deben ser positivas; el descanso debe estar entre 0 y 600 segundos."
                     }
                 },
                 modifier = Modifier.fillMaxWidth().testTag("routine_add_exercise"),
