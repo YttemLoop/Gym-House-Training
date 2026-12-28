@@ -35,7 +35,7 @@ Estado: UI inicial y primer constructor de rutinas añadidos; build y pruebas CI
 - No existe edición persistente del perfil.
 - El selector de ubicación solo cambia el contexto visible; no filtra ejercicios todavía.
 - No hay pantalla de inventario ni catálogo.
-- El constructor no persiste, no valida equivalencias de ejercicios y aún no registra alternativas profesionales por ejercicio.
+- El constructor no persiste, no valida equivalencias de ejercicios, no edita sesiones y aún no registra alternativas profesionales por ejercicio. La edición, eliminación y reordenación de ejercicios solo modifica el borrador en memoria.
 - No hay control de versiones editable ni historial de cambios persistido.
 - El temporizador no conserva el estado tras destrucción del proceso y todavía no envía notificaciones, sonido ni vibración.
 - No existe todavía motor de planificación ni prescripción de cargas.
