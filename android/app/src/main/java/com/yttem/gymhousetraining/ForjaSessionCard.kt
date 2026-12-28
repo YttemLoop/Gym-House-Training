@@ -155,7 +155,7 @@ fun ForjaSessionCard(viewModel: WorkoutSessionViewModel, currentLocation: String
                         ) {
                             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                                 Text(
-                                    if (editingSetId == null) "SERIE \${String.format("%02d", completedSets.size + 1)}" else "EDITANDO SERIE",
+                                    if (editingSetId == null) "SERIE ${String.format("%02d", completedSets.size + 1)}" else "EDITANDO SERIE",
                                     style = MaterialTheme.typography.labelLarge,
                                     color = TempleTokens.action
                                 )
@@ -166,7 +166,7 @@ fun ForjaSessionCard(viewModel: WorkoutSessionViewModel, currentLocation: String
                                 )
                             }
                             Text(
-                                "\${completedSets.size} REGISTRADAS",
+                                "${completedSets.size} REGISTRADAS",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -283,7 +283,7 @@ fun ForjaSessionCard(viewModel: WorkoutSessionViewModel, currentLocation: String
                                 Text("SERIES REGISTRADAS", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                             Text(
-                                "\${completedSets.size} \${if (completedSets.size == 1) "serie" else "series"}",
+                                "${completedSets.size} ${if (completedSets.size == 1) "serie" else "series"}",
                                 style = MaterialTheme.typography.labelMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -302,8 +302,8 @@ fun ForjaSessionCard(viewModel: WorkoutSessionViewModel, currentLocation: String
                                 ) {
                                     Text(String.format("%02d", index + 1), style = MaterialTheme.typography.titleMedium, color = TempleTokens.action, fontWeight = FontWeight.Bold)
                                     Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                                        Text("\${set.loadValue.formatLoad()} kg", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                                        Text("\${set.repetitions} repeticiones", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                        Text("${set.loadValue.formatLoad()} kg", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                                        Text("${set.repetitions} repeticiones", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                     }
                                     OutlinedButton(
                                         onClick = {
@@ -312,7 +312,7 @@ fun ForjaSessionCard(viewModel: WorkoutSessionViewModel, currentLocation: String
                                             repsText = set.repetitions.toString()
                                             inputError = null
                                         },
-                                        modifier = Modifier.heightIn(min = 48.dp).testTag("forja_edit_set_\${index + 1}"),
+                                        modifier = Modifier.heightIn(min = 48.dp).testTag("forja_edit_set_${index + 1}"),
                                         shape = RoundedCornerShape(8.dp)
                                     ) { Text("Editar") }
                                 }
@@ -387,20 +387,20 @@ private fun StepperEditor(
             textStyle = MaterialTheme.typography.headlineSmall.copy(textAlign = TextAlign.Center),
             keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
             singleLine = true,
-            modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp).testTag("\${testTag}_input"),
+            modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp).testTag("${testTag}_input"),
             shape = RoundedCornerShape(10.dp)
         )
         Text(unit, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             OutlinedButton(
                 onClick = decrement,
-                modifier = Modifier.weight(1f).heightIn(min = 48.dp).semantics { contentDescription = decrementLabel }.testTag("\${testTag}_minus"),
+                modifier = Modifier.weight(1f).heightIn(min = 48.dp).semantics { contentDescription = decrementLabel }.testTag("${testTag}_minus"),
                 shape = RoundedCornerShape(8.dp),
                 contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)
             ) { Text("−", style = MaterialTheme.typography.titleLarge) }
             OutlinedButton(
                 onClick = increment,
-                modifier = Modifier.weight(1f).heightIn(min = 48.dp).semantics { contentDescription = incrementLabel }.testTag("\${testTag}_plus"),
+                modifier = Modifier.weight(1f).heightIn(min = 48.dp).semantics { contentDescription = incrementLabel }.testTag("${testTag}_plus"),
                 shape = RoundedCornerShape(8.dp),
                 contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)
             ) { Text("+", style = MaterialTheme.typography.titleLarge) }
