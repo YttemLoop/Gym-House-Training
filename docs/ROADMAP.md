@@ -27,15 +27,15 @@ Leyenda: [x] implementado y validado; [~] implementación en curso o pendiente d
 - [~] Ejecutar instrumented tests en CI. Causa raíz anterior: emulador sin aceleración hardware; se ha añadido modo TCG y se espera validación.
 
 ## Fase 2 — Fundamentos de persistencia (P0)
-- [~] Room 2.8.5 + KSP integrados; esquema v1 para rutinas y versiones.
+- [~] Room 2.8.5 + KSP integrados; schema v2 añade sesiones y series con migración explícita 1→2. Validación CI pendiente.
 - [~] Repositorio Room y ViewModel/StateFlow para guardar y listar rutinas.
 - [~] Test instrumentado de persistencia y versionado tras reabrir base de datos; pendiente de ejecución CI.
 - [ ] Completar edición/carga de versiones guardadas desde UI.
 - [ ] DataStore para preferencias.
 - [ ] Persistir perfil y ajustes; restaurar onboarding al reiniciar.
-- [ ] Migraciones Room explícitas y tests desde cada versión publicada.
+- [~] Migración Room explícita 1→2 añadida; falta ejecutar test de migración desde schema v1 y validar integridad en CI.
 - [ ] Persistir ubicaciones e inventario.
-- [ ] Persistir sesiones, series y estado de entrenamiento.
+- [~] Persistir sesión libre, ejercicio snapshot y series; edición/deshacer por ID, pausa/reanudación y recuperación al reabrir. Falta integrar rutina/ubicación, cierre y temporizador persistente.
 - [ ] Exportar/importar datos locales con formato versionado.
 - [ ] Borrado de perfil/historial y verificación.
 - [ ] Probar integridad ante cierre forzado y falta de espacio.
@@ -60,14 +60,14 @@ Leyenda: [x] implementado y validado; [~] implementación en curso o pendiente d
 - [ ] Adaptar ausencias sin acumular ni compensar automáticamente volumen perdido.
 
 ## Fase 5 — Sesión guiada y temporizador (P0)
-- [ ] Inicio/pausa/reanudación/finalización y recuperación.
+- [~] Inicio/pausa/reanudación y recuperación de sesión activa implementados en FORJA; finalización/resumen aún pendiente.
 - [ ] Ver última ejecución del ejercicio y prellenar con opción de aceptar/cambiar.
-- [~] Registro libre de series en pocos toques; edición por serie con −/+, teclado y deshacer implementados en UI; persistencia, edición de series ya registradas e integración con rutina pendiente.
+- [~] Registro libre de series en pocos toques con Room; edición por serie con −/+, teclado y deshacer persistidos. Falta enlazar rutina y permitir múltiples ejercicios en una sesión.
 - [ ] Sustituir/omitir/reordenar ejercicio durante sesión sin perder plan original.
 - [ ] Temporizador configurable global/plan/ejercicio/puntual, presets, extender, retrasar y overtime.
 - [ ] Persistencia del temporizador y comportamiento en segundo plano/reinicio.
 - [ ] Avisos visuales/sonoros/vibración/notificación opt-in.
-- [ ] Guardado transaccional e idempotente para evitar duplicados.
+- [~] Guardado transaccional e IDs estables; bloqueo de doble toque y edición que actualiza la misma serie. Pendiente prueba instrumentada y concurrencia.
 
 ## Fase 6 — Progreso y calidad profesional (P0)
 - [ ] Historial y calendario.
@@ -86,7 +86,7 @@ Leyenda: [x] implementado y validado; [~] implementación en curso o pendiente d
 
 ## Próxima iteración prioritaria
 1. Obtener resultado de CI del primer vertical slice FORJA + Temple; corregir cualquier fallo.
-2. Persistir sesiones y series en Room con snapshots de ejercicio y plan.
+2. Validar Room v2, migración y recuperación de sesiones/series en CI; después enlazar FORJA con rutinas persistidas.
 3. Conectar FORJA a rutinas guardadas y permitir cargar/editar versiones desde UI.
 4. Persistir preferencias, perfil, ubicaciones e inventario.
 5. Completar catálogo de ejercicios y controles de sesión.
