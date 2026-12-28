@@ -64,7 +64,7 @@ fun ForjaSessionCard(viewModel: WorkoutSessionViewModel, currentLocation: String
     LaunchedEffect(exercise?.exerciseNameSnapshot) {
         exercise?.exerciseNameSnapshot?.let { exerciseName = it }
     }
-    LaunchedEffect(uiState.lastSavedSetId) {
+    LaunchedEffect(uiState.saveRevision) {
         if (uiState.lastSavedSetId != null && uiState.lastSavedSetId == editingSetId) {
             editingSetId = null
         }
