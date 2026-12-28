@@ -4,7 +4,7 @@ import android.os.Bundle
 import android.os.SystemClock
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.activity.viewModels
+import androidx.lifecycle.ViewModelProvider
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -49,13 +49,15 @@ private val Canvas = Color(0xFFF5F6F2)
 private val Accent = Color(0xFFD8E9DF)
 
 class MainActivity : ComponentActivity() {
-    private val routineViewModel: RoutineViewModel by viewModels {
-        val app = application as GymHouseTrainingApplication
-        RoutineViewModelFactory(app.container.routineRepository)
-    }
+    private lateinit var routineViewModel: RoutineViewModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        val app = application as GymHouseTrainingApplication
+        routineViewModel = ViewModelProvider(
+            this,
+            RoutineViewModelFactory(app.container.routineRepository)
+        )[RoutineViewModel::class.java]
         setContent { GymHouseTrainingApp(routineViewModel) }
     }
 }
