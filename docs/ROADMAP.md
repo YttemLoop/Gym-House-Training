@@ -20,7 +20,8 @@ Leyenda: [x] implementado y validado; [~] implementación en curso o pendiente d
 - [x] Temporizador de dominio y primera tarjeta Compose.
 - [x] Constructor de borradores con sesiones y ejercicios.
 - [x] Edición, eliminación y reordenación de ejercicios en memoria.
-- [ ] Consolidar design tokens y componentes.
+- [~] Aplicar tokens semánticos Temple en tema claro/oscuro; falta tipografía Archivo, revisión de contraste por componente, tamaños y estados.
+- [~] Pantalla FORJA inicial: edición de carga/repeticiones por serie, registro de una pulsación y deshacer; persistencia e integración con rutinas pendientes.
 - [ ] Revisar contraste, TalkBack, escalado y tamaños táctiles.
 - [ ] Completar estados vacío, error, carga, offline y permisos.
 - [~] Ejecutar instrumented tests en CI. Causa raíz anterior: emulador sin aceleración hardware; se ha añadido modo TCG y se espera validación.
@@ -61,7 +62,7 @@ Leyenda: [x] implementado y validado; [~] implementación en curso o pendiente d
 ## Fase 5 — Sesión guiada y temporizador (P0)
 - [ ] Inicio/pausa/reanudación/finalización y recuperación.
 - [ ] Ver última ejecución del ejercicio y prellenar con opción de aceptar/cambiar.
-- [ ] Registro de series en pocos toques; editar/deshacer; carga/reps por lado.
+- [~] Registro libre de series en pocos toques; edición por serie con −/+, teclado y deshacer implementados en UI; persistencia, edición de series ya registradas e integración con rutina pendiente.
 - [ ] Sustituir/omitir/reordenar ejercicio durante sesión sin perder plan original.
 - [ ] Temporizador configurable global/plan/ejercicio/puntual, presets, extender, retrasar y overtime.
 - [ ] Persistencia del temporizador y comportamiento en segundo plano/reinicio.
@@ -84,9 +85,10 @@ Leyenda: [x] implementado y validado; [~] implementación en curso o pendiente d
 - [ ] Más idiomas y layouts avanzados.
 
 ## Próxima iteración prioritaria
-1. Verificar Room/KSP, transacciones, exportación de esquema y tests de persistencia en CI.
-2. Corregir cualquier fallo de compilación o migración antes de ampliar datos.
-3. Completar carga/edición de rutinas guardadas y añadir DataStore.
-4. Persistir perfil y ubicaciones antes de construir el motor adaptativo.
+1. Obtener resultado de CI del primer vertical slice FORJA + Temple; corregir cualquier fallo.
+2. Persistir sesiones y series en Room con snapshots de ejercicio y plan.
+3. Conectar FORJA a rutinas guardadas y permitir cargar/editar versiones desde UI.
+4. Persistir preferencias, perfil, ubicaciones e inventario.
+5. Completar catálogo de ejercicios y controles de sesión.
 
-La prioridad es una base fiable; no añadir decenas de pantallas mientras los datos sigan perdiéndose al cerrar la app.
+La prioridad es cerrar el ciclo de entrenamiento sin perder datos antes de ampliar pantallas.
