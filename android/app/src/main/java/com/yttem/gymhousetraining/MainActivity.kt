@@ -1,6 +1,7 @@
 package com.yttem.gymhousetraining
 
 import android.os.Bundle
+import android.os.SystemClock
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -29,6 +30,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -38,6 +40,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.delay
 
 private val Forest = Color(0xFF245B4A)
 private val ForestDark = Color(0xFF173E33)
@@ -287,11 +290,71 @@ private fun TrainingScreen(location: String) {
                 }
             }
         }
-        PlaceholderScreen(
-            title = "Descansos configurables",
-            body = "El temporizador tendrá ajustes generales y por ejercicio, pausa, reanudación, ampliación y retraso del aviso.",
-            note = "No inicia la siguiente serie automáticamente. La implementación funcional viene después de la capa de dominio y persistencia."
-        )
+        RestTimerCard()
+    }
+}
+
+
+@Composable
+private fun RestTimerCard() {
+    val timer = remember { RestTimerEngine { SystemClock.elapsedRealtime() } }
+    var timerSnapshot by remember { mutableStateOf(timer.snapshot()) }
+
+    LaunchedEffect(timerSnapshot.status) {
+        while (timerSnapshot.status == RestTimerStatus.RUNNING) {
+            delay(250)
+            timerSnapshot = timer.snapshot()
+        }
+    }
+
+    val shownSeconds = if (timerSnapshot.status == RestTimerStatus.OVERTIME) {
+        timerSnapshot.overtimeSeconds
+    } else timerSnapshot.remainingSeconds
+    val timeLabel = "%02d:%02d".format(shownSeconds / 60, shownSeconds % 60)
+
+    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)) {
+        Column(Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Text("DESCANSO", style = MaterialTheme.typography.labelMedium, color = Forest, fontWeight = FontWeight.Bold)
+            Text(timeLabel, style = MaterialTheme.typography.displayMedium, fontWeight = FontWeight.Bold, modifier = Modifier.testTag("rest_timer_value"))
+            when (timerSnapshot.status) {
+                RestTimerStatus.IDLE -> Text("Elige cuándo empezar a descansar.")
+                RestTimerStatus.RUNNING -> Text("Descansa el tiempo que necesites.")
+                RestTimerStatus.PAUSED -> Text("Temporizador pausado.")
+                RestTimerStatus.COMPLETED -> Text("Descanso terminado. Empieza cuando estés preparado.")
+                RestTimerStatus.OVERTIME -> Text("Tiempo excedido. No hay prisa.")
+                RestTimerStatus.INTERRUPTED -> Text("Temporizador interrumpido. Revísalo antes de continuar.")
+            }
+            if (timerSnapshot.status == RestTimerStatus.IDLE) {
+                Button(onClick = { timerSnapshot = timer.start(90) }, modifier = Modifier.fillMaxWidth().testTag("rest_timer_start")) {
+                    Text("Iniciar descanso · 90 s")
+                }
+            } else {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    if (timerSnapshot.status == RestTimerStatus.RUNNING) {
+                        OutlinedButton(onClick = { timerSnapshot = timer.pause() }, modifier = Modifier.weight(1f).testTag("rest_timer_pause")) { Text("Pausar") }
+                    } else if (timerSnapshot.status == RestTimerStatus.PAUSED) {
+                        Button(onClick = { timerSnapshot = timer.resume() }, modifier = Modifier.weight(1f).testTag("rest_timer_resume")) { Text("Reanudar") }
+                    }
+                    OutlinedButton(
+                        onClick = { timerSnapshot = timer.addTime(30) },
+                        modifier = Modifier.weight(1f).testTag("rest_timer_add_30")
+                    ) { Text("+30 s") }
+                }
+                if (timerSnapshot.isFinished) {
+                    OutlinedButton(onClick = { timerSnapshot = timer.delayAlert(30) }, modifier = Modifier.fillMaxWidth().testTag("rest_timer_delay_alert")) {
+                        Text("Posponer aviso 30 s")
+                    }
+                }
+                OutlinedButton(onClick = { timerSnapshot = timer.finish() }, modifier = Modifier.fillMaxWidth().testTag("rest_timer_finish")) {
+                    Text("Finalizar descanso")
+                }
+            }
+            Text(
+                "El temporizador nunca inicia la siguiente serie por su cuenta. En esta iteración, el estado no se conserva si Android destruye el proceso; la persistencia y los avisos externos quedan para la siguiente fase.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
     }
 }
 
