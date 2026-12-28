@@ -36,7 +36,7 @@ Este documento es el registro de evidencias reales. El plan de pruebas define qu
 - Flujo implementado: seleccionar modalidad personal/propuesta/profesional; añadir sesiones; añadir ejercicios; configurar series, rango de repeticiones y descanso; guardar borrador como snapshot de dominio.
 - La modalidad de propuesta todavía no genera ejercicios automáticamente; la interfaz lo explica.
 - Los borradores siguen en memoria y se pierden al cerrar la app; Room aún no está integrado.
-- Prueba instrumentada añadida para crear un borrador personal. Estado: **Pending CI**; la ejecución que contiene esta prueba es la `52312488623`.
+- Pruebas instrumentadas añadidas para crear/guardar un borrador personal y para editar, eliminar y reordenar ejercicios. La campaña que contiene la primera prueba (`52312488623`) terminó con fallo en el job instrumentado por infraestructura/emulador; los nuevos casos todavía esperan una ejecución posterior.\n- ROUT-16/17/18: automatización Compose añadida en la rama; resultado **Pending CI**, no declarar Pass hasta ejecución real.
 - Validación de campos añadida para rangos de repeticiones y valores numéricos. Prueba negativa incluida en el plan, pendiente de automatizar y ejecutar.
 
 ## Política de APK y almacenamiento
