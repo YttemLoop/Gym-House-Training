@@ -15,7 +15,8 @@ Este documento es el registro de evidencias reales. El plan de pruebas define qu
 - Alcance: primera iteración de onboarding y shell principal.
 - Commit de implementación: ver PR de la rama `feature/compose-onboarding-home-shell`.
 - Estado: **Pending**; CI añadida, ejecución pendiente.
-- Pruebas añadidas: completar onboarding, navegar por Entrenar/Progreso/Perfil y seleccionar ubicación.
+- Pruebas añadidas: completar onboarding, navegar por Entrenar/Progreso/Perfil, seleccionar ubicación, iniciar y ampliar temporizador; unit tests de política y transiciones del temporizador.
+- Estado CI observado: workflow Android CI en cola para el último commit; ejecuciones previas canceladas por commits posteriores (concurrency cancel-in-progress).
 - No se declara ninguna prueba como Pass hasta recibir el resultado del workflow.
 
 ## Plantilla por campaña
