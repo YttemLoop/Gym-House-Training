@@ -1,7 +1,8 @@
 package com.yttem.gymhousetraining
 
 import android.content.Context
-import androidx.compose.ui.test.assertCountEquals\nimport androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -13,7 +14,8 @@ import androidx.compose.ui.test.performTextInput
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import org.junit.Assert.assertEquals\nimport org.junit.After
+import org.junit.After
+import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -42,6 +44,13 @@ class ForjaSessionCardTest {
         database.close()
     }
 
+    private fun showForja() {
+        composeRule.setContent { ForjaSessionCard(viewModel) }
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            viewModel.uiState.value.session != null
+        }
+    }
+
     @Test
     fun perSetStepperValuesCanBeRegisteredAndUndone() {
         showForja()
@@ -54,25 +63,30 @@ class ForjaSessionCardTest {
         composeRule.waitUntil(timeoutMillis = 5_000) {
             viewModel.uiState.value.session?.exercises?.firstOrNull()?.sets?.size == 1
         }
-        val recorded = viewModel.uiState.value.session?.exercises?.single()?.sets?.single()\n        assertEquals(0.5, recorded?.loadValue ?: -1.0, 0.0)\n        assertEquals(9, recorded?.repetitions ?: -1)
+        val recorded = viewModel.uiState.value.session?.exercises?.single()?.sets?.single()
+        assertEquals(0.5, recorded?.loadValue ?: -1.0, 0.0)
+        assertEquals(9, recorded?.repetitions ?: -1)
 
         composeRule.onNodeWithTag("forja_undo_set").performClick()
         composeRule.waitUntil(timeoutMillis = 5_000) {
             viewModel.uiState.value.session?.exercises?.firstOrNull()?.sets?.isEmpty() == true
         }
-        composeRule.onNodeWithText("Aún no hay series. Cuando registres la primera, el ejercicio quedará asociado a esta sesión.")
-            .assertExists()
+        composeRule.onNodeWithText(
+            "Aún no hay series. Cuando registres la primera, el ejercicio quedará asociado a esta sesión."
+        ).assertIsDisplayed()
     }
 
     @Test
     fun previouslyRegisteredSetCanBeEditedWithoutDuplicatingIt() {
-        composeRule.setContent { ForjaSessionCard(viewModel) }
+        showForja()
 
         composeRule.onNodeWithTag("forja_exercise_name").performTextInput("Remo con mancuerna")
         composeRule.onNodeWithTag("forja_register_set").performClick()
         composeRule.waitUntil(timeoutMillis = 5_000) {
             viewModel.uiState.value.session?.exercises?.firstOrNull()?.sets?.size == 1
         }
+        val originalId = viewModel.uiState.value.session?.exercises?.single()?.sets?.single()?.id
+
         composeRule.onNodeWithTag("forja_edit_set_1").performClick()
         composeRule.onNodeWithTag("forja_reps_plus").performClick()
         composeRule.onNodeWithTag("forja_register_set").performClick()
@@ -80,14 +94,15 @@ class ForjaSessionCardTest {
         composeRule.waitUntil(timeoutMillis = 5_000) {
             viewModel.uiState.value.session?.exercises?.firstOrNull()?.sets?.singleOrNull()?.repetitions == 9
         }
+        val editedSet = viewModel.uiState.value.session?.exercises?.single()?.sets?.single()
+        assertEquals(originalId, editedSet?.id)
+        assertEquals(1, viewModel.uiState.value.session?.exercises?.single()?.sets?.size ?: 0)
         composeRule.onAllNodesWithText("SERIE 1").assertCountEquals(1)
-        composeRule.onNodeWithText("9 reps · 0 kg").assertExists()
     }
 
     @Test
     fun invalidExerciseNamePreventsRegisteringSet() {
-        composeRule.setContent { ForjaSessionCard(viewModel) }
-
+        showForja()
         composeRule.onNodeWithTag("forja_register_set").assertIsNotEnabled()
     }
 }
