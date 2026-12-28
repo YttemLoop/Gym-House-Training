@@ -50,8 +50,8 @@ class WorkoutSessionPersistenceTest {
             )
             val beforeClose = repository.observeSession(sessionId).first()
             assertNotNull(beforeClose)
-            assertEquals(1, beforeClose?.exercises?.single()?.sets?.size)
-            assertEquals(11, beforeClose?.exercises?.single()?.sets?.single()?.repetitions)
+            assertEquals(1, beforeClose?.exercises?.single()?.sets?.size ?: 0)
+            assertEquals(11, beforeClose?.exercises?.single()?.sets?.single()?.repetitions ?: 0)
             database.close()
 
             database = Room.databaseBuilder(
@@ -68,9 +68,9 @@ class WorkoutSessionPersistenceTest {
             assertNotNull(restored)
             assertEquals("IN_PROGRESS", restored?.session?.status)
             assertEquals("Remo con mancuerna", restored?.exercises?.single()?.exercise?.exerciseNameSnapshot)
-            assertEquals(1, restored?.exercises?.single()?.sets?.size)
+            assertEquals(1, restored?.exercises?.single()?.sets?.size ?: 0)
             assertEquals(12.5, restored?.exercises?.single()?.sets?.single()?.loadValue ?: 0.0, 0.0)
-            assertEquals(11, restored?.exercises?.single()?.sets?.single()?.repetitions)
+            assertEquals(11, restored?.exercises?.single()?.sets?.single()?.repetitions ?: 0)
             assertTrue(restored?.exercises?.single()?.sets?.single()?.id == firstSet.id)
         } finally {
             database.close()
