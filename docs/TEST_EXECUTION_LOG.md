@@ -26,7 +26,9 @@ Este documento es el registro de evidencias reales. El plan de pruebas define qu
   - No atribuir este resultado a un fallo funcional de la app.
 - Workflow `52311850417` (commit `047d9a7`): build y unit tests **Pass**; artefacto APK publicado. Las pruebas instrumentadas continuaban en ejecución en la última comprobación; resultado global aún no cerrado.
 - Artefacto `gym-house-training-debug-apk`, ID `18054799987`, tamaño 10,794,269 bytes, creado 28-12-2026 14:11:57 UTC, expiración 29-12-2026 14:11:55 UTC. Es la APK de ese commit, anterior a los últimos cambios de validación UI.
-- Workflow `52312488623` (commit `60a38c9`): build y unit tests en ejecución para el código más reciente; artefacto aún pendiente.
+- Workflow `52312488623` (commit `60a38c9`): build y unit tests **Pass**; APK artefactada. Pruebas instrumentadas en ejecución en la última comprobación.
+- Artefacto más reciente disponible: ID `18057261659`, nombre `gym-house-training-debug-apk`, tamaño 10,795,371 bytes, creado 28-12-2026 14:14:54 UTC, expiración 29-12-2026 14:14:53 UTC. Commit `60a38c9` incluye el constructor Compose y la validación de entradas.
+- Workflow `52312892640` (commit `9373fc9`): pendiente; añade release estable `latest-dev` con reemplazo del asset anterior para evitar acumular APK históricas.
 
 ## Campaña ROUT-UI-01 — Constructor Compose
 - Fecha: 28-12-2026.
@@ -38,11 +40,11 @@ Este documento es el registro de evidencias reales. El plan de pruebas define qu
 - Validación de campos añadida para rangos de repeticiones y valores numéricos. Prueba negativa incluida en el plan, pendiente de automatizar y ejecutar.
 
 ## Política de APK y almacenamiento
-- La CI publica `app-debug.apk` como artefacto descargable solo si el build y las pruebas unitarias pasan.
+- La CI publica `app-debug.apk` como artefacto descargable solo si el build y las pruebas unitarias pasan. En push de la rama de desarrollo también actualiza el release estable `latest-dev` con el mismo archivo.
 - Nombre único de artefacto: `gym-house-training-debug-apk`.
 - Retención automática: **1 día**.
 - Antes de subir el nuevo artefacto, el workflow elimina artefactos anteriores con ese nombre. No borra otros artefactos del repositorio.
-- No se versionan APK en Git ni se crean releases permanentes para cada build.
+- No se versionan APK en Git ni se crean releases diferentes para cada build; el único asset `latest-dev/app-debug.apk` se reemplaza en cada build correcto.
 - El enlace a la última APK solo se comunicará cuando el artefacto exista y se haya verificado en la ejecución correspondiente.
 
 ## Plantilla por campaña
