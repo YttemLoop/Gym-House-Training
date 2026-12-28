@@ -122,7 +122,18 @@ UI/instrumentadas: onboarding, crear/editar rutina, añadir ejercicio, configura
 ## 4. Fixtures sintéticos
 Perfiles principiante sin edad (2 días/30 min), intermedio con semana variable (3/45), avanzado (4/60); casa con mancuernas ajustables y discos enumerados; urbanización con mancuernas, banco y espaldera; hotel solo suelo/peso corporal; estados de recuperación buena, fatiga alta, dolor nuevo y restricción profesional. Rutinas de prueba: personal con sesiones A/B, propuesta con dos preferencias satisfechas y rutina profesional con parámetros exactos, alternativa expresamente autorizada y conflicto de material. No usar datos reales de salud.
 
-## 5. Definition of Done por requisito
+## 5. Casos añadidos — FORJA sesión libre (28-12-2026)
+- FORJA-01: dejar nombre de ejercicio vacío. Esperado: registrar serie deshabilitado.
+- FORJA-02: introducir ejercicio, aumentar peso con + y repeticiones con +. Esperado: valores visibles y editables antes de registrar.
+- FORJA-03: registrar serie. Esperado: snapshot con número, peso y repeticiones aparece una sola vez.
+- FORJA-04: deshacer última serie. Esperado: desaparece el último registro y recupera sus valores para corrección.
+- FORJA-05: introducir peso negativo, decimal inválido, repeticiones cero o descanso fuera de 0–600 s. Esperado: no permite registrar.
+- FORJA-06: cambiar peso/repeticiones de la serie siguiente. Esperado: las series ya registradas no cambian.
+- FORJA-07: usar teclado numérico y TalkBack. Esperado: controles identificados y valores/unidades comprensibles.
+- FORJA-08: destruir/recrear proceso. Estado esperado futuro: recuperar sesión; **no implementado todavía**.
+- Limitación: la primera iteración actual mantiene datos en estado Compose; no declara persistencia ni recuperación.
+
+## 6. Definition of Done por requisito
 1. Implementación identificada en una versión.
 2. Prueba vinculada al requisito.
 3. Ejecutada en dispositivo/emulador compatible.
