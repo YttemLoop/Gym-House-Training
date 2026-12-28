@@ -107,3 +107,6 @@ Estado: UI inicial y primer constructor de rutinas añadidos; build y pruebas CI
 
 - Ampliación FORJA: cada serie registrada tiene acción explícita «Editar»; al confirmar reemplaza el registro existente en vez de duplicarlo. Test Compose añadido para modificar una serie ya registrada y verificar unicidad.
 - Temporizador: duración inicial editable entre 1 y 600 segundos, teclado numérico y ajustes de ±15 s antes de iniciar. La pausa, reanudación, extensión, posposición y overtime existentes se conservan.
+
+- CI retrospectiva: Room build y unit tests pasaron en run 52321655986, schema exportado y APK publicada; instrumented falló antes de ejecutar tests por Gradle 9.9.3 incompatible con AGP 8.13.0. Se ha fijado Gradle 8.13 también en el job instrumentado; corrección pendiente de nueva ejecución.
+- FORJA/Temple código y tests Compose añadidos en commits posteriores; aún no validados por CI. La nueva APK debe esperar al build de la revisión actual y, para declarar calidad completa, a los instrumented tests.
