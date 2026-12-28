@@ -347,7 +347,7 @@ private fun RestTimerCard() {
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
-            Text(timeLabel, style = MaterialTheme.typography.displayLarge, color = TempleTokens.blue, fontWeight = FontWeight.Bold, modifier = Modifier.testTag("rest_timer_value"))
+            Text(timeLabel, style = MaterialTheme.typography.displayLarge, color = TempleTokens.recovery, fontWeight = FontWeight.Bold, modifier = Modifier.testTag("rest_timer_value"))
             when (timerSnapshot.status) {
                 RestTimerStatus.IDLE -> Text("Elige cuándo empezar a descansar.")
                 RestTimerStatus.RUNNING -> Text("Descansa el tiempo que necesites.")
