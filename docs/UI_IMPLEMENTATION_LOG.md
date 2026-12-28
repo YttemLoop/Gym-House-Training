@@ -2,7 +2,7 @@
 
 Fecha: 28-12-2026  
 Rama: `feature/compose-onboarding-home-shell`  
-Estado: Implementación inicial añadida; compilación y ejecución pendientes.
+Estado: Implementación inicial añadida; build y pruebas CI pendientes de superar.
 
 ## Alcance implementado
 - Tema Material 3 inicial con paleta verde/neutral.
@@ -10,7 +10,7 @@ Estado: Implementación inicial añadida; compilación y ejecución pendientes.
 - Las opciones son editables antes de completar; edad, molestias y recuperación no se exigen.
 - Navegación inferior: Inicio, Entrenar, Progreso y Perfil.
 - Inicio: resumen de objetivo/disponibilidad y selección visual de ubicación Casa / Urbanización / Vacaciones.
-- Entrenar: vista de sesión ilustrativa y explicación de que ejercicios y cargas dependerán del inventario real.
+- Entrenar: vista de sesión ilustrativa y tarjeta de temporizador.
 - Progreso: estado informativo sin métricas ficticias.
 - Perfil: resumen de las elecciones del onboarding.
 - Etiquetas de test para flujos críticos.
@@ -20,33 +20,33 @@ Estado: Implementación inicial añadida; compilación y ejecución pendientes.
 - Usar Material 3 estándar; no incorporar bibliotecas externas ni recursos gráficos todavía.
 - Los datos del onboarding viven solo en estado Compose en memoria. No hay Room/DataStore en esta iteración.
 - Las ubicaciones son opciones de demostración, no entidades persistidas ni inventarios reales.
-- No se incluyen aún ejercicios, cargas, series ni temporizador funcional para evitar simular capacidades no implementadas.
+- No se incluyen aún ejercicios, cargas, series ni sesión de entrenamiento completa.
+- Motor del temporizador implementado en Kotlin puro con reloj monotónico inyectable, estados IDLE/RUNNING/PAUSED/COMPLETED/OVERTIME/INTERRUPTED, precedencia de ajustes, pausa/reanudación, ampliación y posposición del aviso.
+- Tarjeta de temporizador conectada a Entrenar: iniciar 90 s, pausar, reanudar, añadir 30 s, posponer aviso y finalizar.
+- El temporizador no avanza automáticamente a la siguiente serie.
 
 ## Limitaciones conocidas
 - Al cerrar el proceso, se pierde el estado del onboarding.
 - No existe edición persistente del perfil.
 - El selector de ubicación solo cambia el contexto visible; no filtra ejercicios todavía.
 - No hay pantalla de inventario ni catálogo.
-- Motor de dominio del temporizador implementado con reloj monotónico inyectable, precedencia de ajustes, pausa/reanudación, ampliación, posposición de aviso y estado de tiempo excedido.
-- Tarjeta de temporizador conectada a la pantalla Entrenar: iniciar 90 s, pausar, reanudar, añadir 30 s, posponer aviso y finalizar.
-- Persistencia tras cierre del proceso, notificaciones, sonido y vibración todavía no implementados.
-- No se ha ejecutado Gradle, build, pruebas instrumentadas ni prueba manual en dispositivo.
+- El temporizador no conserva el estado tras destrucción del proceso y todavía no envía notificaciones, sonido ni vibración.
+- No existe todavía motor de planificación ni prescripción de cargas.
+- Las pruebas unitarias e instrumentadas están añadidas, pero no se han ejecutado correctamente todavía.
 
 ## Pruebas añadidas
-- Pruebas unitarias del motor: precedencia de ajustes, pausa/reanudación, extensión, finalización sin avance automático, tiempo excedido, posposición de aviso, extensión tras cero y temporizador desactivado.
+- Unit tests del motor: precedencia de ajustes, pausa/reanudación, extensión, finalización sin avance automático, tiempo excedido, posposición, extensión tras cero y temporizador desactivado.
 - Prueba Compose para iniciar y ampliar el descanso.
-- Estado de todas las pruebas: Pendiente de ejecución en CI.
+- Primera ejecución CI (run 52306595681): falló en `:app:checkDebugAarMetadata` porque faltaba `android.useAndroidX=true`; las pruebas instrumentadas quedaron omitidas.
+- Corrección de configuración aplicada en commit `5ca1a00`; nueva ejecución pendiente.
+- No declarar ningún test como Pass hasta recibir evidencia de CI.
 
-## Verificación prevista
-Workflow `.github/workflows/android-ci.yml`:
-1. Compilar debug y ejecutar unit tests.
-2. Ejecutar pruebas Compose instrumentadas en emulador API 35.
-3. Revisar resultados antes de actualizar este documento y `TEST_EXECUTION_LOG.md`.
-
-## Próximo incremento técnico
-1. Extraer tokens y componentes Compose.
-2. Modelar perfil y ubicaciones en dominio.
-3. Añadir persistencia local Room/DataStore y migraciones.
-4. Implementar inventario por ubicación.
-5. Diseñar sesión guiada con registro de series.
-6. Implementar temporizador con reloj monotónico y pruebas unitarias antes de conectar la UI.
+## Próxima iteración técnica
+1. Verificar compilación y unit tests en CI; resolver fallos reales antes de ampliar alcance.
+2. Incorporar Gradle Wrapper para reproducibilidad local y CI.
+3. Extraer tokens y componentes Compose.
+4. Modelar perfil y ubicaciones en dominio.
+5. Añadir persistencia local Room/DataStore y migraciones.
+6. Implementar inventario por ubicación.
+7. Diseñar sesión guiada con registro de series.
+8. Completar temporizador: preferencias globales/por plan/por ejercicio/puntuales, persistencia, recuperación y avisos.
