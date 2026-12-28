@@ -33,7 +33,7 @@ class WorkoutSessionPersistenceTest {
                 now = { 10_000L },
                 newId = newId
             )
-            val sessionId = repository.getOrCreateActiveSession()
+            val sessionId = repository.getOrCreateActiveSession("Casa")
             val firstSet = repository.saveSet(
                 sessionId = sessionId,
                 exerciseName = "Remo con mancuerna",
@@ -66,7 +66,7 @@ class WorkoutSessionPersistenceTest {
             )
             val restored = reopenedRepository.observeSession(sessionId).first()
             assertNotNull(restored)
-            assertEquals("IN_PROGRESS", restored?.session?.status)
+            assertEquals("IN_PROGRESS", restored?.session?.status)\n            assertEquals("Casa", restored?.session?.locationName)
             assertEquals("Remo con mancuerna", restored?.exercises?.single()?.exercise?.exerciseNameSnapshot)
             assertEquals(1, restored?.exercises?.single()?.sets?.size ?: 0)
             assertEquals(12.5, restored?.exercises?.single()?.sets?.single()?.loadValue ?: 0.0, 0.0)
