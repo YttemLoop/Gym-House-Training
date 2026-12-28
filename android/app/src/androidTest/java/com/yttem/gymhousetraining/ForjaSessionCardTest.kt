@@ -1,7 +1,7 @@
 package com.yttem.gymhousetraining
 
 import android.content.Context
-import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertCountEquals\nimport androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -54,7 +54,7 @@ class ForjaSessionCardTest {
         composeRule.waitUntil(timeoutMillis = 5_000) {
             viewModel.uiState.value.session?.exercises?.firstOrNull()?.sets?.size == 1
         }
-        composeRule.onNodeWithText("9 reps · 0.5 kg").assertExists()
+        composeRule.onNodeWithText("9 reps · 0.5 kg").assertIsDisplayed()
 
         composeRule.onNodeWithTag("forja_undo_set").performClick()
         composeRule.waitUntil(timeoutMillis = 5_000) {
