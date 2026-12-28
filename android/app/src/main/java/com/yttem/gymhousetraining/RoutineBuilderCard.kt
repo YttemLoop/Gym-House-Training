@@ -196,7 +196,7 @@ fun RoutineBuilderCard(viewModel: RoutineViewModel) {
                 OutlinedTextField(
                     value = repsText,
                     onValueChange = { repsText = it; entryError = null },
-                    label = { Text("Repeticiones (p. ej. 8-12)") },
+                    label = { Text("Reps (8–12)") },
                     modifier = Modifier.weight(2f),
                     singleLine = true
                 )
@@ -213,8 +213,8 @@ fun RoutineBuilderCard(viewModel: RoutineViewModel) {
                     val reps = repsText.split("-", "–").map { it.trim().toIntOrNull() }
                     val repsAreOrdered = reps.size == 1 ||
                         (reps.size == 2 && reps[0] != null && reps[1] != null && reps[0]!! <= reps[1]!!)
-                    val validReps = reps.size in 1..2 && reps.all { it != null && it > 0 } && repsAreOrdered
-                    val validSets = setsText.isBlank() || setsText.toIntOrNull()?.let { it > 0 } == true
+                    val validReps = reps.size in 1..2 && reps.all { it != null && it in 1..999 } && repsAreOrdered
+                    val validSets = setsText.isBlank() || setsText.toIntOrNull()?.let { it in 1..50 } == true
                     val validRest = restText.isBlank() || restText.toIntOrNull()?.let { it in 0..600 } == true
                     val sets = setsText.toIntOrNull()?.takeIf { it > 0 }
                     if (exerciseName.isNotBlank() && validReps && validSets && validRest) {
@@ -243,7 +243,7 @@ fun RoutineBuilderCard(viewModel: RoutineViewModel) {
                         days[selectedDayIndex] = current.copy(exercises = updated)
                         clearEditor()
                                     } else {
-                        entryError = "Revisa los datos: series y repeticiones deben ser positivas; el descanso debe estar entre 0 y 600 segundos."
+                        entryError = "Revisa los datos: series 1–50, repeticiones 1–999 y descanso 0–600 segundos."
                     }
                 },
                 modifier = Modifier.fillMaxWidth().testTag("routine_add_exercise"),
