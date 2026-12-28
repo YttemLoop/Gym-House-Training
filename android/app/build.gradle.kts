@@ -21,6 +21,24 @@ android {
 }
 ksp { arg("room.schemaLocation", "$projectDir/schemas") }
 
+val archivoEncodedAsset = layout.projectDirectory.file("src/main/font-assets/archivo-variable.ttf.base64")
+val generatedArchivoResources = layout.buildDirectory.dir("generated/res/archivo")
+
+val decodeArchivoFont by tasks.registering {
+    inputs.file(archivoEncodedAsset)
+    outputs.file(generatedArchivoResources.map { it.file("font/archivo_variable.ttf") })
+    doLast {
+        val output = generatedArchivoResources.get().file("font/archivo_variable.ttf").asFile
+        output.parentFile.mkdirs()
+        output.writeBytes(
+            java.util.Base64.getDecoder().decode(archivoEncodedAsset.asFile.readText().trim())
+        )
+    }
+}
+
+android.sourceSets.getByName("main").res.srcDir(generatedArchivoResources)
+tasks.named("preBuild").configure { dependsOn(decodeArchivoFont) }
+
 dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.room.runtime)

@@ -220,3 +220,23 @@ Icono adaptativo/splash, catálogo completo de componentes y estados, diseño de
 - No se alteran otras series al editar una.
 - Sin scroll obligatorio para registrar una serie en tamaño de texto estándar.
 - Prototipo validado en pantallas compactas y uso con una mano.
+
+
+## 13. Implementación visual FORJA — 28-12-2026
+
+La revisión visual se ha aplicado al código Android, no solo al documento:
+
+- **Paleta Temple:** tokens semánticos centralizados para fondo, grafito, acero, texto, paja, bronce, violeta, azul, descanso, éxito y error. El botón principal de FORJA usa el tono paja/bronce en oscuro y ocre de alto contraste en claro. El azul queda reservado para descanso/recuperación.
+- **Tipografía Archivo:** se incorpora la fuente variable Archivo desde Google Fonts, junto con su licencia SIL OFL. El archivo se guarda como recurso fuente codificado y Gradle lo decodifica a un recurso Android durante la compilación; no requiere conexión en tiempo de ejecución.
+- **Escala tipográfica:** tamaños y pesos Temple se aplican mediante `MaterialTheme.typography`, con cifras tabulares en las escalas de display.
+- **Geometría:** esquina de FORJA con tres radios amplios y una esquina de 4 dp, bordes finos y elevación por tono; radios Material 3 personalizados para el resto.
+- **Sesión:** cabecera FORJA y estado, ubicación y privacidad local, ejercicio actual, panel principal de serie, campos grandes de carga/repeticiones, controles +/−, CTA de 68 dp y sección secundaria YUNQUE para el historial.
+- **Edición:** la serie seleccionada conserva su ID hasta que ViewModel confirma el guardado. Un fallo de persistencia no debe convertir una edición en una inserción.
+- **Descanso:** tarjeta Temple diferenciada, cifra azul grande y estado explícito.
+- **Tema claro/oscuro:** sigue la preferencia del sistema; ambos usan el mismo lenguaje visual y tokens semánticos.
+
+### Validación pendiente
+- La nueva compilación Android debe verificar la generación del recurso Archivo y los tests Compose.
+- Comprobar la composición real en pantallas de 360 dp y 200 % de escala de fuente, teclado abierto, tema claro y tema oscuro.
+- La tipografía y los tamaños no deben provocar desbordamiento ni ocultar la acción principal.
+- No se declara la APK actualizada hasta que CI compile esta revisión y publique el artefacto.

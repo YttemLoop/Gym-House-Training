@@ -72,7 +72,7 @@ class ForjaSessionCardTest {
             viewModel.uiState.value.session?.exercises?.firstOrNull()?.sets?.isEmpty() == true
         }
         composeRule.onNodeWithText(
-            "Aún no hay series. Cuando registres la primera, el ejercicio quedará asociado a esta sesión."
+            "AÚN NO HAY REGISTROS"
         ).assertIsDisplayed()
     }
 
@@ -97,7 +97,7 @@ class ForjaSessionCardTest {
         val editedSet = viewModel.uiState.value.session?.exercises?.single()?.sets?.single()
         assertEquals(originalId, editedSet?.id)
         assertEquals(1, viewModel.uiState.value.session?.exercises?.single()?.sets?.size ?: 0)
-        composeRule.onAllNodesWithText("SERIE 1").assertCountEquals(1)
+        composeRule.onAllNodesWithText("SERIE 01").assertCountEquals(1)
     }
 
     @Test
@@ -114,6 +114,16 @@ class ForjaSessionCardTest {
             viewModel.uiState.value.session?.session?.status == "IN_PROGRESS"
         }
         composeRule.onNodeWithTag("forja_pause_session").assertIsDisplayed()
+    }
+
+    @Test
+    fun forjaUsesApprovedActionFirstVisualHierarchy() {
+        showForja()
+        composeRule.onNodeWithText("FORJA").assertIsDisplayed()
+        composeRule.onNodeWithText("EJERCICIO ACTUAL").assertIsDisplayed()
+        composeRule.onNodeWithText("CARGA").assertIsDisplayed()
+        composeRule.onNodeWithText("REPETICIONES").assertIsDisplayed()
+        composeRule.onNodeWithText("REGISTRAR SERIE").assertIsDisplayed()
     }
 
     @Test

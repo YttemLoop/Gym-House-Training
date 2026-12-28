@@ -127,3 +127,15 @@ Estado: UI inicial y primer constructor de rutinas añadidos; build y pruebas CI
 - Refinamiento de fiabilidad FORJA: el identificador de edición permanece seleccionado hasta que Room confirma la actualización. Si la escritura falla, el usuario puede reintentar sin que la acción se convierta en una inserción nueva.
 - La ubicación activa se copia al crear la sesión; si se vuelve a abrir una sesión, se muestra la ubicación guardada y no se cambia silenciosamente.
 - Añadido test instrumentado para pausa/reanudación y bloqueo del registro mientras la sesión está pausada; pendiente de CI.
+
+
+## Actualización 28-12-2026 — FORJA visual implementada en Compose
+
+- Se sustituye la tarjeta genérica anterior por una composición de entrenamiento acción-primero: cabecera FORJA/estado, ubicación, ejercicio actual, panel de serie activa, dos controles grandes de carga y repeticiones, acción primaria y registro YUNQUE.
+- El botón «REGISTRAR SERIE» tiene jerarquía y contraste propios; edición, pausa y deshacer permanecen como acciones secundarias.
+- Carga y repeticiones se muestran en paneles separados, con teclado decimal/entero y controles −/+ accesibles. Cada serie mantiene edición independiente.
+- El historial usa filas compactas con número de serie, carga, repeticiones y edición explícita.
+- Se incorporan los tokens Temple a paletas clara/oscura, tipografía Archivo, geometría de esquina forjada, bordes y espaciado. Archivo se empaqueta en el repositorio y se genera como recurso Android durante el build para mantener funcionamiento offline.
+- La tarjeta de descanso usa el azul de recuperación, cifra destacada y estado legible; el azul no se usa como color de la acción principal.
+- Añadido test de jerarquía visual FORJA y actualizado el test de navegación que todavía esperaba una pantalla de ejemplo.
+- Estado: código y documentación actualizados en `feature/forja-visual-system`; falta CI, revisión en emulador y publicación de APK. No afirmar que el usuario ya puede ver este diseño hasta que la nueva APK esté publicada.
