@@ -4,33 +4,44 @@ Este documento es el registro de evidencias reales. El plan de pruebas define qu
 
 ## Estado inicial del proyecto
 - Fecha de creación: 28-12-2026.
-- Versión de app: no asignada para esta campaña.
-- Dispositivo/emulador: pendiente.
+- Versión de app: 0.1.0.
 - Build/commit de código bajo prueba: rama `feature/compose-onboarding-home-shell`.
-- Estado: **primera ejecución CI fallida; corrección de configuración aplicada y nueva ejecución en cola**.
-- Motivo observado: faltaba `android.useAndroidX=true` en la raíz del proyecto Gradle Android (`android/gradle.properties`). El fallo ocurrió en `:app:checkDebugAarMetadata`, antes de compilar el código Kotlin o ejecutar tests.
-- Corrección aplicada en `android/gradle.properties`: AndroidX habilitado y opciones Gradle básicas.
+- Estado: build de depuración y pruebas unitarias superaron una campaña anterior; las pruebas instrumentadas quedaron bloqueadas por arranque del emulador. La campaña actual está en curso.
+- No se ha declarado todavía una APK publicada como validada en la campaña que contiene el constructor de rutinas.
 
 ## Campaña UI-01 — Onboarding, navegación y temporizador
 - Fecha: 28-12-2026.
-- Alcance: primera iteración Compose y motor de temporizador.
 - PR: https://github.com/YttemLoop/Gym-House-Training/pull/1
-- Workflow observado: run `52306595681`.
-- Build and unit tests: **Fail** por ausencia de `android.useAndroidX=true`.
+- Workflow inicial: run `52306595681`.
+- Build and unit tests: **Fail** por ausencia de `android.useAndroidX=true` en la configuración Gradle.
 - Android instrumented tests: **Skipped**, porque el job de compilación falló.
-- Causa raíz: configuración Gradle del proyecto, no un fallo de test funcional.
-- Corrección: archivo `android/gradle.properties` añadido en commit `2b41672d2a3a54a780bfdeef600f341db72f5186`; archivo raíz mal ubicado eliminado en `42b523e29110b556a0fd41751bc3b7ccbaacb87a`.
-- Revalidación posterior: run `52307473762` reportado en cola/ejecución en el seguimiento anterior; resultado final no confirmado en este registro.
+- Corrección: AndroidX habilitado en `android/gradle.properties`; archivo raíz mal ubicado eliminado.
 
 ## Campaña ROUT-01 — Dominio y reglas de rutinas
-- Fecha: 28-12-2026.
 - Commit con tests: `a6a00a85148a171656bb5f24d534b1cc4bf0200d`.
-- Workflow asociado: run `52308618277`.
-- Estado observado: **Queued**; job `Build and unit tests` también en cola.
-- Código añadido: `RoutineDomain.kt` y `RoutinePolicyTest.kt`.
-- Pruebas previstas: fidelidad de rutina profesional, alternativas explícitamente autorizadas, alternativas en rutina personal, conflicto con restricciones y parámetros omitidos.
-- Resultado de tests: **Not run / Pending CI**. No hay Pass declarado.
-- Instrumented tests: pendientes.
+- Workflow `52308618277`: **Cancelled** antes de concluir.
+- Workflow `52308712159`:
+  - Build y pruebas unitarias: **Pass**.
+  - Android instrumented tests: **Fail/Blocked por infraestructura**. Los logs muestran que el emulador `emulator-5554` no llegó a estar disponible y terminó con `Timeout waiting for emulator to boot`; no se alcanzó a ejecutar la suite Compose.
+  - No atribuir este resultado a un fallo funcional de la app.
+- Workflow `52311850417`: estado **In progress** en la última comprobación. Job de build/unit tests en ejecución; todavía sin artefacto publicado en el momento de la consulta.
+
+## Campaña ROUT-UI-01 — Constructor Compose
+- Fecha: 28-12-2026.
+- Código añadido: `RoutineBuilderCard.kt`, integrado en la pestaña Entrenar.
+- Flujo implementado: seleccionar modalidad personal/propuesta/profesional; añadir sesiones; añadir ejercicios; configurar series, rango de repeticiones y descanso; guardar borrador como snapshot de dominio.
+- La modalidad de propuesta todavía no genera ejercicios automáticamente; la interfaz lo explica.
+- Los borradores siguen en memoria y se pierden al cerrar la app; Room aún no está integrado.
+- Prueba instrumentada añadida para crear un borrador personal. Estado: **Pending CI**.
+- Validación de campos añadida para rangos de repeticiones y valores numéricos. Prueba negativa incluida en el plan, pendiente de automatizar y ejecutar.
+
+## Política de APK y almacenamiento
+- La CI publica `app-debug.apk` como artefacto descargable solo si el build y las pruebas unitarias pasan.
+- Nombre único de artefacto: `gym-house-training-debug-apk`.
+- Retención automática: **1 día**.
+- Antes de subir el nuevo artefacto, el workflow elimina artefactos anteriores con ese nombre. No borra otros artefactos del repositorio.
+- No se versionan APK en Git ni se crean releases permanentes para cada build.
+- El enlace a la última APK solo se comunicará cuando el artefacto exista y se haya verificado en la ejecución correspondiente.
 
 ## Plantilla por campaña
 
@@ -40,19 +51,19 @@ Este documento es el registro de evidencias reales. El plan de pruebas define qu
 - Commit:
 - Dispositivo y versión Android:
 - Build type:
-- Responsable:
 - Resultado global: Pending / Pass / Fail / Blocked
 
 | Caso | Resultado | Evidencia | Defecto / incidencia | Notas |
 |---|---|---|---|---|
-| TMR-01 | Pendiente | — | — | — |
+| ROUT-UI-01 | Pendiente | Workflow de CI por confirmar | — | Crear y guardar borrador personal |
 
 ## Registro histórico
 | Fecha | Alcance | Resultado | Evidencia |
 |---|---|---|---|
 | 28-12-2026 | Especificación UX, temporizador y plan de pruebas | Documentación creada; sin ejecución de pruebas de app | Historial GitHub |
-| 28-12-2026 | UI-01: onboarding y navegación Compose | CI ejecutada; build bloqueada por configuración AndroidX; instrumented tests omitidas; revalidación pendiente | Workflow 52306595681; commits 2b41672 y 42b523e |
-| 28-12-2026 | ROUT-01: dominio y política de rutinas | Código y tests añadidos; CI en cola; sin resultados | Workflow 52308618277 |
+| 28-12-2026 | UI-01: onboarding y navegación Compose | Build inicial falló por configuración AndroidX; instrumentadas omitidas; corregido | Workflow 52306595681 |
+| 28-12-2026 | ROUT-01: dominio y política de rutinas | Build y unit tests Pass; instrumentadas bloqueadas por timeout de emulador | Workflow 52308712159 |
+| 28-12-2026 | ROUT-UI-01: constructor Compose | Implementación y test añadidos; CI posterior pendiente | Workflow 52311850417 y commits posteriores |
 
 ## Reglas
 1. Cada ejecución debe usar un commit identificable.
