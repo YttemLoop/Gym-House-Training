@@ -74,8 +74,9 @@ fun ForjaSessionCard(viewModel: WorkoutSessionViewModel, currentLocation: String
     val reps = repsText.toIntOrNull()
     val isPaused = session?.session?.status == "PAUSED"
     val isFinished = session?.session?.status == "FINISHED"
+    val isInterrupted = session?.session?.status == "INTERRUPTED"
     val canRegister = !uiState.isLoading && !uiState.isSavingSet && session != null &&
-        !isPaused && !isFinished && exerciseName.isNotBlank() &&
+        !isPaused && !isFinished && !isInterrupted && exerciseName.isNotBlank() &&
         load != null && load.isFinite() && load >= 0.0 && reps != null && reps in 1..999
 
     Card(
@@ -106,7 +107,8 @@ fun ForjaSessionCard(viewModel: WorkoutSessionViewModel, currentLocation: String
                         else -> "EN CURSO"
                     },
                     paused = isPaused,
-                    finished = isFinished
+                    finished = isFinished,
+                    interrupted = isInterrupted
                 )
             }
 
@@ -346,10 +348,11 @@ fun ForjaSessionCard(viewModel: WorkoutSessionViewModel, currentLocation: String
 }
 
 @Composable
-private fun SessionStatusChip(label: String, paused: Boolean, finished: Boolean) {
+private fun SessionStatusChip(label: String, paused: Boolean, finished: Boolean, interrupted: Boolean) {
     val color = when {
-        finished -> TempleTokens.success
+        interrupted -> TempleTokens.danger
         paused -> TempleTokens.straw
+        finished -> TempleTokens.blue
         else -> TempleTokens.success
     }
     Surface(
