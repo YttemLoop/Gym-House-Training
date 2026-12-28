@@ -35,6 +35,8 @@ Estados distintos: Diseñado (requisito documentado), Implementado (código), Co
 - ROUT-11 P1: archivar/duplicar rutina. Esperado: historial intacto y nueva identidad al duplicar.
 - ROUT-12 P1: modificar rutina profesional. Esperado: muestra advertencia, registra autoría/fecha y diferencia edición de prescripción original.
 - ROUT-13 P1: rutina personal y profesional coexisten. Esperado: selector claro; no se mezclan modalidades ni permisos.
+- ROUT-14 P0: crear borrador desde el constructor Compose, añadir una sesión y un ejercicio, configurar series/repeticiones/descanso y guardar. Esperado: resumen correcto y modalidad visible; datos solo en memoria hasta integrar Room.
+- ROUT-15 P1: introducir rango de repeticiones invertido o valores negativos/no numéricos. Esperado: mostrar validación y no añadir el ejercicio.
 
 ### Ubicaciones/equipamiento
 - LOC-01 P0: crear casa, urbanización y vacaciones. Esperado: tres ubicaciones independientes.
