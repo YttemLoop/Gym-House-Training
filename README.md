@@ -21,6 +21,7 @@ Rutinas flexibles, descanso y recuperación, sesiones cortas, progresión respon
 
 ## UX y verificación
 - [Flujos UX y especificación de pantallas](docs/UX_FLOWS_AND_SCREEN_SPEC.md)
+- [Registro de implementación UI](docs/UI_IMPLEMENTATION_LOG.md)
 - [Plan de pruebas funcionales y criterios de aceptación](docs/FUNCTIONAL_TEST_PLAN.md)
 - [Diseño de interfaz y skills de UX/UI](docs/UI_UX_DESIGN_AND_SKILLS.md)
 
