@@ -234,7 +234,7 @@ private fun MainShell(
                 MainTab.PROGRESS -> PlaceholderScreen(
                     title = "Tu progreso, a tu ritmo",
                     body = "Aquí verás tendencias de fuerza, constancia y evolución. No compararemos ejercicios que no sean equivalentes ni convertiremos el descanso en una penalización.",
-                    note = "El historial y las métricas se activarán cuando incorporemos el almacenamiento local."
+                    note = "Aquí aparecerán tus tendencias cuando registres y finalices sesiones de entrenamiento."
                 )
                 MainTab.PROFILE -> ProfileScreen(goal, experience, daysPerWeek, minutes, selectedLocation)
             }
