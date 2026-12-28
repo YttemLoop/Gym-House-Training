@@ -26,7 +26,7 @@ Estado: UI inicial y primer constructor de rutinas añadidos; build y pruebas CI
 - Usar Material 3 estándar; no incorporar bibliotecas externas ni recursos gráficos todavía.
 - Los datos del onboarding y los borradores de rutina viven solo en estado Compose en memoria. No hay Room/DataStore en esta iteración.
 - Las ubicaciones son opciones de demostración, no entidades persistidas ni inventarios reales.
-- No se incluyen aún catálogo real, edición/eliminación/reordenación de ejercicios, cargas, progresión, generador adaptativo ni sesión de entrenamiento completa.
+- Se ha añadido edición, eliminación y reordenación de ejercicios dentro de una sesión del borrador; los identificadores se conservan al editar o mover. Estas operaciones siguen en memoria y no equivalen a persistencia ni a historial de versiones.\n- No se incluyen aún catálogo real, edición/eliminación/reordenación de sesiones, cargas, progresión, generador adaptativo ni sesión de entrenamiento completa.
 - Motor del temporizador implementado en Kotlin puro con reloj monotónico inyectable, estados IDLE/RUNNING/PAUSED/COMPLETED/OVERTIME/INTERRUPTED, precedencia de ajustes, pausa/reanudación, ampliación y posposición del aviso.
 - El temporizador no avanza automáticamente a la siguiente serie.
 
