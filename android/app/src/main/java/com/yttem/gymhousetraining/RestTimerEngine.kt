@@ -85,15 +85,12 @@ class RestTimerEngine(private val monotonicNowMillis: () -> Long) {
     fun addTime(seconds: Int): RestTimerSnapshot {
         require(seconds in 1..600)
         settleRunningTimer()
-        remainingMillis = (if (status == RestTimerStatus.RUNNING || status == RestTimerStatus.PAUSED) {
-            remainingMillis
-        } else {
-            0L
-        }) + seconds * 1_000L
+        val wasPaused = status == RestTimerStatus.PAUSED
+        remainingMillis = (if (status == RestTimerStatus.RUNNING || wasPaused) remainingMillis else 0L) + seconds * 1_000L
         completedAtMillis = null
         alertSnoozedUntilMillis = null
-        status = if (anchorMillis == null) RestTimerStatus.PAUSED else RestTimerStatus.RUNNING
-        if (status == RestTimerStatus.RUNNING) anchorMillis = monotonicNowMillis()
+        status = if (wasPaused) RestTimerStatus.PAUSED else RestTimerStatus.RUNNING
+        anchorMillis = if (status == RestTimerStatus.RUNNING) monotonicNowMillis() else null
         return snapshot()
     }
 
@@ -145,16 +142,23 @@ class RestTimerEngine(private val monotonicNowMillis: () -> Long) {
     }
 
     private fun settleRunningTimer() {
-        if (status != RestTimerStatus.RUNNING) return
-        val anchor = anchorMillis ?: return
-        val elapsed = (monotonicNowMillis() - anchor).coerceAtLeast(0L)
-        remainingMillis -= elapsed
-        anchorMillis = monotonicNowMillis()
-        if (remainingMillis <= 0L) {
-            completedAtMillis = anchor + (remainingMillis + elapsed).coerceAtLeast(0L)
-            remainingMillis = 0L
-            anchorMillis = null
-            status = RestTimerStatus.COMPLETED
+        val now = monotonicNowMillis()
+        if (status == RestTimerStatus.RUNNING) {
+            val anchor = anchorMillis ?: return
+            val elapsed = (now - anchor).coerceAtLeast(0L)
+            val endAt = anchor + remainingMillis
+            remainingMillis -= elapsed
+            if (remainingMillis <= 0L) {
+                completedAtMillis = endAt
+                remainingMillis = 0L
+                anchorMillis = null
+                status = RestTimerStatus.COMPLETED
+            } else {
+                anchorMillis = now
+            }
+        }
+        if (status == RestTimerStatus.COMPLETED && now > (completedAtMillis ?: now)) {
+            status = RestTimerStatus.OVERTIME
         }
     }
 
