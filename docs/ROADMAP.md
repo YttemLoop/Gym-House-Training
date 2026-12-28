@@ -35,8 +35,8 @@
 - [ ] Gestión de gimnasios/ubicaciones (crear, editar, seleccionar, archivar).
 - [ ] Inventario independiente por ubicación.
 - [ ] Catálogo revisado.
-- [ ] Constructor completo de rutinas personales (persistencia, edición, reordenación, duplicar/archivar).
-  - [x] Primera UI Compose de borrador en memoria: modalidad, sesiones, ejercicios, series, repeticiones y descanso.
+- [ ] Constructor completo de rutinas personales (persistencia, edición de sesiones, duplicar/archivar e historial).
+  - [x] Primera UI Compose de borrador en memoria: modalidad, sesiones, ejercicios, series, repeticiones y descanso.\n  - [x] Editar, eliminar y reordenar ejercicios dentro de una sesión (estado en memoria).\n  - [ ] Persistir rutinas y operaciones de edición mediante Room; mantener snapshots/versiones inmutables.
 - [ ] Preferencias de ejercicios y filtros de gustos.
 - [ ] Registro fiel completo de rutinas profesionales y control de fidelidad.
   - [x] Primer selector de modalidad y fidelidad en el constructor; sin persistencia ni alternativas por ejercicio todavía.
