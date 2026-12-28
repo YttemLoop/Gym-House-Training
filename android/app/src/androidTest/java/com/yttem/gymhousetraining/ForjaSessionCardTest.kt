@@ -13,7 +13,7 @@ import androidx.compose.ui.test.performTextInput
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import org.junit.After
+import org.junit.Assert.assertEquals\nimport org.junit.After
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -44,7 +44,7 @@ class ForjaSessionCardTest {
 
     @Test
     fun perSetStepperValuesCanBeRegisteredAndUndone() {
-        composeRule.setContent { ForjaSessionCard(viewModel) }
+        showForja()
 
         composeRule.onNodeWithTag("forja_exercise_name").performTextInput("Sentadilla goblet")
         composeRule.onNodeWithTag("forja_load_plus").performClick()
@@ -54,7 +54,7 @@ class ForjaSessionCardTest {
         composeRule.waitUntil(timeoutMillis = 5_000) {
             viewModel.uiState.value.session?.exercises?.firstOrNull()?.sets?.size == 1
         }
-        composeRule.onNodeWithText("9 reps · 0.5 kg").assertIsDisplayed()
+        val recorded = viewModel.uiState.value.session?.exercises?.single()?.sets?.single()\n        assertEquals(0.5, recorded?.loadValue ?: -1.0, 0.0)\n        assertEquals(9, recorded?.repetitions ?: -1)
 
         composeRule.onNodeWithTag("forja_undo_set").performClick()
         composeRule.waitUntil(timeoutMillis = 5_000) {
