@@ -4,32 +4,49 @@
 - [x] Crear repositorio público.
 - [x] Documentación inicial.
 - [x] Definir concepto de múltiples gimnasios y equipamiento por ubicación.
+- [x] Definir primera metodología de entrenamiento, ciclos y sesiones reducidas.
+- [x] Confirmar que las mancuernas de casa son ajustables.
+- [x] Definir enfoque de perfil configurable para público amplio.
+- [x] Investigar skills de diseño de interfaces móviles.
 - [ ] Completar inventario real de cada ubicación.
-- [ ] Definir objetivos, experiencia y disponibilidad.
-- [ ] Acordar dirección visual y navegación.
+- [ ] Definir campos finales del perfil y onboarding.
+- [ ] Acordar dirección visual, tokens y navegación mediante prototipo.
 
-## Fase 1 — Esqueleto Android
+## Fase 1 — Diseño de producto y UX
+- [ ] Crear mapa de navegación y flujos principales.
+- [ ] Diseñar onboarding progresivo y editable.
+- [ ] Diseñar inicio, selección de ubicación, sesión guiada, progreso y perfil.
+- [ ] Definir estados vacío, carga, error, offline y éxito.
+- [ ] Validar contraste, TalkBack, escalado de texto y tamaños táctiles.
+- [ ] Revisar el diseño con personas de distintos niveles de experiencia y edades.
+
+## Fase 2 — Esqueleto Android
 - [x] Estructura Android y pantalla Compose inicial.
 - [ ] Incorporar Gradle Wrapper.
 - [ ] Verificar compilación local y CI.
+- [ ] Crear Design System Compose y navegación.
 
-## Fase 2 — MVP local
-- [ ] Perfil.
+## Fase 3 — MVP local
+- [ ] Perfil configurable.
 - [ ] Gestión de gimnasios/ubicaciones (crear, editar, seleccionar, archivar).
 - [ ] Inventario independiente por ubicación.
 - [ ] Catálogo revisado.
+- [ ] Plantillas iniciales de entrenamiento.
+- [ ] Motor determinista de adaptación explicable.
 - [ ] Planificación semanal compatible con cada gimnasio.
-- [ ] Sesión guiada, temporizador e historial con ubicación registrada.
+- [ ] Sesión guiada, temporizador e historial con perfil y ubicación registrados.
 
-## Fase 3 — Adaptación responsable
+## Fase 4 — Adaptación responsable
 - [ ] Reglas explicables de progresión.
-- [ ] Adaptación tras ausencias.
+- [ ] Adaptación tras ausencias y días de baja energía.
 - [ ] Equilibrio muscular y recuperación.
 - [ ] Registro de molestias y pruebas de seguridad.
 - [ ] Sustituciones de ejercicios según equipamiento disponible.
+- [ ] Evaluar recomendaciones con perfiles de prueba diversos.
 
-## Fase 4 — Evolución
+## Fase 5 — Evolución
 - [ ] Estadísticas, exportación y biblioteca visual.
 - [ ] Evaluar sincronización opcional.
+- [ ] Evaluar gestión de múltiples perfiles solo con un diseño de privacidad adecuado.
 
 No avanzar por completar pantallas: cada flujo debe funcionar, probarse y respetar los límites de seguridad documentados.
