@@ -14,7 +14,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
@@ -31,7 +31,7 @@ import androidx.compose.ui.unit.dp
  */
 @Composable
 fun RoutineBuilderCard(viewModel: RoutineViewModel) {
-    val persistedState by viewModel.uiState.collectAsState()
+    val persistedState by viewModel.uiState.collectAsStateWithLifecycle()
     val routineId = remember { "routine-${UUID.randomUUID()}" }
     var routineName by remember { mutableStateOf("Mi rutina") }
     var mode by remember { mutableStateOf(RoutineMode.PERSONAL) }
