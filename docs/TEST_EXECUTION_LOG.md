@@ -149,3 +149,11 @@ Este documento es el registro de evidencias reales. El plan de pruebas define qu
 - Estado de las pruebas nuevas: **Pending CI**. No hay resultado Pass disponible todavía.
 - Revisión visual en dispositivo/emulador 360 dp, fuente ampliada, TalkBack y tema claro/oscuro: **Pending**.
 - La última APK conocida sigue siendo anterior a los commits de esta iteración; no comunicarla como versión que contiene estos cambios.
+
+## 28-12-2026 — Corrección de compilación y edición versionada de rutinas
+
+- Run `52370719430`, commit `c41ff2b`: **Fail** en `:app:compileDebugKotlin`. Causa exacta: `RoutineBuilderCard.kt:90`, secuencia literal `\\n` entre dos llamadas `Text`, que Kotlin interpreta como tokens inesperados. El job instrumentado se omitió por fallo del job de build; no se ejecutaron pruebas ni se publicó APK.
+- Corrección: sustituida la secuencia literal por un salto de línea real. Commit de corrección: `44cb409`.
+- Implementación añadida después: `RoutineViewModel.loadVersion`, carga de la versión actual desde Room y restauración en el constructor (nombre, modalidad, fidelidad, referencia profesional, sesiones y ejercicios). La acción «Cargar y editar» permite guardar el resultado como nueva versión.
+- Test instrumentado ROUT-22 añadido para crear, cargar, editar y guardar una segunda versión. **Pendiente de CI**; no declarar validado hasta ejecución verde.
+- La APK `latest-dev` no se actualiza con esta iteración mientras la compilación y los tests no finalicen correctamente.
