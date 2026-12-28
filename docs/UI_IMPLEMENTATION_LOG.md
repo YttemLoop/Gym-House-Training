@@ -171,3 +171,12 @@ Estado: UI inicial y primer constructor de rutinas añadidos; build y pruebas CI
 - La acción primaria de inicio del descanso usa el color de acción FORJA en lugar del primario azul; azul queda reservado al significado de recuperación/tiempo.
 - Añadidas pruebas instrumentadas para rechazar descanso >600 s y para seleccionar el preset de 120 s. Pendientes de CI.
 - Persistencia del temporizador, preferencias y ejecución visual en dispositivo siguen pendientes; los presets actuales viven en el estado Compose de la pantalla.
+
+
+## Actualización 28-12-2026 — Carga y edición de rutinas guardadas
+
+- Cada rutina guardada muestra su versión actual, número de sesiones y ejercicios, junto con la acción «Cargar y editar».
+- La carga restaura el snapshot persistido completo en el constructor: modalidad, fidelidad, fuente profesional, sesiones y ejercicios. No reconstruye los datos a partir de etiquetas visibles.
+- El identificador de rutina se conserva durante la edición. Al guardar, Room crea la siguiente versión inmutable; no se modifica la versión previa.
+- Se incorpora estado de carga y mensajes de error. Si la carga falla, la versión persistida no se altera.
+- Test Compose de recorrido completo añadido; ejecución CI y revisión visual aún pendientes.
