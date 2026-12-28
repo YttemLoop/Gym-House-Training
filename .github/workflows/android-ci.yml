@@ -8,7 +8,7 @@ on:
       - "android/**"
       - ".github/workflows/android-ci.yml"
   push:
-    branches: [main, feature/compose-onboarding-home-shell]
+    branches: [main, feature/compose-onboarding-home-shell, feature/forja-visual-system]
     paths:
       - "android/**"
       - ".github/workflows/android-ci.yml"
@@ -85,7 +85,7 @@ jobs:
           retention-days: 1
 
       - name: Publish stable latest-development APK link
-        if: github.event_name == 'push' && github.ref == 'refs/heads/feature/compose-onboarding-home-shell'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/feature/forja-visual-system'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
