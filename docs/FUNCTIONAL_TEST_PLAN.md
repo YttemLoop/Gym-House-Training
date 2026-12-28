@@ -73,7 +73,7 @@ Estados distintos: Diseñado (requisito documentado), Implementado (código), Co
 - SES-05 P0: pausar sesión, cerrar y reabrir. Esperado: recupera sin pérdidas/duplicados.
 - SES-06 P1: finalizar antes. Esperado: guarda lo realizado y resumen neutral.
 - SES-07 P0: cambiar ubicación en sesión activa. Esperado: advierte y requiere confirmar adaptación/suspensión.
-- SES-08 P1: introducir valores inválidos. Esperado: valida sin guardar corrupción.
+- SES-08 P1: introducir valores inválidos. Esperado: valida sin guardar corrupción.\n- SES-09 P0: iniciar sesión libre, registrar series, cerrar proceso y reabrir. Esperado: recuperar la sesión activa, ejercicio y series sin pérdidas. Test instrumentado añadido; pendiente de CI.\n- SES-10 P0: editar una serie persistida. Esperado: conserva el mismo ID y posición; no duplica ni modifica series hermanas. Test instrumentado añadido; pendiente de CI.\n- SES-11 P0: tocar dos veces rápidamente «Registrar serie». Esperado: una sola escritura; bloqueo de UI mientras se guarda. Test UI/DAO pendiente de completar.\n- SES-12 P1: pausar y reanudar sesión. Esperado: estado persistido y registro bloqueado mientras está pausada. Interacción implementada; test pendiente.\n- SES-13 P0: abrir una base Room v1 con datos de rutina. Esperado: migrar a v2 sin perder rutinas ni versiones. Migración añadida; fixture de migración y prueba pendientes.
 
 ### Temporizador
 - TMR-01 P0: cambiar descanso global, cerrar/abrir. Esperado: persiste.
