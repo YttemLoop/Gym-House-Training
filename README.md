@@ -1,44 +1,42 @@
 # Gym House Training
 
-Proyecto Android de entrenamiento personal configurable para personas con distintas edades, experiencias, condiciones físicas, objetivos, disponibilidad y equipamiento. Se adapta al equipamiento disponible, con progresión responsable y especial atención a la seguridad cervical y lumbar.
+Aplicación Android nativa de entrenamiento personal adaptable a objetivos, experiencia, preferencias, disponibilidad, recuperación declarada y equipamiento real.
 
 ## Principio de producto
-**La aplicación se adapta al usuario, no al contrario.** El usuario controla duración, frecuencia, ubicación, ejercicios, guía y descansos. Puede reducir, sustituir, aplazar, omitir o descansar sin penalización. Las recomendaciones son explicables y editables.
+**La aplicación se adapta al usuario, no al contrario.** El usuario controla duración, frecuencia, ubicación, ejercicios, guía y descansos. Puede reducir, sustituir, aplazar, omitir o descansar sin penalización. Las recomendaciones deben ser explicables y editables.
 
-## Personalización
-El perfil combina edad opcional, experiencia, condición física percibida y observada, objetivos, disponibilidad, preferencias, recuperación y limitaciones declaradas. La edad es contexto, no un predictor automático de capacidad. Los planes se explican, se pueden editar y se adaptan gradualmente.
+## Estado actual
+Prototipo Compose 0.1.0: onboarding básico, navegación Inicio/Entrenar/Progreso/Perfil, selector demostrativo de ubicación, temporizador de descanso y constructor de borradores de rutina. Los datos siguen en memoria; no hay catálogo, inventarios persistidos, sesión guiada, historial ni motor adaptativo. Consulta el [roadmap](docs/ROADMAP.md) y el [registro de implementación](docs/UI_IMPLEMENTATION_LOG.md). No presentar esta versión como producto terminado.
 
-## Entrena en distintos lugares
-La aplicación permitirá configurar varios gimnasios o ubicaciones (casa, gimnasio comunitario, hotel o espacio temporal de vacaciones), cada uno con inventario independiente. Antes de iniciar una sesión se seleccionará la ubicación y el plan se adaptará al material disponible.
-
-- [Gimnasios y equipamiento](docs/GYMS_AND_EQUIPMENT.md)
-
-## Rutinas personales y profesionales
-El usuario podrá crear rutinas propias, revisar propuestas adaptadas o registrar programas indicados por profesionales. Las indicaciones profesionales conservarán sus parámetros y no se modificarán silenciosamente.
-- [Creador y gestión de rutinas](docs/ROUTINE_BUILDER_SPEC.md)
-
-## Plan y sesión
-Rutinas flexibles, descanso y recuperación, sesiones cortas, progresión responsable, registro de series y adaptación tras ausencias.
+## Producto y calidad
+- [Product Blueprint](docs/PRODUCT_BLUEPRINT.md): alcance P0/P1/P2 y viajes principales.
+- [Quality Gates](docs/QUALITY_GATES.md): definición verificable de calidad profesional.
+- [User Research](docs/USER_RESEARCH.md): feedback público, señales y límites de evidencia.
+- [Agent Team](docs/AGENT_TEAM.md): roles y protocolo de trabajo.
+- [Arquitectura](docs/ARCHITECTURE.md)
+- [Modelo de datos](docs/DATA_MODEL.md)
+- [Especificación funcional](docs/FUNCTIONAL_SPEC.md)
+- [Seguridad y salud](docs/SAFETY_AND_HEALTH.md)
 - [Metodología](docs/TRAINING_METHODOLOGY.md)
-- [Diseño de ejercicios, rutinas y progresión](docs/PROGRAMMING_AND_EXERCISE_LIBRARY.md)
+- [Gimnasios y equipamiento](docs/GYMS_AND_EQUIPMENT.md)
+- [Creador de rutinas](docs/ROUTINE_BUILDER_SPEC.md)
 - [Temporizador y descansos](docs/REST_TIMER_SPEC.md)
+- [Flujos UX y pantallas](docs/UX_FLOWS_AND_SCREEN_SPEC.md)
+- [Plan de pruebas](docs/FUNCTIONAL_TEST_PLAN.md)
+- [Registro de ejecución](docs/TEST_EXECUTION_LOG.md)
 
-## UX y verificación
-- [Flujos UX y especificación de pantallas](docs/UX_FLOWS_AND_SCREEN_SPEC.md)
-- [Registro de implementación UI](docs/UI_IMPLEMENTATION_LOG.md)
-- [Plan de pruebas funcionales y criterios de aceptación](docs/FUNCTIONAL_TEST_PLAN.md)
-- [Diseño de interfaz y skills de UX/UI](docs/UI_UX_DESIGN_AND_SKILLS.md)
+## Skills y agentes
+- Skills compatibles con el formato abierto Agent Skills en .agents/skills/.
+- Definiciones de agentes reutilizables en .github/agents/.
+- Roles y handoffs: docs/AGENT_TEAM.md.
+- Estas definiciones son instrucciones reutilizables; no implican que agentes autónomos estén ejecutándose.
+
+## Privacidad
+MVP offline-first, sin cuenta obligatoria ni envío de datos de entrenamiento/salud a terceros. La copia de seguridad automática está desactivada; la exportación y restauración serán explícitas y controladas por el usuario.
 
 ## APK de desarrollo
-La última APK de depuración se publica en un enlace estable cuando el build y las pruebas unitarias terminan correctamente: [Descargar última APK de desarrollo](https://github.com/YttemLoop/Gym-House-Training/releases/download/latest-dev/app-debug.apk). El workflow reemplaza el mismo archivo en cada build correcto, sin conservar versiones APK antiguas en el release. Como respaldo de CI, los artefactos temporales duran 1 día y se eliminan antes de subir el siguiente. [Consultar ejecuciones de Android CI](https://github.com/YttemLoop/Gym-House-Training/actions/workflows/android-ci.yml).
+[Descargar última APK de desarrollo](https://github.com/YttemLoop/Gym-House-Training/releases/download/latest-dev/app-debug.apk) · [Android CI](https://github.com/YttemLoop/Gym-House-Training/actions/workflows/android-ci.yml).
 
-## Documentación
-- [Visión](docs/VISION.md)
-- [Especificación funcional](docs/FUNCTIONAL_SPEC.md)
-- [Arquitectura](docs/ARCHITECTURE.md)
-- [Seguridad y salud](docs/SAFETY_AND_HEALTH.md)
-- [Modelo de datos](docs/DATA_MODEL.md)
-- [Roadmap](docs/ROADMAP.md)
-- [Contribución](CONTRIBUTING.md)
+La APK es de depuración. El enlace se reemplaza en cada build de desarrollo correcto. La compilación no equivale a aprobación de pruebas instrumentadas ni a versión de producción.
 
-Tecnología prevista: Kotlin, Jetpack Compose, Room y DataStore. Primera versión local (offline-first), sin cuenta obligatoria. Los documentos especifican el comportamiento deseado; no implican que las funciones estén ya implementadas o probadas.
+Tecnología: Kotlin, Jetpack Compose, AndroidX; Room y DataStore están previstos pero aún no integrados.
