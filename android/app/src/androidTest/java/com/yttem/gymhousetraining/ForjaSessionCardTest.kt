@@ -45,7 +45,7 @@ class ForjaSessionCardTest {
     }
 
     private fun showForja() {
-        composeRule.setContent { ForjaSessionCard(viewModel) }
+        composeRule.setContent { ForjaSessionCard(viewModel, "Casa") }
         composeRule.waitUntil(timeoutMillis = 5_000) {
             viewModel.uiState.value.session != null
         }
