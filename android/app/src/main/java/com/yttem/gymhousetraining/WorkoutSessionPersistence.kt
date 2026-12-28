@@ -147,6 +147,9 @@ abstract class WorkoutSessionDao {
     @Query("DELETE FROM workout_sets WHERE id = :setId")
     abstract suspend fun deleteSet(setId: String)
 
+    @Query("UPDATE workout_sessions SET status = :status, updatedAtEpochMillis = :now, finishedAtEpochMillis = :finishedAt WHERE id = :sessionId")
+    abstract suspend fun setSessionStatus(sessionId: String, status: String, now: Long, finishedAt: Long? = null)
+
     @Update
     abstract suspend fun updateSession(session: WorkoutSessionEntity)
 
@@ -229,5 +232,140 @@ abstract class WorkoutSessionDao {
         insertSet(created)
         updateSession(session.copy(updatedAtEpochMillis = now))
         return created
+    }
+}
+
+
+interface WorkoutSessionRepository {
+    suspend fun getOrCreateActiveSession(): String
+    fun observeSession(sessionId: String): kotlinx.coroutines.flow.Flow<WorkoutSessionWithExercises?>
+    suspend fun saveSet(sessionId: String, exerciseName: String, loadKg: Double, repetitions: Int, setId: String?): WorkoutSetEntity
+    suspend fun deleteSet(setId: String)
+    suspend fun setStatus(sessionId: String, status: String)
+}
+
+class RoomWorkoutSessionRepository(
+    private val dao: WorkoutSessionDao,
+    private val now: () -> Long = System::currentTimeMillis,
+    private val newId: () -> String = { UUID.randomUUID().toString() }
+) : WorkoutSessionRepository {
+    override suspend fun getOrCreateActiveSession(): String =
+        dao.ensureSession(now(), newId).id
+
+    override fun observeSession(sessionId: String) = dao.observeSession(sessionId)
+
+    override suspend fun saveSet(
+        sessionId: String,
+        exerciseName: String,
+        loadKg: Double,
+        repetitions: Int,
+        setId: String?
+    ): WorkoutSetEntity = dao.saveSet(
+        sessionId = sessionId,
+        exerciseName = exerciseName,
+        load = loadKg,
+        reps = repetitions,
+        setId = setId,
+        now = now(),
+        newId = newId
+    )
+
+    override suspend fun deleteSet(setId: String) = dao.deleteSet(setId)
+
+    override suspend fun setStatus(sessionId: String, status: String) {
+        require(status in setOf("IN_PROGRESS", "PAUSED", "FINISHED", "INTERRUPTED"))
+        dao.setSessionStatus(
+            sessionId = sessionId,
+            status = status,
+            now = now(),
+            finishedAt = if (status == "FINISHED") now() else null
+        )
+    }
+}
+
+data class WorkoutSessionUiState(
+    val session: WorkoutSessionWithExercises? = null,
+    val isLoading: Boolean = true,
+    val error: String? = null
+)
+
+class WorkoutSessionViewModel(
+    private val repository: WorkoutSessionRepository
+) : ViewModel() {
+    private val mutableUiState = MutableStateFlow(WorkoutSessionUiState())
+    val uiState = mutableUiState.asStateFlow()
+    private var activeSessionId: String? = null
+
+    init {
+        viewModelScope.launch {
+            try {
+                val id = repository.getOrCreateActiveSession()
+                activeSessionId = id
+                repository.observeSession(id).collect { session ->
+                    mutableUiState.update { it.copy(session = session, isLoading = false) }
+                }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                mutableUiState.update {
+                    it.copy(isLoading = false, error = "No se pudo recuperar la sesión guardada.")
+                }
+            }
+        }
+    }
+
+    fun saveSet(exerciseName: String, loadKg: Double, repetitions: Int, setId: String? = null) {
+        val sessionId = activeSessionId ?: return
+        viewModelScope.launch {
+            try {
+                repository.saveSet(sessionId, exerciseName, loadKg, repetitions, setId)
+                mutableUiState.update { it.copy(error = null) }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                mutableUiState.update { it.copy(error = "No se pudo guardar la serie. No hemos borrado tus datos.") }
+            }
+        }
+    }
+
+    fun deleteSet(setId: String) {
+        viewModelScope.launch {
+            try {
+                repository.deleteSet(setId)
+                mutableUiState.update { it.copy(error = null) }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                mutableUiState.update { it.copy(error = "No se pudo deshacer la serie.") }
+            }
+        }
+    }
+
+    fun pauseSession() = changeStatus("PAUSED")
+    fun resumeSession() = changeStatus("IN_PROGRESS")
+    fun finishSession() = changeStatus("FINISHED")
+
+    private fun changeStatus(status: String) {
+        val sessionId = activeSessionId ?: return
+        viewModelScope.launch {
+            try {
+                repository.setStatus(sessionId, status)
+                mutableUiState.update { it.copy(error = null) }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                mutableUiState.update { it.copy(error = "No se pudo actualizar el estado de la sesión.") }
+            }
+        }
+    }
+}
+
+class WorkoutSessionViewModelFactory(
+    private val repository: WorkoutSessionRepository
+) : ViewModelProvider.Factory {
+    @Suppress("UNCHECKED_CAST")
+    override fun <T : ViewModel> create(modelClass: Class<T>): T {
+        require(modelClass.isAssignableFrom(WorkoutSessionViewModel::class.java))
+        return WorkoutSessionViewModel(repository) as T
     }
 }
