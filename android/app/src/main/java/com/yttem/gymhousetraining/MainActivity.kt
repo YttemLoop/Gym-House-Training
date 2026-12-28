@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.os.SystemClock
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.activity.viewModels
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -48,9 +49,14 @@ private val Canvas = Color(0xFFF5F6F2)
 private val Accent = Color(0xFFD8E9DF)
 
 class MainActivity : ComponentActivity() {
+    private val routineViewModel: RoutineViewModel by viewModels {
+        val app = application as GymHouseTrainingApplication
+        RoutineViewModelFactory(app.container.routineRepository)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContent { GymHouseTrainingApp() }
+        setContent { GymHouseTrainingApp(routineViewModel) }
     }
 }
 
@@ -77,7 +83,7 @@ private fun GymHouseTheme(content: @Composable () -> Unit) {
 }
 
 @Composable
-private fun GymHouseTrainingApp() {
+private fun GymHouseTrainingApp(routineViewModel: RoutineViewModel) {
     var onboardingComplete by remember { mutableStateOf(false) }
     var selectedTab by remember { mutableStateOf(MainTab.HOME) }
     var selectedLocation by remember { mutableStateOf("Casa") }
@@ -109,7 +115,8 @@ private fun GymHouseTrainingApp() {
                     goal = goal,
                     experience = experience,
                     daysPerWeek = daysPerWeek,
-                    minutes = minutes
+                    minutes = minutes,
+                    routineViewModel = routineViewModel
                 )
             }
         }
@@ -185,7 +192,8 @@ private fun MainShell(
     goal: String,
     experience: String,
     daysPerWeek: String,
-    minutes: String
+    minutes: String,
+    routineViewModel: RoutineViewModel
 ) {
     Scaffold(
         topBar = {
@@ -218,7 +226,7 @@ private fun MainShell(
         ) {
             when (selectedTab) {
                 MainTab.HOME -> HomeScreen(selectedLocation, onLocationChange, goal, experience, daysPerWeek, minutes, onStart = { onTabChange(MainTab.TRAIN) })
-                MainTab.TRAIN -> TrainingScreen(selectedLocation)
+                MainTab.TRAIN -> TrainingScreen(selectedLocation, routineViewModel)
                 MainTab.PROGRESS -> PlaceholderScreen(
                     title = "Tu progreso, a tu ritmo",
                     body = "Aquí verás tendencias de fuerza, constancia y evolución. No compararemos ejercicios que no sean equivalentes ni convertiremos el descanso en una penalización.",
@@ -275,7 +283,7 @@ private fun HomeScreen(
 }
 
 @Composable
-private fun TrainingScreen(location: String) {
+private fun TrainingScreen(location: String, routineViewModel: RoutineViewModel) {
     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
         Text("Entrenar", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
         Text("Ubicación activa: $location", color = Forest, fontWeight = FontWeight.SemiBold)
@@ -290,7 +298,7 @@ private fun TrainingScreen(location: String) {
                 }
             }
         }
-        RoutineBuilderCard()
+        RoutineBuilderCard(routineViewModel)
         RestTimerCard()
     }
 }
