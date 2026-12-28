@@ -64,3 +64,10 @@ Añadir cada decisión con fecha, contexto, alternativas y consecuencias. No bor
 - Mantener skills en formato abierto Agent Skills bajo .agents/skills y roles reutilizables bajo .github/agents. Los roles no implican ejecución autónoma.
 - Motivo: trabajo repetible, auditable y especializado.
 - Consecuencia: cada rol tiene alcance, handoffs y criterios; el responsable del producto conserva la decisión final.
+
+
+## D-015 — Persistencia local de rutinas con versiones inmutables
+- Fecha: 28-12-2026 · Estado: Aprobada.
+- Room es fuente local de verdad para rutinas guardadas. Cada guardado crea una nueva RoutineVersion dentro de una transacción; las versiones anteriores no se modifican. UI consume el repositorio mediante ViewModel/StateFlow.
+- Motivo: evitar pérdida de rutinas y preservar fidelidad histórica desde el primer dato persistente.
+- Consecuencia: Room schema v1 contiene routines, routine_versions, routine_days y routine_exercises; migraciones futuras deben ser explícitas y probadas. El backup automático permanece desactivado; exportación/restauración manual queda pendiente.
