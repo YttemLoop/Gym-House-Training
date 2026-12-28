@@ -295,6 +295,7 @@ data class WorkoutSessionUiState(
     val isLoading: Boolean = true,
     val isSavingSet: Boolean = false,
     val lastSavedSetId: String? = null,
+    val saveRevision: Long = 0L,
     val error: String? = null
 )
 
@@ -335,7 +336,7 @@ class WorkoutSessionViewModel(
         viewModelScope.launch {
             try {
                 val saved = repository.saveSet(sessionId, exerciseName, loadKg, repetitions, setId)
-                mutableUiState.update { it.copy(isSavingSet = false, lastSavedSetId = saved.id, error = null) }
+                mutableUiState.update { it.copy(isSavingSet = false, lastSavedSetId = saved.id, saveRevision = it.saveRevision + 1, error = null) }
             } catch (cancelled: CancellationException) {
                 mutableUiState.update { it.copy(isSavingSet = false) }
                 throw cancelled
