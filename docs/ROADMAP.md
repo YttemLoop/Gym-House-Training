@@ -35,9 +35,11 @@
 - [ ] Gestión de gimnasios/ubicaciones (crear, editar, seleccionar, archivar).
 - [ ] Inventario independiente por ubicación.
 - [ ] Catálogo revisado.
-- [ ] Constructor de rutinas personales (borrador, sesiones, ejercicios, parámetros, duplicar/archivar).
+- [ ] Constructor completo de rutinas personales (persistencia, edición, reordenación, duplicar/archivar).
+  - [x] Primera UI Compose de borrador en memoria: modalidad, sesiones, ejercicios, series, repeticiones y descanso.
 - [ ] Preferencias de ejercicios y filtros de gustos.
-- [ ] Registro fiel de rutinas profesionales y control de fidelidad.
+- [ ] Registro fiel completo de rutinas profesionales y control de fidelidad.
+  - [x] Primer selector de modalidad y fidelidad en el constructor; sin persistencia ni alternativas por ejercicio todavía.
 - [ ] Versionado inmutable de rutinas y snapshot en sesiones.
 - [ ] Plantillas y propuestas editables de entrenamiento.
 - [ ] Motor determinista de adaptación explicable.
