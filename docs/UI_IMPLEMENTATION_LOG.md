@@ -123,3 +123,7 @@ Estado: UI inicial y primer constructor de rutinas añadidos; build y pruebas CI
 - Se corrigieron los matchers de Compose en `MainActivityTest.kt` que impedían compilar los tests instrumentados (aserciones de visibilidad y búsquedas por texto parcial).
 - Limitaciones actuales: la sesión libre maneja un ejercicio por sesión en la UI; no se ha conectado a rutina guardada, catálogo o inventario; la pausa/reanudación sí se persiste, pero el temporizador aún no está conectado a los campos de estado reservados; finalización/resumen e historial visual siguen pendientes.
 - No declarar compilación ni persistencia validadas hasta completar la nueva ejecución CI.
+
+- Refinamiento de fiabilidad FORJA: el identificador de edición permanece seleccionado hasta que Room confirma la actualización. Si la escritura falla, el usuario puede reintentar sin que la acción se convierta en una inserción nueva.
+- La ubicación activa se copia al crear la sesión; si se vuelve a abrir una sesión, se muestra la ubicación guardada y no se cambia silenciosamente.
+- Añadido test instrumentado para pausa/reanudación y bloqueo del registro mientras la sesión está pausada; pendiente de CI.
