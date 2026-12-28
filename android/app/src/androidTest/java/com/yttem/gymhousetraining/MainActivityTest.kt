@@ -63,9 +63,9 @@ class MainActivityTest {
         composeRule.onNodeWithTag("tab_train").performClick()
 
         composeRule.onNodeWithText("Mis rutinas").assertExists()
-        composeRule.onNodeWithText("Ejercicio o variante").performScrollTo().performTextInput("Sentadilla goblet")
-        composeRule.onNodeWithText("Añadir ejercicio a Sesión A").performScrollTo().performClick()
-        composeRule.onNodeWithText("Guardar borrador").performScrollTo().performClick()
+        composeRule.onNodeWithTag("routine_exercise_name").performScrollTo().performTextInput("Sentadilla goblet")
+        composeRule.onNodeWithTag("routine_add_exercise").performScrollTo().performClick()
+        composeRule.onNodeWithTag("routine_save_draft").performScrollTo().performClick()
 
         composeRule.onNodeWithText(Regex("Mi rutina guardada como borrador.*1 ejercicios")).assertExists()
     }
