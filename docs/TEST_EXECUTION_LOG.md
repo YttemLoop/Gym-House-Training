@@ -120,3 +120,15 @@ Este documento es el registro de evidencias reales. El plan de pruebas define qu
 - Corrección aplicada en .github/workflows/android-ci.yml: ambos jobs fijan Gradle 8.13.
 - Nuevo código FORJA/Temple: workflows recientes quedan pendientes de ejecución al registrar. No declarar compilación ni tests aprobados para FORJA hasta obtener resultados.
 - APK latest-dev disponible de Room no incluye todavía FORJA/Temple ni el editor de sesión nuevo. No sustituirla por un build no validado.
+
+
+## 28-12-2026 — CI de Compose y persistencia de sesión
+
+- Run `52328509037`, commit `455fb89`: build, unit tests, exportación de schema y publicación de APK **Pass**. Instrumented tests **Fail en compilación de tests**, antes de ejecutar la suite. Causas exactas:
+  - `MainActivityTest.kt`: import inexistente de `assertExists`.
+  - Dos llamadas a `onNodeWithText` pasaban `Regex`, pero la API espera `String`.
+- Corrección aplicada: usar `assertIsDisplayed` y coincidencia de texto parcial. Se mantienen los tests y su intención funcional.
+- Room schema se amplía de v1 a v2 con `workout_sessions`, `workout_session_exercises` y `workout_sets`; migración explícita 1→2. La verificación CI de schema se actualiza a `2.json`.
+- Añadido test instrumentado de reapertura de base de datos para sesión/serie, y tests FORJA con Room in-memory para registrar, editar y deshacer.
+- Run `52339494985`, commit `199e7bf`: **Pending** en la última consulta; jobs todavía no publicados. Este run incluye la corrección de matchers y la implementación Room v2. No declarar build/tests Pass hasta que termine.
+- La APK `latest-dev` no se considera actualizada con esta implementación hasta que el run correspondiente complete build y publicación.
