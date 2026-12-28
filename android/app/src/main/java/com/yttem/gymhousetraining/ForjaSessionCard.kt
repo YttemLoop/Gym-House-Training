@@ -42,7 +42,9 @@ fun ForjaSessionCard(viewModel: WorkoutSessionViewModel, currentLocation: String
     var inputError by remember { mutableStateOf<String?>(null) }
     var editingSetId by remember { mutableStateOf<String?>(null) }
 
-    LaunchedEffect(Unit) { viewModel.startOrResume(currentLocation) }\n\n    LaunchedEffect(exercise?.exerciseNameSnapshot) {
+    LaunchedEffect(Unit) { viewModel.startOrResume(currentLocation) }
+
+    LaunchedEffect(exercise?.exerciseNameSnapshot) {
         exercise?.exerciseNameSnapshot?.let { exerciseName = it }
     }
 
