@@ -2,6 +2,8 @@
 
 El roadmap se gobierna por journeys completos y Quality Gates. No marcar una función como terminada por existir un diseño o una pantalla.
 
+Leyenda: [x] implementado y validado; [~] implementación en curso o pendiente de validación; [ ] pendiente.
+
 ## Fase 0 — Fundamentos
 - [x] Repositorio y documentación inicial.
 - [x] Concepto de múltiples ubicaciones y equipo por ubicación.
@@ -21,19 +23,21 @@ El roadmap se gobierna por journeys completos y Quality Gates. No marcar una fun
 - [ ] Consolidar design tokens y componentes.
 - [ ] Revisar contraste, TalkBack, escalado y tamaños táctiles.
 - [ ] Completar estados vacío, error, carga, offline y permisos.
-- [ ] Resolver instrumented tests en CI; causa conocida: emulador intenta arrancar sin aceleración hardware y termina por falta de CPU accelerator.
+- [~] Ejecutar instrumented tests en CI. Causa raíz anterior: emulador sin aceleración hardware; se ha añadido modo TCG y se espera validación.
 
 ## Fase 2 — Fundamentos de persistencia (P0)
-- [ ] ViewModels + StateFlow + UDF para onboarding, rutinas y navegación.
-- [ ] Room y repositorios.
+- [~] Room 2.8.5 + KSP integrados; esquema v1 para rutinas y versiones.
+- [~] Repositorio Room y ViewModel/StateFlow para guardar y listar rutinas.
+- [~] Test instrumentado de persistencia y versionado tras reabrir base de datos; pendiente de ejecución CI.
+- [ ] Completar edición/carga de versiones guardadas desde UI.
 - [ ] DataStore para preferencias.
-- [ ] Migraciones, transacciones y pruebas DAO.
-- [ ] Persistir perfil y ajustes; restaurar estado al reiniciar.
-- [ ] Persistir rutinas, sesiones y ejercicios.
-- [ ] Versionado inmutable de rutinas y snapshots en sesiones.
+- [ ] Persistir perfil y ajustes; restaurar onboarding al reiniciar.
+- [ ] Migraciones Room explícitas y tests desde cada versión publicada.
+- [ ] Persistir ubicaciones e inventario.
+- [ ] Persistir sesiones, series y estado de entrenamiento.
 - [ ] Exportar/importar datos locales con formato versionado.
 - [ ] Borrado de perfil/historial y verificación.
-- [ ] Probar integridad de datos tras cierre forzado y falta de espacio.
+- [ ] Probar integridad ante cierre forzado y falta de espacio.
 
 ## Fase 3 — Catálogo y equipamiento (P0)
 - [ ] CRUD de ubicaciones: casa, urbanización, gimnasio comercial, hotel/vacaciones y otras.
@@ -42,7 +46,7 @@ El roadmap se gobierna por journeys completos y Quality Gates. No marcar una fun
 - [ ] Catálogo curado: patrón, músculos, material, pasos, respiración, errores y precauciones.
 - [ ] Variantes y equivalencias validadas; favoritos, evitar y ejercicios personalizados.
 - [ ] Filtro de ejercicios según material activo.
-- [ ] Mantener snapshots históricos al editar o archivar ubicaciones/equipo.
+- [ ] Snapshots históricos al editar/archivar ubicaciones y equipo.
 
 ## Fase 4 — Rutinas y planificación (P0/P1)
 - [ ] Constructor completo: editar sesiones, duplicar, archivar, ordenar y versionar.
@@ -55,14 +59,14 @@ El roadmap se gobierna por journeys completos y Quality Gates. No marcar una fun
 - [ ] Adaptar ausencias sin acumular ni compensar automáticamente volumen perdido.
 
 ## Fase 5 — Sesión guiada y temporizador (P0)
-- [ ] Flujo completo de inicio, pausa, reanudación, fin y recuperación.
+- [ ] Inicio/pausa/reanudación/finalización y recuperación.
 - [ ] Ver última ejecución del ejercicio y prellenar con opción de aceptar/cambiar.
-- [ ] Registro de series en pocos toques; editar/deshacer; registrar carga/reps por lado.
-- [ ] Sustituir/omitir/reordenar ejercicio durante sesión sin perder el plan original.
+- [ ] Registro de series en pocos toques; editar/deshacer; carga/reps por lado.
+- [ ] Sustituir/omitir/reordenar ejercicio durante sesión sin perder plan original.
 - [ ] Temporizador configurable global/plan/ejercicio/puntual, presets, extender, retrasar y overtime.
 - [ ] Persistencia del temporizador y comportamiento en segundo plano/reinicio.
 - [ ] Avisos visuales/sonoros/vibración/notificación opt-in.
-- [ ] Guardado transaccional e idempotente para evitar sesiones/series duplicadas.
+- [ ] Guardado transaccional e idempotente para evitar duplicados.
 
 ## Fase 6 — Progreso y calidad profesional (P0)
 - [ ] Historial y calendario.
@@ -76,13 +80,13 @@ El roadmap se gobierna por journeys completos y Quality Gates. No marcar una fun
 ## Fase 7 — Ecosistema opcional (P2)
 - [ ] Health Connect, Wear OS y widgets.
 - [ ] Sincronización cifrada opt-in y multi-dispositivo.
-- [ ] Funciones de entrenador, compartir y social solo tras revisión de privacidad y demanda real.
+- [ ] Funciones de entrenador, compartir y social tras revisión de privacidad y demanda real.
 - [ ] Más idiomas y layouts avanzados.
 
 ## Próxima iteración prioritaria
-1. Corregir el runner instrumentado para usar emulación TCG en hosted runners; verificar que la suite Compose realmente se ejecuta.
-2. Separar estado de UI de Activity y composables con ViewModels.
-3. Introducir Room y persistir rutinas con versiones inmutables.
-4. Añadir tests de repositorio, migración y recreación de proceso.
+1. Verificar Room/KSP, transacciones, exportación de esquema y tests de persistencia en CI.
+2. Corregir cualquier fallo de compilación o migración antes de ampliar datos.
+3. Completar carga/edición de rutinas guardadas y añadir DataStore.
+4. Persistir perfil y ubicaciones antes de construir el motor adaptativo.
 
 La prioridad es una base fiable; no añadir decenas de pantallas mientras los datos sigan perdiéndose al cerrar la app.
