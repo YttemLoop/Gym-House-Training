@@ -154,24 +154,11 @@ abstract class WorkoutSessionDao {
     abstract suspend fun updateSession(session: WorkoutSessionEntity)
 
     @Transaction
-    open suspend fun ensureSession(now: Long, newId: () -> String): WorkoutSessionEntity {
+    open suspend fun ensureSession(candidate: WorkoutSessionEntity): WorkoutSessionEntity {
         val existing = findActiveSession()
         if (existing != null) return existing
-        return WorkoutSessionEntity(
-            id = newId(),
-            name = "Sesión libre",
-            status = "IN_PROGRESS",
-            locationName = null,
-            sourceRoutineId = null,
-            sourceRoutineVersionId = null,
-            startedAtEpochMillis = now,
-            updatedAtEpochMillis = now,
-            finishedAtEpochMillis = null,
-            restTimerStatus = "IDLE",
-            restTimerDurationSeconds = null,
-            restTimerRemainingSeconds = null,
-            restTimerDeadlineEpochMillis = null
-        ).also { insertSession(it) }
+        insertSession(candidate)
+        return candidate
     }
 
     @Transaction
@@ -182,7 +169,8 @@ abstract class WorkoutSessionDao {
         reps: Int,
         setId: String?,
         now: Long,
-        newId: () -> String
+        newExerciseId: String,
+        newSetId: String
     ): WorkoutSetEntity {
         require(exerciseName.isNotBlank())
         require(load >= 0.0 && load.isFinite())
@@ -249,8 +237,26 @@ class RoomWorkoutSessionRepository(
     private val now: () -> Long = System::currentTimeMillis,
     private val newId: () -> String = { UUID.randomUUID().toString() }
 ) : WorkoutSessionRepository {
-    override suspend fun getOrCreateActiveSession(): String =
-        dao.ensureSession(now(), newId).id
+    override suspend fun getOrCreateActiveSession(): String {
+        val timestamp = now()
+        return dao.ensureSession(
+            WorkoutSessionEntity(
+                id = newId(),
+                name = "Sesión libre",
+                status = "IN_PROGRESS",
+                locationName = null,
+                sourceRoutineId = null,
+                sourceRoutineVersionId = null,
+                startedAtEpochMillis = timestamp,
+                updatedAtEpochMillis = timestamp,
+                finishedAtEpochMillis = null,
+                restTimerStatus = "IDLE",
+                restTimerDurationSeconds = null,
+                restTimerRemainingSeconds = null,
+                restTimerDeadlineEpochMillis = null
+            )
+        ).id
+    }
 
     override fun observeSession(sessionId: String) = dao.observeSession(sessionId)
 
@@ -296,7 +302,11 @@ class WorkoutSessionViewModel(
     val uiState = mutableUiState.asStateFlow()
     private var activeSessionId: String? = null
 
-    init {
+    private var observingSession = false
+
+    fun startOrResume() {
+        if (observingSession) return
+        observingSession = true
         viewModelScope.launch {
             try {
                 val id = repository.getOrCreateActiveSession()
