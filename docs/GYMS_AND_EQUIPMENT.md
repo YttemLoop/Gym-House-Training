@@ -14,15 +14,16 @@ Permitir que una misma persona entrene en distintas ubicaciones sin tener que re
 
 El usuario podrá crear, renombrar, editar, seleccionar y archivar ubicaciones. Archivar no borrará el historial de entrenamiento asociado.
 
-## Ejemplo de inventario inicial
+## Inventario inicial conocido
 
-Los siguientes datos son ejemplos basados en la información inicial del usuario. Deben completarse y confirmarse antes de generar rutinas definitivas.
+Los datos siguientes reflejan lo confirmado hasta ahora. No completar los campos pendientes mediante suposiciones.
 
 ### Casa
 
-- Mancuernas con pesos disponibles desde 2 kg hasta aproximadamente 16 kg.
-- Pendiente: confirmar qué pesos exactos existen, cuántas unidades hay de cada peso y si son ajustables o fijas.
-- No asumir que están disponibles todos los incrementos entre 2 y 16 kg.
+- Mancuernas ajustables a las que se añaden discos.
+- Confirmado: son ajustables, no mancuernas fijas.
+- Pendiente: peso de las barras/mangos, discos disponibles, cantidad de discos de cada peso, carga máxima por mancuerna y saltos de carga posibles.
+- No asumir que cualquier peso entre 2 y 16 kg está disponible ni que el incremento mínimo sea de 2 kg. La referencia inicial de aproximadamente 2–16 kg no sustituye al inventario real de discos.
 
 ### Gimnasio de la urbanización
 
@@ -30,11 +31,11 @@ Los siguientes datos son ejemplos basados en la información inicial del usuario
 - Bancos inclinables/ajustables.
 - Espaldera.
 - Suelo libre para ejercicios en el suelo.
-- Pendiente: confirmar pesos y saltos de las mancuernas, número y rango de ajuste de bancos y otros elementos que pueda haber.
+- Pendiente: pesos y saltos de las mancuernas, número y rango de ajuste de bancos y otros elementos que pueda haber.
 
 ### Vacaciones
 
-- Crear una ubicación temporal, por ejemplo, "Hotel — vacaciones diciembre".
+- Crear una ubicación temporal, por ejemplo, "Hotel — vacaciones".
 - Añadir el material observado en el hotel o alojamiento.
 - Si no hay equipamiento, configurar la ubicación como peso corporal/suelo.
 - Poder archivar la ubicación al terminar el viaje, conservando el historial.
@@ -50,7 +51,14 @@ Campos previstos:
 - Características relevantes (por ejemplo, banco plano/inclinado y posiciones disponibles).
 - Disponibilidad y notas.
 
-Para mancuernas, registrar la lista real de pesos disponibles. Un rango de 2–16 kg no significa que exista cada peso intermedio. Distinguir un par de dos mancuernas de una sola unidad.
+Para mancuernas ajustables, registrar por separado:
+- Peso de la barra/mango.
+- Discos disponibles y número de unidades por peso.
+- Carga total máxima segura por mancuerna.
+- Incrementos realmente montables.
+- Si se puede montar un par simétrico con el material disponible.
+
+El motor calculará únicamente combinaciones físicamente posibles. No debe inferir cargas a partir de un rango aproximado.
 
 ## Comportamiento del entrenador
 
@@ -68,7 +76,7 @@ Para mancuernas, registrar la lista real de pesos disponibles. Un rango de 2–1
 - Pantalla "Mis gimnasios" con tarjetas por ubicación.
 - Acción "Añadir gimnasio".
 - Dentro de cada gimnasio, inventario agrupado por tipo de material.
-- Acción rápida para copiar/configurar una ubicación temporal desde cero; no copiar automáticamente equipamiento que no se haya comprobado.
+- Acción rápida para crear una ubicación temporal; no copiar automáticamente equipamiento que no se haya comprobado.
 - Selector de ubicación visible antes de iniciar la rutina.
 - Indicador de ejercicios adaptados por falta de material.
 - Posibilidad de editar el inventario sin perder sesiones anteriores.
@@ -83,3 +91,4 @@ Para mancuernas, registrar la lista real de pesos disponibles. Un rango de 2–1
 - Una sesión conserva la ubicación y los pesos disponibles/usados en el momento de realizarla.
 - Archivar una ubicación no borra el historial.
 - Se puede configurar un gimnasio temporal de vacaciones y retirarlo de la lista activa al volver.
+- En mancuernas ajustables, solo se proponen cargas que puedan montarse con los discos y barras registrados.
