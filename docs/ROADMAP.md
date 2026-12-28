@@ -23,19 +23,20 @@
 
 ## Fase 2 — Esqueleto Android
 - [x] Estructura Android y pantalla Compose inicial.
+- [x] Configuración AndroidX requerida por Compose.
 - [ ] Incorporar Gradle Wrapper.
-- [ ] Verificar compilación local y CI (workflow añadido; ejecución pendiente).
+- [ ] Verificar compilación, unit tests y CI (primera ejecución bloqueada por configuración; corrección aplicada, revalidación pendiente).
 - [x] Primera base visual Material 3 y navegación inferior Compose (pendiente consolidar componentes/tokens).
 
 ## Fase 3 — MVP local
-- [ ] Perfil configurable.
+- [ ] Perfil configurable persistente.
 - [ ] Gestión de gimnasios/ubicaciones (crear, editar, seleccionar, archivar).
 - [ ] Inventario independiente por ubicación.
 - [ ] Catálogo revisado.
 - [ ] Plantillas iniciales de entrenamiento.
 - [ ] Motor determinista de adaptación explicable.
 - [ ] Planificación semanal compatible con cada gimnasio.
-- [ ] Sesión guiada, temporizador completo e historial local.
+- [ ] Sesión guiada, historial local y temporizador completo.
 - [ ] Preferencias de descanso globales, por ejercicio y puntuales.
 
 ## Fase 4 — Adaptación responsable
