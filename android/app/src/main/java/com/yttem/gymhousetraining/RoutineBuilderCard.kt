@@ -18,6 +18,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
@@ -37,6 +38,7 @@ fun RoutineBuilderCard() {
     var restText by remember { mutableStateOf("90") }
     var selectedDayIndex by remember { mutableStateOf(0) }
     var savedSummary by remember { mutableStateOf<String?>(null) }
+    var entryError by remember { mutableStateOf<String?>(null) }
     val days = remember {
         mutableStateListOf(RoutineDay(id = "day-1", label = "Sesión A", exercises = emptyList()))
     }
@@ -73,6 +75,13 @@ fun RoutineBuilderCard() {
                     selected = mode == RoutineMode.PROFESSIONAL,
                     onClick = { mode = RoutineMode.PROFESSIONAL; savedSummary = null },
                     label = { Text("Indicada por profesional") }
+                )
+            }
+            if (mode == RoutineMode.APP_PROPOSAL) {
+                Text(
+                    "El generador automático tendrá en cuenta tus objetivos, gustos, disponibilidad y equipamiento. En esta primera versión puedes preparar el borrador manualmente; la generación adaptativa llegará en una fase posterior.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
             if (mode == RoutineMode.PROFESSIONAL) {
@@ -132,9 +141,9 @@ fun RoutineBuilderCard() {
             }
             OutlinedTextField(
                 value = exerciseName,
-                onValueChange = { exerciseName = it; savedSummary = null },
+                onValueChange = { exerciseName = it; savedSummary = null; entryError = null },
                 label = { Text("Ejercicio o variante") },
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().testTag("routine_exercise_name"),
                 singleLine = true
             )
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -163,9 +172,14 @@ fun RoutineBuilderCard() {
             Button(
                 onClick = {
                     val reps = repsText.split("-", "–").map { it.trim().toIntOrNull() }
-                    val validReps = reps.size in 1..2 && reps.all { it != null && it > 0 }
+                    val repsAreOrdered = reps.size == 1 ||
+                        (reps.size == 2 && reps[0] != null && reps[1] != null && reps[0]!! <= reps[1]!!)
+                    val validReps = reps.size in 1..2 && reps.all { it != null && it > 0 } && repsAreOrdered
+                    val validSets = setsText.isBlank() || setsText.toIntOrNull()?.let { it > 0 } == true
+                    val validRest = restText.isBlank() || restText.toIntOrNull()?.let { it >= 0 } == true
                     val sets = setsText.toIntOrNull()?.takeIf { it > 0 }
-                    if (exerciseName.isNotBlank() && validReps) {
+                    if (exerciseName.isNotBlank() && validReps && validSets && validRest) {
+                        entryError = null
                         val current = days[selectedDayIndex]
                         val nextExercise = RoutineExercise(
                             id = "slot-${current.exercises.size + 1}",
@@ -209,7 +223,7 @@ fun RoutineBuilderCard() {
                     )
                     savedSummary = "${routineName.trim()} guardada como borrador · ${snapshot.days.size} sesiones · ${snapshot.days.sumOf { it.exercises.size }} ejercicios."
                 },
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().testTag("routine_save_draft"),
                 enabled = routineName.isNotBlank() && exerciseCount > 0
             ) { Text("Guardar borrador") }
             savedSummary?.let {
