@@ -141,3 +141,17 @@ Perfiles principiante sin edad (2 días/30 min), intermedio con semana variable 
 4. Resultado Pass y evidencia (log, captura o reporte).
 5. Sin defectos P0/P1 abiertos que afecten el flujo.
 6. Documentación y roadmap reflejan el estado real.
+
+
+## FORJA visual regression — 28-12-2026
+
+- VIS-01 P0: abrir Entrenar en tema oscuro. Esperado: fondo Temple ink/grafito, panel acero, texto claro, acción principal paja y descanso azul; no tarjeta Material 3 genérica.
+- VIS-02 P0: abrir Entrenar en tema claro. Esperado: fondo hueso, superficies claras, texto oscuro y acción ocre con contraste suficiente.
+- VIS-03 P0: revisar jerarquía de sesión. Esperado: cabecera FORJA/estado, ejercicio, serie activa, carga, repeticiones y CTA claramente diferenciados.
+- VIS-04 P0: editar carga y repeticiones con teclado. Esperado: teclado decimal para carga, entero para repeticiones; botones −/+ siguen visibles y usables.
+- VIS-05 P0: registrar varias series y editar la primera. Esperado: YUNQUE conserva el historial y solo cambia la serie seleccionada.
+- VIS-06 P1: comprobar pantallas de 360 dp y fuente Android al 200 %. Esperado: sin recorte ni desbordamiento, el CTA sigue accesible mediante scroll normal.
+- VIS-07 P1: comprobar teclado abierto. Esperado: la cifra y la acción de registro pueden alcanzarse sin quedar ocultas permanentemente.
+- VIS-08 P0: instalación offline limpia. Esperado: Archivo está disponible desde recursos empaquetados; no hay descarga de fuente en runtime.
+
+La prueba automatizada Compose comprueba etiquetas y jerarquía visible; los contrastes, escalado y tamaños compactos requieren revisión visual en emulador/dispositivo. Todos estos casos siguen pendientes de la ejecución CI y validación visual.
