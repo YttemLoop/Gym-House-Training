@@ -82,7 +82,7 @@ fun ForjaSessionCard(viewModel: WorkoutSessionViewModel, currentLocation: String
                 )
             }
             Text(
-                "Registra cada serie. Se guarda en este dispositivo y se recupera al volver.",
+                "Ubicación de esta sesión: ${session?.session?.locationName ?: currentLocation}. Los registros se guardan en este dispositivo.",
                 style = MaterialTheme.typography.bodyMedium
             )
 
