@@ -1,10 +1,12 @@
 package com.yttem.gymhousetraining
 
 import androidx.compose.ui.test.assertExists
+import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performScrollTo
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -16,6 +18,16 @@ import org.junit.runner.RunWith
 class MainActivityTest {
     @get:Rule
     val composeRule = createAndroidComposeRule<MainActivity>()
+
+    private fun openTraining() {
+        composeRule.onNodeWithTag("onboarding_continue").performClick()
+        composeRule.onNodeWithTag("tab_train").performClick()
+    }
+
+    private fun addExercise(name: String) {
+        composeRule.onNodeWithTag("routine_exercise_name").performScrollTo().performTextInput(name)
+        composeRule.onNodeWithTag("routine_add_exercise").performScrollTo().performClick()
+    }
 
     @Test
     fun onboardingCanBeCompletedAndHomeIsShown() {
@@ -47,27 +59,54 @@ class MainActivityTest {
 
     @Test
     fun restTimerCanStartAndBeExtended() {
-        composeRule.onNodeWithTag("onboarding_continue").performClick()
-        composeRule.onNodeWithTag("tab_train").performClick()
-
+        openTraining()
         composeRule.onNodeWithTag("rest_timer_start").performClick()
         composeRule.onNodeWithText("Descansa el tiempo que necesites.").assertExists()
-
         composeRule.onNodeWithTag("rest_timer_add_30").performClick()
         composeRule.onNodeWithText(Regex("02:[0-2][0-9]")).assertExists()
         composeRule.onNodeWithTag("rest_timer_pause").assertExists()
     }
+
     @Test
     fun userCanBuildAndSaveAPersonalRoutineDraft() {
-        composeRule.onNodeWithTag("onboarding_continue").performClick()
-        composeRule.onNodeWithTag("tab_train").performClick()
-
+        openTraining()
         composeRule.onNodeWithText("Mis rutinas").assertExists()
-        composeRule.onNodeWithTag("routine_exercise_name").performScrollTo().performTextInput("Sentadilla goblet")
-        composeRule.onNodeWithTag("routine_add_exercise").performScrollTo().performClick()
+        addExercise("Sentadilla goblet")
         composeRule.onNodeWithTag("routine_save_draft").performScrollTo().performClick()
-
         composeRule.onNodeWithText(Regex("Mi rutina guardada como borrador.*1 ejercicios")).assertExists()
     }
 
+    @Test
+    fun userCanEditAnExerciseWithoutDuplicatingIt() {
+        openTraining()
+        addExercise("Remo")
+        composeRule.onNodeWithTag("routine_edit_exercise_0_0").performScrollTo().performClick()
+        val nameField = composeRule.onNodeWithTag("routine_exercise_name")
+        nameField.performScrollTo().performTextClearance()
+        nameField.performTextInput("Remo con mancuerna")
+        composeRule.onNodeWithTag("routine_add_exercise").performScrollTo().performClick()
+
+        composeRule.onNodeWithTag("routine_exercise_row_0_0").assertTextContains("remo con mancuerna")
+        composeRule.onNodeWithText("1 sesiones · 1 ejercicios añadidos").assertExists()
+    }
+
+    @Test
+    fun userCanDeleteAnExerciseFromDraft() {
+        openTraining()
+        addExercise("Flexiones")
+        composeRule.onNodeWithTag("routine_delete_exercise_0_0").performScrollTo().performClick()
+        composeRule.onNodeWithText("1 sesiones · 0 ejercicios añadidos").assertExists()
+        composeRule.onNodeWithTag("routine_save_draft").assertExists()
+    }
+
+    @Test
+    fun userCanReorderExercisesWithinASession() {
+        openTraining()
+        addExercise("Remo")
+        addExercise("Press")
+        composeRule.onNodeWithTag("routine_move_up_0_1").performScrollTo().performClick()
+
+        composeRule.onNodeWithTag("routine_exercise_row_0_0").assertTextContains("press")
+        composeRule.onNodeWithTag("routine_exercise_row_0_1").assertTextContains("remo")
+    }
 }
