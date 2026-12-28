@@ -48,6 +48,9 @@ fun ForjaSessionCard(viewModel: WorkoutSessionViewModel, currentLocation: String
         exercise?.exerciseNameSnapshot?.let { exerciseName = it }
     }
 
+    val load = loadText.replace(',', '.').toDoubleOrNull()
+    val reps = repsText.toIntOrNull()
+
     LaunchedEffect(uiState.isSavingSet, uiState.error, completedSets, editingSetId) {
         val editedId = editingSetId
         if (
@@ -60,8 +63,6 @@ fun ForjaSessionCard(viewModel: WorkoutSessionViewModel, currentLocation: String
         }
     }
 
-    val load = loadText.replace(',', '.').toDoubleOrNull()
-    val reps = repsText.toIntOrNull()
     val isPaused = session?.session?.status == "PAUSED"
     val canRegister = !uiState.isLoading && !uiState.isSavingSet && session != null && !isPaused &&
         exerciseName.isNotBlank() && load != null && load.isFinite() && load >= 0.0 &&
