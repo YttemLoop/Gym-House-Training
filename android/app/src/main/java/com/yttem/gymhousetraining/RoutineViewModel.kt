@@ -32,6 +32,7 @@ class RoutineViewModel(
     }
 
     fun saveRoutine(name: String, draft: RoutineVersion) {
+        if (mutableUiState.value.isSaving) return
         if (name.isBlank()) {
             mutableUiState.update { it.copy(error = "Escribe un nombre para la rutina.") }
             return
