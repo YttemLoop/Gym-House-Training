@@ -44,6 +44,7 @@ fun ForjaSessionCard() {
     var loadText by remember { mutableStateOf("0") }
     var repsText by remember { mutableStateOf("8") }
     var inputError by remember { mutableStateOf<String?>(null) }
+    var editingSetNumber by remember { mutableStateOf<Int?>(null) }
     val completedSets = remember { mutableStateListOf<ForjaSetRecord>() }
 
     val load = loadText.replace(',', '.').toDoubleOrNull()
@@ -68,7 +69,7 @@ fun ForjaSessionCard() {
             )
 
             Text(
-                "Serie ${completedSets.size + 1}",
+                if (editingSetNumber == null) "Serie ${completedSets.size + 1}" else "Editar serie $editingSetNumber",
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Bold
             )
@@ -112,13 +113,20 @@ fun ForjaSessionCard() {
             Button(
                 onClick = {
                     if (canRegister) {
-                        completedSets.add(
-                            ForjaSetRecord(
-                                number = completedSets.size + 1,
-                                loadKg = requireNotNull(load),
-                                repetitions = requireNotNull(reps)
-                            )
+                        val updatedRecord = ForjaSetRecord(
+                            number = editingSetNumber ?: (completedSets.size + 1),
+                            loadKg = requireNotNull(load),
+                            repetitions = requireNotNull(reps)
                         )
+                        val editingIndex = editingSetNumber?.let { number ->
+                            completedSets.indexOfFirst { it.number == number }
+                        } ?: -1
+                        if (editingIndex >= 0) {
+                            completedSets[editingIndex] = updatedRecord
+                        } else {
+                            completedSets.add(updatedRecord)
+                        }
+                        editingSetNumber = null
                         inputError = null
                     } else {
                         inputError = "Revisa el ejercicio, el peso y las repeticiones."
@@ -135,15 +143,27 @@ fun ForjaSessionCard() {
                 completedSets.forEach { set ->
                     Row(
                         modifier = Modifier.fillMaxWidth().padding(vertical = 3.dp),
-                        horizontalArrangement = Arrangement.SpaceBetween
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        Text("Serie ${set.number}")
-                        Text("${set.repetitions} repeticiones · ${set.loadKg.formatLoad()} kg", fontWeight = FontWeight.SemiBold)
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text("Serie ${set.number}")
+                            Text("${set.repetitions} repeticiones · ${set.loadKg.formatLoad()} kg", fontWeight = FontWeight.SemiBold)
+                        }
+                        OutlinedButton(
+                            onClick = {
+                                editingSetNumber = set.number
+                                loadText = set.loadKg.formatLoad()
+                                repsText = set.repetitions.toString()
+                                inputError = null
+                            },
+                            modifier = Modifier.heightIn(min = 48.dp).testTag("forja_edit_set_${set.number}")
+                        ) { Text("Editar") }
                     }
                 }
                 OutlinedButton(
                     onClick = {
                         val last = completedSets.removeAt(completedSets.lastIndex)
+                        editingSetNumber = null
                         loadText = last.loadKg.formatLoad()
                         repsText = last.repetitions.toString()
                     },
