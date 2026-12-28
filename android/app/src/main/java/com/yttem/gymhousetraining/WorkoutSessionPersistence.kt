@@ -178,7 +178,7 @@ abstract class WorkoutSessionDao {
         val session = findActiveSession() ?: error("No hay una sesión activa.")
         require(session.id == sessionId) { "La sesión ya no está activa." }
         val exercise = findFirstExercise(sessionId) ?: WorkoutSessionExerciseEntity(
-            id = newId(),
+            id = newExerciseId,
             sessionId = sessionId,
             position = 0,
             sourceRoutineExerciseId = null,
@@ -205,7 +205,7 @@ abstract class WorkoutSessionDao {
         }
         val position = countSets(exercise.id)
         val created = WorkoutSetEntity(
-            id = newId(),
+            id = newSetId,
             sessionExerciseId = exercise.id,
             position = position,
             loadValue = load,
@@ -273,7 +273,8 @@ class RoomWorkoutSessionRepository(
         reps = repetitions,
         setId = setId,
         now = now(),
-        newId = newId
+        newExerciseId = newId(),
+        newSetId = newId()
     )
 
     override suspend fun deleteSet(setId: String) = dao.deleteSet(setId)
