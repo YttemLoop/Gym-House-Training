@@ -20,11 +20,11 @@ Leyenda: [x] implementado y validado; [~] implementación en curso o pendiente d
 - [x] Temporizador de dominio y primera tarjeta Compose.
 - [x] Constructor de borradores con sesiones y ejercicios.
 - [x] Edición, eliminación y reordenación de ejercicios en memoria.
-- [~] Aplicar tokens semánticos Temple en tema claro/oscuro; falta tipografía Archivo, revisión de contraste por componente, tamaños y estados.
-- [~] Pantalla FORJA inicial: edición de carga/repeticiones por serie, edición de series ya registradas, registro de una pulsación y deshacer; persistencia e integración con rutinas pendientes.
-- [ ] Revisar contraste, TalkBack, escalado y tamaños táctiles.
-- [ ] Completar estados vacío, error, carga, offline y permisos.
-- [~] Ejecutar instrumented tests en CI. Causa raíz anterior: emulador sin aceleración hardware; se ha añadido modo TCG y se espera validación.
+- [~] Tokens semánticos Temple en tema claro/oscuro, tipografía Archivo offline y formas/bordes conectados a Inicio, onboarding, perfil, FORJA y constructor; falta revisión de contraste por componente, tamaños, estados y dispositivo.
+- [~] Pantalla FORJA: edición de carga/repeticiones por serie, edición de series ya registradas, registro, deshacer y persistencia Room; integración con rutinas, varios ejercicios y temporizador persistente pendientes.
+- [~] Revisar contraste, TalkBack, escalado y tamaños táctiles; automatización parcial añadida, validación manual pendiente.
+- [~] Estados vacío, error y carga parciales en Inicio/constructor/FORJA; estados offline y permisos pendientes.
+- [~] Ejecutar instrumented tests en CI; el modo TCG y Gradle 8.13 están configurados, pero la última iteración de UI todavía requiere una ejecución verde.
 
 ## Fase 2 — Fundamentos de persistencia (P0)
 - [~] Room 2.8.5 + KSP integrados; schema v2 añade sesiones y series con migración explícita 1→2. Validación CI pendiente.
@@ -62,9 +62,9 @@ Leyenda: [x] implementado y validado; [~] implementación en curso o pendiente d
 ## Fase 5 — Sesión guiada y temporizador (P0)
 - [~] Inicio/pausa/reanudación y recuperación de sesión activa implementados en FORJA; finalización/resumen aún pendiente.
 - [ ] Ver última ejecución del ejercicio y prellenar con opción de aceptar/cambiar.
-- [~] Registro libre de series en pocos toques con Room; edición por serie con −/+, teclado y deshacer persistidos. Falta enlazar rutina y permitir múltiples ejercicios en una sesión.
+- [~] Registro libre de series en pocos toques con Room; edición por serie con −/+, teclado y deshacer persistidos. Constructor visual Temple y validación de series/reps/descanso mejorados; falta enlazar rutina y permitir múltiples ejercicios en una sesión.
 - [ ] Sustituir/omitir/reordenar ejercicio durante sesión sin perder plan original.
-- [ ] Temporizador configurable global/plan/ejercicio/puntual, presets, extender, retrasar y overtime.
+- [~] Temporizador puntual con entrada manual, presets 45/60/90/120/180 s, ±15 s, pausa, extensión, posponer aviso y overtime; configuración global/plan/ejercicio y persistencia pendientes.
 - [ ] Persistencia del temporizador y comportamiento en segundo plano/reinicio.
 - [ ] Avisos visuales/sonoros/vibración/notificación opt-in.
 - [~] Guardado transaccional e IDs estables; bloqueo de doble toque y edición que actualiza la misma serie. Pendiente prueba instrumentada y concurrencia.
