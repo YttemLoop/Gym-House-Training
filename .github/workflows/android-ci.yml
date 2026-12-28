@@ -48,7 +48,7 @@ jobs:
 
       - name: Verify Room schema export
         run: |
-          test -n "$(find android/app/schemas -name '1.json' -print -quit)"
+          test -n "$(find android/app/schemas -name '2.json' -print -quit)"
 
       - name: Publish Room schema snapshot
         uses: actions/upload-artifact@v4
