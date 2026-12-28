@@ -71,3 +71,17 @@ Estado: UI inicial y primer constructor de rutinas añadidos; build y pruebas CI
 6. Implementar generador determinista de propuestas con explicación.
 7. Implementar sesión guiada e historial con snapshot de versión.
 8. Completar temporizador: preferencias globales/por plan/por ejercicio/puntuales, persistencia, recuperación y avisos.
+
+## Actualización 28-12-2026 — Persistencia local de rutinas
+
+- Añadida base Room 2.8.5 con KSP y schema v1 exportado a android/app/schemas.
+- Tablas: routines, routine_versions, routine_days y routine_exercises; claves foráneas con cascada e índices de orden y unicidad de versión.
+- Guardado de versión en transacción; cada guardado genera un número de versión nuevo y conserva los snapshots anteriores.
+- Añadido RoomRoutineRepository para mapear el dominio puro a persistencia y viceversa.
+- Añadido RoutineViewModel con StateFlow; el constructor Compose solicita el guardado al ViewModel y muestra estado, errores y rutinas guardadas.
+- La app inicializa Room mediante GymHouseTrainingApplication y AppContainer.
+- Backup automático Android desactivado; la exportación/restauración manual todavía no está implementada.
+- Test instrumentado RoutinePersistenceTest: guarda versión 1, cierra/reabre la base de datos, lee el snapshot, guarda versión 2 y verifica que la versión 1 no cambia.
+- Test Compose de creación actualizado para comprobar que la rutina guardada aparece en el listado.
+- Límites actuales: solo se persisten rutinas; borradores no guardados siguen en memoria. Aún no se pueden cargar/editar rutinas persistidas desde UI; perfil, ubicación, inventario, sesión real, historial de entrenamientos y preferencias siguen pendientes.
+- Estado CI de esta implementación: workflow 52320893034 pendiente de ejecución al registrar este cambio. No declarar compilación ni tests aprobados hasta revisar el resultado.
