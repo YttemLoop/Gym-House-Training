@@ -30,7 +30,7 @@ Leyenda: [x] implementado y validado; [~] implementación en curso o pendiente d
 - [~] Room 2.8.5 + KSP integrados; schema v2 añade sesiones y series con migración explícita 1→2. Validación CI pendiente.
 - [~] Repositorio Room y ViewModel/StateFlow para guardar y listar rutinas.
 - [~] Test instrumentado de persistencia y versionado tras reabrir base de datos; pendiente de ejecución CI.
-- [ ] Completar edición/carga de versiones guardadas desde UI.
+- [~] Cargar la versión actual de una rutina desde UI, restaurar su snapshot y guardar una nueva versión inmutable; test instrumentado añadido, CI pendiente.
 - [ ] DataStore para preferencias.
 - [ ] Persistir perfil y ajustes; restaurar onboarding al reiniciar.
 - [~] Migración Room explícita 1→2 añadida; falta ejecutar test de migración desde schema v1 y validar integridad en CI.
