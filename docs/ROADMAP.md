@@ -9,6 +9,7 @@
 - [x] Definir enfoque de perfil configurable para público amplio.
 - [x] Investigar skills de diseño de interfaces móviles.
 - [x] Documentar UX, temporizador y plan de pruebas funcionales.
+- [x] Definir modalidades de rutinas personales, propuestas y profesionales.
 - [ ] Completar inventario real de cada ubicación.
 - [ ] Definir campos finales del perfil y onboarding con validación.
 - [ ] Acordar dirección visual, tokens y navegación mediante prototipo.
@@ -18,6 +19,7 @@
 - [x] Requisitos de temporizador y descansos ajustables.
 - [x] Matriz inicial de pruebas funcionales y aceptación.
 - [x] Primera iteración navegable de onboarding y navegación principal (prototipo Compose; datos aún en memoria).
+- [x] Especificar constructor y gestión de rutinas.
 - [ ] Validar contraste, TalkBack, escalado de texto y tamaños táctiles.
 - [ ] Revisar diseño con personas de distintos niveles de experiencia y edades.
 
@@ -33,7 +35,11 @@
 - [ ] Gestión de gimnasios/ubicaciones (crear, editar, seleccionar, archivar).
 - [ ] Inventario independiente por ubicación.
 - [ ] Catálogo revisado.
-- [ ] Plantillas iniciales de entrenamiento.
+- [ ] Constructor de rutinas personales (borrador, sesiones, ejercicios, parámetros, duplicar/archivar).
+- [ ] Preferencias de ejercicios y filtros de gustos.
+- [ ] Registro fiel de rutinas profesionales y control de fidelidad.
+- [ ] Versionado inmutable de rutinas y snapshot en sesiones.
+- [ ] Plantillas y propuestas editables de entrenamiento.
 - [ ] Motor determinista de adaptación explicable.
 - [ ] Planificación semanal compatible con cada gimnasio.
 - [ ] Sesión guiada, historial local y temporizador completo.
@@ -44,7 +50,7 @@
 - [ ] Adaptación tras ausencias y días de baja energía.
 - [ ] Equilibrio muscular y recuperación.
 - [ ] Registro de molestias y pruebas de seguridad.
-- [ ] Sustituciones de ejercicios según equipamiento disponible.
+- [ ] Sustituciones de ejercicios según equipamiento disponible, respetando modo de rutina.
 - [ ] Evaluar recomendaciones con perfiles de prueba diversos.
 
 ## Fase 5 — Evolución
