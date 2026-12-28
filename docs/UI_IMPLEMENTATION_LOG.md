@@ -180,3 +180,5 @@ Estado: UI inicial y primer constructor de rutinas añadidos; build y pruebas CI
 - El identificador de rutina se conserva durante la edición. Al guardar, Room crea la siguiente versión inmutable; no se modifica la versión previa.
 - Se incorpora estado de carga y mensajes de error. Si la carga falla, la versión persistida no se altera.
 - Test Compose de recorrido completo añadido; ejecución CI y revisión visual aún pendientes.
+
+- Refinamiento visual adicional: las rutinas guardadas se presentan en tarjetas Temple independientes, con etiqueta de estado, metadatos compactos y acción de carga a ancho completo; el área mantiene separación y jerarquía sin añadir ruido visual.
