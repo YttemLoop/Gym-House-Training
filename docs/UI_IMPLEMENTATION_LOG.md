@@ -38,8 +38,8 @@ Estado: Implementación inicial añadida; build y pruebas CI pendientes de super
 - Unit tests del motor: precedencia de ajustes, pausa/reanudación, extensión, finalización sin avance automático, tiempo excedido, posposición, extensión tras cero y temporizador desactivado.
 - Prueba Compose para iniciar y ampliar el descanso.
 - Primera ejecución CI (run 52306595681): falló en `:app:checkDebugAarMetadata` porque faltaba `android.useAndroidX=true`; las pruebas instrumentadas quedaron omitidas.
-- Corrección de configuración aplicada en commit `5ca1a00`; nueva ejecución pendiente.
-- No declarar ningún test como Pass hasta recibir evidencia de CI.
+- Corrección de configuración ubicada en `android/gradle.properties` (commit `2b41672`); archivo raíz mal ubicado eliminado en `42b523e`.
+- Revalidación CI pendiente. No declarar ningún test como Pass hasta recibir evidencia.
 
 ## Próxima iteración técnica
 1. Verificar compilación y unit tests en CI; resolver fallos reales antes de ampliar alcance.
