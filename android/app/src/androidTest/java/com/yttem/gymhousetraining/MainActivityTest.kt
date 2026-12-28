@@ -1,0 +1,45 @@
+package com.yttem.gymhousetraining
+
+import androidx.compose.ui.test.assertExists
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+
+@RunWith(AndroidJUnit4::class)
+class MainActivityTest {
+    @get:Rule
+    val composeRule = createAndroidComposeRule<MainActivity>()
+
+    @Test
+    fun onboardingCanBeCompletedAndHomeIsShown() {
+        composeRule.onNodeWithTag("onboarding_continue").performClick()
+        composeRule.onNodeWithText("Hola. ¿Qué te viene bien hoy?").assertExists()
+        composeRule.onNodeWithTag("tab_home").assertExists()
+    }
+
+    @Test
+    fun bottomNavigationOpensTrainingProgressAndProfile() {
+        composeRule.onNodeWithTag("onboarding_continue").performClick()
+
+        composeRule.onNodeWithTag("tab_train").performClick()
+        composeRule.onNodeWithText("Sesión de ejemplo").assertExists()
+
+        composeRule.onNodeWithTag("tab_progress").performClick()
+        composeRule.onNodeWithText("Tu progreso, a tu ritmo").assertExists()
+
+        composeRule.onNodeWithTag("tab_profile").performClick()
+        composeRule.onNodeWithText("Tu perfil").assertExists()
+    }
+
+    @Test
+    fun userCanSelectAnotherTrainingLocationOnHome() {
+        composeRule.onNodeWithTag("onboarding_continue").performClick()
+        composeRule.onNodeWithText("Urbanización").performClick()
+        composeRule.onNodeWithText("Ubicación activa: Urbanización").assertExists()
+    }
+}
