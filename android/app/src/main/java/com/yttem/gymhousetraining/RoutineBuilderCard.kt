@@ -192,11 +192,14 @@ fun RoutineBuilderCard() {
                         days[selectedDayIndex] = current.copy(exercises = current.exercises + nextExercise)
                         exerciseName = ""
                         savedSummary = null
+                    } else {
+                        entryError = "Revisa el ejercicio, las series, el rango de repeticiones y el descanso."
                     }
                 },
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().testTag("routine_add_exercise"),
                 enabled = exerciseName.isNotBlank()
             ) { Text("Añadir ejercicio a ${days[selectedDayIndex].label}") }
+            entryError?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
 
             val exerciseCount = days.sumOf { it.exercises.size }
             Text("${days.size} sesiones · $exerciseCount ejercicios añadidos", fontWeight = FontWeight.Medium)
