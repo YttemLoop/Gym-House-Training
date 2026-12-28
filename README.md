@@ -13,6 +13,10 @@ La aplicación permitirá configurar varios gimnasios o ubicaciones (casa, gimna
 
 - [Gimnasios y equipamiento](docs/GYMS_AND_EQUIPMENT.md)
 
+## Rutinas personales y profesionales
+El usuario podrá crear rutinas propias, revisar propuestas adaptadas o registrar programas indicados por profesionales. Las indicaciones profesionales conservarán sus parámetros y no se modificarán silenciosamente.
+- [Creador y gestión de rutinas](docs/ROUTINE_BUILDER_SPEC.md)
+
 ## Plan y sesión
 Rutinas flexibles, descanso y recuperación, sesiones cortas, progresión responsable, registro de series y adaptación tras ausencias.
 - [Metodología](docs/TRAINING_METHODOLOGY.md)
@@ -24,6 +28,9 @@ Rutinas flexibles, descanso y recuperación, sesiones cortas, progresión respon
 - [Registro de implementación UI](docs/UI_IMPLEMENTATION_LOG.md)
 - [Plan de pruebas funcionales y criterios de aceptación](docs/FUNCTIONAL_TEST_PLAN.md)
 - [Diseño de interfaz y skills de UX/UI](docs/UI_UX_DESIGN_AND_SKILLS.md)
+
+## APK de desarrollo
+La última APK de depuración se publica como artefacto de GitHub Actions cuando el build y las pruebas unitarias terminan correctamente. [Consultar ejecuciones y descargar el artefacto más reciente](https://github.com/YttemLoop/Gym-House-Training/actions/workflows/android-ci.yml). Los artefactos tienen retención de 1 día y el workflow elimina los artefactos anteriores con el mismo nombre antes de publicar uno nuevo. Si una ejecución no tiene artefacto, todavía no hay una APK descargable para ese commit.
 
 ## Documentación
 - [Visión](docs/VISION.md)
