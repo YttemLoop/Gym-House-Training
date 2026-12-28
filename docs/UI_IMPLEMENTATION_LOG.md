@@ -158,3 +158,16 @@ Estado: UI inicial y primer constructor de rutinas añadidos; build y pruebas CI
 - Progreso: el estado vacío usa una tarjeta de superficie secundaria y se ha corregido el texto para no afirmar que el almacenamiento local está pendiente; Room ya está incorporado, pero el historial/analítica de progreso aún no está implementado.
 - Se mantiene la distinción entre funcionalidad existente y placeholders: la pantalla Progreso no muestra métricas ficticias ni gráficas con datos inventados.
 - Estado de validación: revisión estática del código y actualización de pruebas; falta ejecución CI sobre el HEAD actual y revisión visual real en emulador/dispositivo.
+
+
+## Actualización 28-12-2026 — Rutinas y descanso, segunda iteración UI
+
+- Constructor de rutinas: superficie Temple con fondo de tarjeta, borde tenue y esquina forjada; cabecera con jerarquía tipográfica y etiqueta de sección.
+- Selector de sesiones pasa a FlowRow para adaptarse a anchuras reducidas y evitar que los chips salgan del área visible.
+- Series, repeticiones y descanso usan teclado numérico; se han añadido tags estables para automatización.
+- Validación explícita de parámetros: 1–50 series, 1–999 repeticiones y 0–600 segundos de descanso. Los valores inválidos no se añaden al borrador.
+- Etiqueta de repeticiones abreviada para reducir truncamiento en pantallas compactas.
+- Temporizador: presets rápidos 45/60/90/120/180 s, además de entrada manual y controles ±15 s. El preset seleccionado actualiza la acción primaria.
+- La acción primaria de inicio del descanso usa el color de acción FORJA en lugar del primario azul; azul queda reservado al significado de recuperación/tiempo.
+- Añadidas pruebas instrumentadas para rechazar descanso >600 s y para seleccionar el preset de 120 s. Pendientes de CI.
+- Persistencia del temporizador, preferencias y ejecución visual en dispositivo siguen pendientes; los presets actuales viven en el estado Compose de la pantalla.
