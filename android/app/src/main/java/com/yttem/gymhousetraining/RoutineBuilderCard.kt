@@ -14,6 +14,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
@@ -29,7 +30,9 @@ import androidx.compose.ui.unit.dp
  * Exercise identity is stable while editing or reordering within the current draft.
  */
 @Composable
-fun RoutineBuilderCard() {
+fun RoutineBuilderCard(viewModel: RoutineViewModel) {
+    val persistedState by viewModel.uiState.collectAsState()
+    val routineId = remember { "routine-\${UUID.randomUUID()}" }
     var routineName by remember { mutableStateOf("Mi rutina") }
     var mode by remember { mutableStateOf(RoutineMode.PERSONAL) }
     var fidelity by remember { mutableStateOf(RoutineFidelity.FAITHFUL) }
@@ -315,10 +318,25 @@ fun RoutineBuilderCard() {
                     savedSummary = "${routineName.trim()} guardada como borrador · ${snapshot.days.size} sesiones · ${snapshot.days.sumOf { it.exercises.size }} ejercicios."
                 },
                 modifier = Modifier.fillMaxWidth().testTag("routine_save_draft"),
-                enabled = routineName.isNotBlank() && exerciseCount > 0 && editingExerciseId == null
+                enabled = routineName.isNotBlank() && exerciseCount > 0 && editingExerciseId == null && !persistedState.isSaving
             ) { Text("Guardar borrador") }
-            savedSummary?.let {
+            if (persistedState.isSaving) {
+                Text("Guardando rutina…", style = MaterialTheme.typography.bodySmall)
+            }
+            persistedState.message?.let {
                 Text(it, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold)
+            }
+            persistedState.error?.let {
+                Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+            }
+            if (persistedState.routines.isNotEmpty()) {
+                Text("Rutinas guardadas", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                persistedState.routines.forEach { routine ->
+                    Text(
+                        "\${routine.name} · v\${routine.currentVersionNumber} · \${routine.sessionCount} sesiones · \${routine.exerciseCount} ejercicios",
+                        style = MaterialTheme.typography.bodySmall
+                    )
+                }
             }
             Text(
                 "Primera versión: los borradores viven en memoria y se perderán al cerrar la app. La persistencia local, el catálogo validado y la edición de alternativas profesionales se implementarán después.",
