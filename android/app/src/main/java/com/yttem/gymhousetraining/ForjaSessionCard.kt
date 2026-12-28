@@ -170,7 +170,7 @@ fun ForjaSessionCard(viewModel: WorkoutSessionViewModel, currentLocation: String
                             )
                         }
 
-                        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                             StepperEditor(
                                 value = loadText,
                                 onValueChange = { loadText = it; inputError = null },
@@ -188,7 +188,7 @@ fun ForjaSessionCard(viewModel: WorkoutSessionViewModel, currentLocation: String
                                 },
                                 keyboardType = KeyboardType.Decimal,
                                 testTag = "forja_load",
-                                modifier = Modifier.weight(1f)
+                                modifier = Modifier.fillMaxWidth()
                             )
                             StepperEditor(
                                 value = repsText,
@@ -207,7 +207,7 @@ fun ForjaSessionCard(viewModel: WorkoutSessionViewModel, currentLocation: String
                                 },
                                 keyboardType = KeyboardType.Number,
                                 testTag = "forja_reps",
-                                modifier = Modifier.weight(1f)
+                                modifier = Modifier.fillMaxWidth()
                             )
                         }
 
