@@ -16,7 +16,7 @@ on:
 
 permissions:
   actions: write
-  contents: read
+  contents: write
 
 # Queue newer builds rather than cancelling the run producing the latest candidate APK.
 concurrency:
@@ -70,6 +70,23 @@ jobs:
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 1
+
+      - name: Publish stable latest-development APK link
+        if: github.event_name == 'push' && github.ref == 'refs/heads/feature/compose-onboarding-home-shell'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest-dev
+          target_commitish: ${{ github.sha }}
+          name: Latest development APK
+          body: |
+            Automatically updated debug APK for Gym House Training.
+            Commit: ${{ github.sha }}
+            This release is replaced by the next successful development build.
+          prerelease: true
+          make_latest: false
+          overwrite_files: true
+          fail_on_unmatched_files: true
+          files: android/app/build/outputs/apk/debug/app-debug.apk
 
   instrumented-tests:
     name: Android instrumented tests
