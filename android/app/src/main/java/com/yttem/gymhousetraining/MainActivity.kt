@@ -290,6 +290,7 @@ private fun TrainingScreen(location: String) {
                 }
             }
         }
+        RoutineBuilderCard()
         RestTimerCard()
     }
 }
