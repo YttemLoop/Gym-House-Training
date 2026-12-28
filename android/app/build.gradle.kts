@@ -1,3 +1,5 @@
+import java.util.Base64
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -31,7 +33,7 @@ val decodeArchivoFont by tasks.registering {
         val output = generatedArchivoResources.get().file("font/archivo_variable.ttf").asFile
         output.parentFile.mkdirs()
         output.writeBytes(
-            java.util.Base64.getDecoder().decode(archivoEncodedAsset.asFile.readText().trim())
+            Base64.getDecoder().decode(archivoEncodedAsset.asFile.readText().trim())
         )
     }
 }
