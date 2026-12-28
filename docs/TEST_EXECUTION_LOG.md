@@ -84,3 +84,13 @@ Este documento es el registro de evidencias reales. El plan de pruebas define qu
 4. Tras corregir un defecto, repetir el caso original y la regresión relacionada.
 5. No marcar Pass si solo se ha revisado código o documentación.
 6. No marcar una versión como lista si queda un P0 abierto.
+
+## Campaña ROUT-PERSIST-01 — Persistencia Room de rutinas (28-12-2026)
+
+- Código: Room 2.8.5 + KSP, schema v1, repositorio, transacción de versionado y ViewModel/StateFlow.
+- ROUT-19/20: prueba instrumentada añadida para guardar una rutina, cerrar y reabrir la base, cargar el snapshot, crear una segunda versión y comprobar que la primera no se altera. Estado: **Pending CI**.
+- ROUT-UI: prueba Compose de guardado actualizada para comprobar mensaje de versión y listado de rutinas guardadas. Estado: **Pending CI**.
+- Workflow asociado más reciente: https://github.com/YttemLoop/Gym-House-Training/actions/runs/52320893034, pendiente en el momento de registrar.
+- No se ha generado ni validado una APK que incluya Room todavía.
+- Las pruebas instrumentadas anteriores no se ejecutaron porque el emulador se lanzó sin aceleración hardware. El log de QEMU identifica el error Software CPU emulation (-accel off) is not supported; el workflow fuerza ahora ANDROID_I_WANT_MY_TCG=yes y usa runner ubuntu-24.04.
+- Otra incidencia CI independiente: la acción softprops falló al actualizar metadata de la release con Resource not accessible by integration. Se ha sustituido por gh release upload --clobber; debe verificarse en el siguiente build.
