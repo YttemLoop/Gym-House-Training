@@ -199,9 +199,12 @@ abstract class RoutineDao {
         RoutineEntity::class,
         RoutineVersionEntity::class,
         RoutineDayEntity::class,
-        RoutineExerciseEntity::class
+        RoutineExerciseEntity::class,
+        WorkoutSessionEntity::class,
+        WorkoutSessionExerciseEntity::class,
+        WorkoutSetEntity::class
     ],
-    version = 1,
+    version = 2,
     exportSchema = true
 )
 @TypeConverters(RoutineConverters::class)
