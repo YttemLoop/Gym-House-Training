@@ -41,7 +41,7 @@ class MainActivityTest {
         composeRule.onNodeWithTag("onboarding_continue").performClick()
 
         composeRule.onNodeWithTag("tab_train").performClick()
-        composeRule.onNodeWithText("Sesión de ejemplo").assertExists()
+        composeRule.onNodeWithText("Tu sesión").assertIsDisplayed()
 
         composeRule.onNodeWithTag("tab_progress").performClick()
         composeRule.onNodeWithText("Tu progreso, a tu ritmo").assertExists()
