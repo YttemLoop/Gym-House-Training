@@ -135,4 +135,7 @@ Este documento es el registro de evidencias reales. El plan de pruebas define qu
 
 
 - Run `52338830278`, commit `cde11e6`: build, unit tests, exportación schema v1 y publicación de APK **Pass**. Instrumented tests **In progress** en la última consulta. Este commit contiene la corrección de matchers de Compose, pero es anterior a la persistencia de sesiones.
-- Run `52340325211`, commit `9d80f91`: **Pending**; corresponde al código de persistencia Room v2, FORJA conectado y tests de sesión. Debe ser la ejecución que valide el nuevo esquema y el flujo de sesión.
+- Run `52340325211`, commit `9d80f91`: cancelado por una actualización posterior de código antes de ejecutar jobs; no aporta resultado de validación.
+
+- Run `52340585653`, commit `f843ccf`: **Pending** en la última consulta; corresponde al código con Room v2, snapshot de ubicación y corrección para conservar el objetivo de edición hasta confirmar el guardado. Es la ejecución que debe validar la revisión actual.
+- Run `52338830278`, commit `cde11e6`: el job de build/unit/schema/APK pasó; el job instrumentado seguía en curso en la última consulta. Este run no contiene la persistencia de sesiones.
