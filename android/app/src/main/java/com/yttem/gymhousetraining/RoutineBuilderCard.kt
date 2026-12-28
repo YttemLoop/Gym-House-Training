@@ -87,7 +87,8 @@ fun RoutineBuilderCard(viewModel: RoutineViewModel) {
             modifier = Modifier.fillMaxWidth().padding(18.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            Text("CONSTRUYE TU PLAN", style = MaterialTheme.typography.labelMedium, color = TempleTokens.action)\n            Text("Mis rutinas", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+            Text("CONSTRUYE TU PLAN", style = MaterialTheme.typography.labelMedium, color = TempleTokens.action)
+            Text("Mis rutinas", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
             Text("Crea tu propio programa o registra uno que te haya indicado un profesional.")
             OutlinedTextField(
                 value = routineName,
