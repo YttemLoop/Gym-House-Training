@@ -1,5 +1,6 @@
 package com.yttem.gymhousetraining
 
+import java.util.UUID
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -9,6 +10,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -23,8 +25,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
 /**
- * First interactive routine-builder slice.
- * Drafts are deliberately in-memory until Room persistence and migrations are implemented.
+ * In-memory routine editor. Persistence and immutable history remain separate follow-up work.
+ * Exercise identity is stable while editing or reordering within the current draft.
  */
 @Composable
 fun RoutineBuilderCard() {
@@ -37,10 +39,35 @@ fun RoutineBuilderCard() {
     var repsText by remember { mutableStateOf("8-12") }
     var restText by remember { mutableStateOf("90") }
     var selectedDayIndex by remember { mutableStateOf(0) }
+    var editingExerciseId by remember { mutableStateOf<String?>(null) }
     var savedSummary by remember { mutableStateOf<String?>(null) }
     var entryError by remember { mutableStateOf<String?>(null) }
     val days = remember {
         mutableStateListOf(RoutineDay(id = "day-1", label = "Sesión A", exercises = emptyList()))
+    }
+
+    fun clearEditor() {
+        editingExerciseId = null
+        exerciseName = ""
+        setsText = "3"
+        repsText = "8-12"
+        restText = "90"
+        entryError = null
+    }
+
+    fun editExercise(dayIndex: Int, exercise: RoutineExercise) {
+        selectedDayIndex = dayIndex
+        editingExerciseId = exercise.id
+        exerciseName = exercise.exerciseId.replace("-", " ")
+        setsText = exercise.sets?.toString().orEmpty()
+        repsText = when {
+            exercise.repsMin == null -> ""
+            exercise.repsMax == null || exercise.repsMin == exercise.repsMax -> exercise.repsMin.toString()
+            else -> "${exercise.repsMin}-${exercise.repsMax}"
+        }
+        restText = exercise.restSeconds?.toString().orEmpty()
+        savedSummary = null
+        entryError = null
     }
 
     Card {
@@ -101,12 +128,12 @@ fun RoutineBuilderCard() {
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     FilterChip(
                         selected = fidelity == RoutineFidelity.FAITHFUL,
-                        onClick = { fidelity = RoutineFidelity.FAITHFUL },
+                        onClick = { fidelity = RoutineFidelity.FAITHFUL; savedSummary = null },
                         label = { Text("Fiel") }
                     )
                     FilterChip(
                         selected = fidelity == RoutineFidelity.AUTHORIZED_LOGISTICS,
-                        onClick = { fidelity = RoutineFidelity.AUTHORIZED_LOGISTICS },
+                        onClick = { fidelity = RoutineFidelity.AUTHORIZED_LOGISTICS; savedSummary = null },
                         label = { Text("Alternativas autorizadas") }
                     )
                 }
@@ -123,7 +150,7 @@ fun RoutineBuilderCard() {
                 days.forEachIndexed { index, day ->
                     FilterChip(
                         selected = selectedDayIndex == index,
-                        onClick = { selectedDayIndex = index },
+                        onClick = { selectedDayIndex = index; clearEditor() },
                         label = { Text(day.label) }
                     )
                 }
@@ -132,8 +159,9 @@ fun RoutineBuilderCard() {
                     onClick = {
                         val index = days.size
                         val label = "Sesión ${('A'.code + index).toChar()}"
-                        days.add(RoutineDay("day-${index + 1}", label, emptyList()))
+                        days.add(RoutineDay("day-${UUID.randomUUID()}", label, emptyList()))
                         selectedDayIndex = index
+                        clearEditor()
                         savedSummary = null
                     },
                     label = { Text("+ Sesión") }
@@ -149,14 +177,14 @@ fun RoutineBuilderCard() {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedTextField(
                     value = setsText,
-                    onValueChange = { setsText = it; savedSummary = null },
+                    onValueChange = { setsText = it; savedSummary = null; entryError = null },
                     label = { Text("Series") },
                     modifier = Modifier.weight(1f),
                     singleLine = true
                 )
                 OutlinedTextField(
                     value = repsText,
-                    onValueChange = { repsText = it; savedSummary = null },
+                    onValueChange = { repsText = it; savedSummary = null; entryError = null },
                     label = { Text("Repeticiones (p. ej. 8-12)") },
                     modifier = Modifier.weight(2f),
                     singleLine = true
@@ -164,7 +192,7 @@ fun RoutineBuilderCard() {
             }
             OutlinedTextField(
                 value = restText,
-                onValueChange = { restText = it; savedSummary = null },
+                onValueChange = { restText = it; savedSummary = null; entryError = null },
                 label = { Text("Descanso en segundos (opcional)") },
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true
@@ -181,16 +209,28 @@ fun RoutineBuilderCard() {
                     if (exerciseName.isNotBlank() && validReps && validSets && validRest) {
                         entryError = null
                         val current = days[selectedDayIndex]
-                        val nextExercise = RoutineExercise(
-                            id = "slot-${current.exercises.size + 1}",
-                            exerciseId = exerciseName.trim().lowercase().replace(" ", "-"),
-                            sets = sets,
-                            repsMin = reps[0],
-                            repsMax = reps.getOrNull(1) ?: reps[0],
-                            restSeconds = restText.toIntOrNull()?.takeIf { it >= 0 }
-                        )
-                        days[selectedDayIndex] = current.copy(exercises = current.exercises + nextExercise)
-                        exerciseName = ""
+                        val updated = if (editingExerciseId == null) {
+                            current.exercises + RoutineExercise(
+                                id = "exercise-${UUID.randomUUID()}",
+                                exerciseId = exerciseName.trim().lowercase().replace(" ", "-"),
+                                sets = sets,
+                                repsMin = reps[0],
+                                repsMax = reps.getOrNull(1) ?: reps[0],
+                                restSeconds = restText.toIntOrNull()?.takeIf { it >= 0 }
+                            )
+                        } else {
+                            current.exercises.map { existing ->
+                                if (existing.id == editingExerciseId) existing.copy(
+                                    exerciseId = exerciseName.trim().lowercase().replace(" ", "-"),
+                                    sets = sets,
+                                    repsMin = reps[0],
+                                    repsMax = reps.getOrNull(1) ?: reps[0],
+                                    restSeconds = restText.toIntOrNull()?.takeIf { it >= 0 }
+                                ) else existing
+                            }
+                        }
+                        days[selectedDayIndex] = current.copy(exercises = updated)
+                        clearEditor()
                         savedSummary = null
                     } else {
                         entryError = "Revisa el ejercicio, las series, el rango de repeticiones y el descanso."
@@ -198,19 +238,67 @@ fun RoutineBuilderCard() {
                 },
                 modifier = Modifier.fillMaxWidth().testTag("routine_add_exercise"),
                 enabled = exerciseName.isNotBlank()
-            ) { Text("Añadir ejercicio a ${days[selectedDayIndex].label}") }
+            ) { Text(if (editingExerciseId == null) "Añadir ejercicio a ${days[selectedDayIndex].label}" else "Actualizar ejercicio") }
+            if (editingExerciseId != null) {
+                OutlinedButton(onClick = { clearEditor() }, modifier = Modifier.fillMaxWidth()) { Text("Cancelar edición") }
+            }
             entryError?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
 
             val exerciseCount = days.sumOf { it.exercises.size }
             Text("${days.size} sesiones · $exerciseCount ejercicios añadidos", fontWeight = FontWeight.Medium)
-            days.forEach { day ->
+            days.forEachIndexed { dayIndex, day ->
                 if (day.exercises.isNotEmpty()) {
                     Text(day.label, style = MaterialTheme.typography.labelLarge)
-                    day.exercises.forEach { exercise ->
-                        Text(
-                            "• ${exercise.exerciseId}: ${exercise.sets ?: "—"} series · ${exercise.repsMin ?: "—"}-${exercise.repsMax ?: "—"} rep. · descanso ${exercise.restSeconds?.let { "$it s" } ?: "sin definir"}",
-                            style = MaterialTheme.typography.bodySmall
-                        )
+                    day.exercises.forEachIndexed { exerciseIndex, exercise ->
+                        Column(
+                            modifier = Modifier.fillMaxWidth().testTag("routine_exercise_row_${dayIndex}_${exerciseIndex}"),
+                            verticalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
+                            Text(
+                                "• ${exercise.exerciseId.replace("-", " ")}: ${exercise.sets ?: "—"} series · ${exercise.repsMin ?: "—"}-${exercise.repsMax ?: "—"} rep. · descanso ${exercise.restSeconds?.let { "$it s" } ?: "sin definir"}",
+                                style = MaterialTheme.typography.bodySmall
+                            )
+                            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                                OutlinedButton(
+                                    onClick = { editExercise(dayIndex, exercise) },
+                                    modifier = Modifier.testTag("routine_edit_exercise_${dayIndex}_${exerciseIndex}")
+                                ) { Text("Editar") }
+                                OutlinedButton(
+                                    onClick = {
+                                        if (exerciseIndex > 0) {
+                                            val reordered = day.exercises.toMutableList()
+                                            val item = reordered.removeAt(exerciseIndex)
+                                            reordered.add(exerciseIndex - 1, item)
+                                            days[dayIndex] = day.copy(exercises = reordered)
+                                            savedSummary = null
+                                        }
+                                    },
+                                    enabled = exerciseIndex > 0,
+                                    modifier = Modifier.testTag("routine_move_up_${dayIndex}_${exerciseIndex}")
+                                ) { Text("Subir") }
+                                OutlinedButton(
+                                    onClick = {
+                                        if (exerciseIndex < day.exercises.lastIndex) {
+                                            val reordered = day.exercises.toMutableList()
+                                            val item = reordered.removeAt(exerciseIndex)
+                                            reordered.add(exerciseIndex + 1, item)
+                                            days[dayIndex] = day.copy(exercises = reordered)
+                                            savedSummary = null
+                                        }
+                                    },
+                                    enabled = exerciseIndex < day.exercises.lastIndex,
+                                    modifier = Modifier.testTag("routine_move_down_${dayIndex}_${exerciseIndex}")
+                                ) { Text("Bajar") }
+                                OutlinedButton(
+                                    onClick = {
+                                        days[dayIndex] = day.copy(exercises = day.exercises.filterNot { it.id == exercise.id })
+                                        if (editingExerciseId == exercise.id) clearEditor()
+                                        savedSummary = null
+                                    },
+                                    modifier = Modifier.testTag("routine_delete_exercise_${dayIndex}_${exerciseIndex}")
+                                ) { Text("Eliminar") }
+                            }
+                        }
                     }
                 }
             }
@@ -227,7 +315,7 @@ fun RoutineBuilderCard() {
                     savedSummary = "${routineName.trim()} guardada como borrador · ${snapshot.days.size} sesiones · ${snapshot.days.sumOf { it.exercises.size }} ejercicios."
                 },
                 modifier = Modifier.fillMaxWidth().testTag("routine_save_draft"),
-                enabled = routineName.isNotBlank() && exerciseCount > 0
+                enabled = routineName.isNotBlank() && exerciseCount > 0 && editingExerciseId == null
             ) { Text("Guardar borrador") }
             savedSummary?.let {
                 Text(it, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold)
