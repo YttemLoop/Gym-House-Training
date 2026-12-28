@@ -8,6 +8,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -387,6 +388,17 @@ private fun RestTimerCard() {
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth().testTag("rest_timer_duration")
                 )
+                Text("Ajustes rápidos", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    listOf(45, 60, 90, 120, 180).forEach { preset ->
+                        FilterChip(
+                            selected = durationSeconds == preset,
+                            onClick = { durationText = preset.toString() },
+                            label = { Text("${preset}s") },
+                            modifier = Modifier.testTag("rest_timer_preset_${preset}")
+                        )
+                    }
+                }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedButton(
                         onClick = { durationText = ((durationSeconds ?: 90) - 15).coerceAtLeast(1).toString() },
@@ -400,6 +412,7 @@ private fun RestTimerCard() {
                 Button(
                     onClick = { durationSeconds?.let { timerSnapshot = timer.start(it) } },
                     enabled = durationSeconds != null,
+                    colors = ButtonDefaults.buttonColors(containerColor = TempleTokens.action, contentColor = TempleTokens.onAction),
                     modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp).testTag("rest_timer_start")
                 ) {
                     Text("Iniciar descanso · ${durationSeconds ?: "—"} s")
