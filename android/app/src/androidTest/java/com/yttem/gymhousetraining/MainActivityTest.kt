@@ -42,4 +42,17 @@ class MainActivityTest {
         composeRule.onNodeWithText("Urbanización").performClick()
         composeRule.onNodeWithText("Ubicación activa: Urbanización").assertExists()
     }
+
+    @Test
+    fun restTimerCanStartAndBeExtended() {
+        composeRule.onNodeWithTag("onboarding_continue").performClick()
+        composeRule.onNodeWithTag("tab_train").performClick()
+
+        composeRule.onNodeWithTag("rest_timer_start").performClick()
+        composeRule.onNodeWithText("Descansa el tiempo que necesites.").assertExists()
+
+        composeRule.onNodeWithTag("rest_timer_add_30").performClick()
+        composeRule.onNodeWithText(Regex("02:[0-2][0-9]")).assertExists()
+        composeRule.onNodeWithTag("rest_timer_pause").assertExists()
+    }
 }
