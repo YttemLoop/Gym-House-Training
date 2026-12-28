@@ -110,3 +110,16 @@ Estado: UI inicial y primer constructor de rutinas añadidos; build y pruebas CI
 
 - CI retrospectiva: Room build y unit tests pasaron en run 52321655986, schema exportado y APK publicada; instrumented falló antes de ejecutar tests por Gradle 9.9.3 incompatible con AGP 8.13.0. Se ha fijado Gradle 8.13 también en el job instrumentado; corrección pendiente de nueva ejecución.
 - FORJA/Temple código y tests Compose añadidos en commits posteriores; aún no validados por CI. La nueva APK debe esperar al build de la revisión actual y, para declarar calidad completa, a los instrumented tests.
+
+
+## Actualización 28-12-2026 — FORJA con sesión persistente (Room v2)
+
+- Añadidas las entidades `WorkoutSessionEntity`, `WorkoutSessionExerciseEntity` y `WorkoutSetEntity`, con relaciones y claves foráneas. La sesión conserva estado y timestamps; el ejercicio conserva snapshot de nombre/parámetros; cada serie conserva carga, unidad, repeticiones, RPE/RIR opcionales, estado y fecha.
+- Room sube de schema v1 a v2 mediante `MIGRATION_1_2`; no se usa `fallbackToDestructiveMigration`. La CI comprueba ahora el archivo exportado `2.json`.
+- Añadidos DAO, repositorio Room y `WorkoutSessionViewModel`. FORJA abre o recupera sesión activa al entrar en Entrenar; no crea una sesión vacía durante el onboarding.
+- El registro y edición de serie son transaccionales. Editar requiere que exista el ID original; si ya no existe, falla sin insertar un duplicado. El ViewModel bloquea envíos repetidos mientras hay una escritura en curso. Deshacer elimina solo la última serie.
+- FORJA muestra estado de sesión, contador de series guardadas, tarjetas de series con edición, estado de error y acciones de pausa/reanudación. El campo ejercicio se bloquea después de registrar series para proteger el snapshot.
+- Tests instrumentados añadidos: reapertura de base de datos, recuperación de sesión/serie, edición conservando ID y flujo UI con Room in-memory. Pendientes de ejecutar en CI.
+- Se corrigieron los matchers de Compose en `MainActivityTest.kt` que impedían compilar los tests instrumentados (aserciones de visibilidad y búsquedas por texto parcial).
+- Limitaciones actuales: la sesión libre maneja un ejercicio por sesión en la UI; no se ha conectado a rutina guardada, catálogo o inventario; la pausa/reanudación sí se persiste, pero el temporizador aún no está conectado a los campos de estado reservados; finalización/resumen e historial visual siguen pendientes.
+- No declarar compilación ni persistencia validadas hasta completar la nueva ejecución CI.
