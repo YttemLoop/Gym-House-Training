@@ -194,8 +194,8 @@ abstract class WorkoutSessionDao {
         if (exercise.exerciseNameSnapshot != exerciseName.trim()) {
             updateExercise(exercise.copy(exerciseNameSnapshot = exerciseName.trim()))
         }
-        val existingSet = setId?.let { getSet(it) }
-        if (existingSet != null) {
+        if (setId != null) {
+            val existingSet = getSet(setId) ?: error("La serie que intentas editar ya no existe.")
             require(existingSet.sessionExerciseId == exercise.id)
             // Replace only the selected set; sibling records remain untouched.
             val persisted = existingSet.copy(loadValue = load, repetitions = reps, completedAtEpochMillis = now)
@@ -292,6 +292,7 @@ class RoomWorkoutSessionRepository(
 data class WorkoutSessionUiState(
     val session: WorkoutSessionWithExercises? = null,
     val isLoading: Boolean = true,
+    val isSavingSet: Boolean = false,
     val error: String? = null
 )
 
@@ -326,14 +327,19 @@ class WorkoutSessionViewModel(
 
     fun saveSet(exerciseName: String, loadKg: Double, repetitions: Int, setId: String? = null) {
         val sessionId = activeSessionId ?: return
+        if (mutableUiState.value.isSavingSet) return
+        mutableUiState.update { it.copy(isSavingSet = true, error = null) }
         viewModelScope.launch {
             try {
                 repository.saveSet(sessionId, exerciseName, loadKg, repetitions, setId)
-                mutableUiState.update { it.copy(error = null) }
+                mutableUiState.update { it.copy(isSavingSet = false, error = null) }
             } catch (cancelled: CancellationException) {
+                mutableUiState.update { it.copy(isSavingSet = false) }
                 throw cancelled
             } catch (_: Exception) {
-                mutableUiState.update { it.copy(error = "No se pudo guardar la serie. No hemos borrado tus datos.") }
+                mutableUiState.update {
+                    it.copy(isSavingSet = false, error = "No se pudo guardar la serie. No hemos borrado tus datos.")
+                }
             }
         }
     }
