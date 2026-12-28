@@ -104,3 +104,6 @@ Estado: UI inicial y primer constructor de rutinas añadidos; build y pruebas CI
 - Limitaciones explícitas: la sesión libre aún no se persiste; no se recupera tras cerrar la app; no está conectada a rutinas guardadas ni catálogo; no implementa edición retroactiva de series; no se ha validado TalkBack ni texto 200 %.
 - Archivo de fuente Archivo, icono adaptativo, splash y paquete de iconos propios pendientes. La generación del símbolo se aplazó por indisponibilidad temporal del generador de imágenes.
 - Estado CI de este cambio: pendiente de ejecutar/verificar; no marcar build ni tests como Pass hasta consultar el workflow.
+
+- Ampliación FORJA: cada serie registrada tiene acción explícita «Editar»; al confirmar reemplaza el registro existente en vez de duplicarlo. Test Compose añadido para modificar una serie ya registrada y verificar unicidad.
+- Temporizador: duración inicial editable entre 1 y 600 segundos, teclado numérico y ajustes de ±15 s antes de iniciar. La pausa, reanudación, extensión, posposición y overtime existentes se conservan.
