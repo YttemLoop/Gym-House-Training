@@ -30,7 +30,7 @@ Rutinas flexibles, descanso y recuperación, sesiones cortas, progresión respon
 - [Diseño de interfaz y skills de UX/UI](docs/UI_UX_DESIGN_AND_SKILLS.md)
 
 ## APK de desarrollo
-La última APK de depuración se publica como artefacto de GitHub Actions cuando el build y las pruebas unitarias terminan correctamente. [Consultar ejecuciones y descargar el artefacto más reciente](https://github.com/YttemLoop/Gym-House-Training/actions/workflows/android-ci.yml). Los artefactos tienen retención de 1 día y el workflow elimina los artefactos anteriores con el mismo nombre antes de publicar uno nuevo. Si una ejecución no tiene artefacto, todavía no hay una APK descargable para ese commit.
+La última APK de depuración se publica en un enlace estable cuando el build y las pruebas unitarias terminan correctamente: [Descargar última APK de desarrollo](https://github.com/YttemLoop/Gym-House-Training/releases/download/latest-dev/app-debug.apk). El workflow reemplaza el mismo archivo en cada build correcto, sin conservar versiones APK antiguas en el release. Como respaldo de CI, los artefactos temporales duran 1 día y se eliminan antes de subir el siguiente. [Consultar ejecuciones de Android CI](https://github.com/YttemLoop/Gym-House-Training/actions/workflows/android-ci.yml).
 
 ## Documentación
 - [Visión](docs/VISION.md)
