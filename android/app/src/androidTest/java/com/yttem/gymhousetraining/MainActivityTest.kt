@@ -75,7 +75,7 @@ class MainActivityTest {
         composeRule.onNodeWithTag("routine_save_draft").performScrollTo().performClick()
         composeRule.onNodeWithText("Mi rutina guardada · versión 1").assertExists()
         composeRule.onNodeWithText("Rutinas guardadas").assertExists()
-        composeRule.onNodeWithText(Regex("Mi rutina · v1 · 1 sesiones · 1 ejercicios")).assertExists()
+        composeRule.onNodeWithText(Regex("Mi rutina · v1 · 1 sesión · 1 ejercicio")).assertExists()
     }
 
     @Test
@@ -89,7 +89,7 @@ class MainActivityTest {
         composeRule.onNodeWithTag("routine_add_exercise").performScrollTo().performClick()
 
         composeRule.onNodeWithTag("routine_exercise_row_0_0").assertTextContains("remo con mancuerna")
-        composeRule.onNodeWithText("1 sesiones · 1 ejercicios añadidos").assertExists()
+        composeRule.onNodeWithText("1 sesión · 1 ejercicio añadido").assertExists()
     }
 
     @Test
@@ -97,7 +97,7 @@ class MainActivityTest {
         openTraining()
         addExercise("Flexiones")
         composeRule.onNodeWithTag("routine_delete_exercise_0_0").performScrollTo().performClick()
-        composeRule.onNodeWithText("1 sesiones · 0 ejercicios añadidos").assertExists()
+        composeRule.onNodeWithText("1 sesión · 0 ejercicios añadidos").assertExists()
         composeRule.onNodeWithTag("routine_save_draft").assertExists()
     }
 
