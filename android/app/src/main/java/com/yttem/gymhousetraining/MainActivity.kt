@@ -25,6 +25,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -39,6 +40,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardOptions
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 
@@ -282,6 +285,8 @@ private fun TrainingScreen(location: String, routineViewModel: RoutineViewModel)
 private fun RestTimerCard() {
     val timer = remember { RestTimerEngine { SystemClock.elapsedRealtime() } }
     var timerSnapshot by remember { mutableStateOf(timer.snapshot()) }
+    var durationText by remember { mutableStateOf("90") }
+    val durationSeconds = durationText.toIntOrNull()?.takeIf { it in 1..600 }
 
     LaunchedEffect(timerSnapshot.status) {
         while (timerSnapshot.status == RestTimerStatus.RUNNING) {
@@ -308,8 +313,30 @@ private fun RestTimerCard() {
                 RestTimerStatus.INTERRUPTED -> Text("Temporizador interrumpido. Revísalo antes de continuar.")
             }
             if (timerSnapshot.status == RestTimerStatus.IDLE) {
-                Button(onClick = { timerSnapshot = timer.start(90) }, modifier = Modifier.fillMaxWidth().testTag("rest_timer_start")) {
-                    Text("Iniciar descanso · 90 s")
+                OutlinedTextField(
+                    value = durationText,
+                    onValueChange = { durationText = it.filter(Char::isDigit).take(3) },
+                    label = { Text("Duración del descanso (1–600 s)") },
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth().testTag("rest_timer_duration")
+                )
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedButton(
+                        onClick = { durationText = ((durationSeconds ?: 90) - 15).coerceAtLeast(1).toString() },
+                        modifier = Modifier.weight(1f).heightIn(min = 56.dp)
+                    ) { Text("−15 s") }
+                    OutlinedButton(
+                        onClick = { durationText = ((durationSeconds ?: 90) + 15).coerceAtMost(600).toString() },
+                        modifier = Modifier.weight(1f).heightIn(min = 56.dp)
+                    ) { Text("+15 s") }
+                }
+                Button(
+                    onClick = { durationSeconds?.let { timerSnapshot = timer.start(it) } },
+                    enabled = durationSeconds != null,
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp).testTag("rest_timer_start")
+                ) {
+                    Text("Iniciar descanso · ${durationSeconds ?: "—"} s")
                 }
             } else {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
