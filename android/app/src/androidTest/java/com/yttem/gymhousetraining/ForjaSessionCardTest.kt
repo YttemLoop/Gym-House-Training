@@ -163,6 +163,16 @@ class ForjaSessionCardTest {
         assertEquals(1, exercises[1].sets.size)
         assertEquals("press-de-suelo", exercises[1].exercise.exerciseId)
         assertEquals(10, exercises[1].sets.single().repetitions)
+
+        composeRule.onNodeWithTag("forja_finish_session").performClick()
+        composeRule.onNodeWithTag("forja_confirm_finish").performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            viewModel.uiState.value.session?.session?.status == "FINISHED"
+        }
+        composeRule.onNodeWithTag("forja_session_summary").assertIsDisplayed()
+        composeRule.onNodeWithText("1 series · 10 repeticiones").assertIsDisplayed()
+        composeRule.onNodeWithText("Volumen externo: 80.0 kg·reps").assertIsDisplayed()
+        composeRule.onNodeWithTag("forja_register_set").assertIsNotEnabled()
     }
 
     @Test
