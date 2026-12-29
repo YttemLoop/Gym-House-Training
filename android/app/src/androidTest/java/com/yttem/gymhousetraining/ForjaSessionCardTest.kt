@@ -121,6 +121,51 @@ class ForjaSessionCardTest {
     }
 
     @Test
+    fun routineSessionShowsMultipleExercisesAndRecordsSetsAgainstSelectedExercise() {
+        showForja()
+        val day = RoutineDay(
+            id = "day-a",
+            label = "Sesión A",
+            exercises = listOf(
+                RoutineExercise(
+                    id = "exercise-row",
+                    exerciseId = "remo-con-mancuerna",
+                    sets = 3,
+                    repsMin = 8,
+                    repsMax = 12,
+                    loadValue = 12.0,
+                    restSeconds = 90
+                ),
+                RoutineExercise(
+                    id = "exercise-press",
+                    exerciseId = "press-de-suelo",
+                    sets = 2,
+                    repsMin = 10,
+                    repsMax = 10,
+                    loadValue = 8.0,
+                    restSeconds = 60
+                )
+            )
+        )
+        viewModel.startRoutineSession("Rutina de prueba", "routine-1", "version-1", day, "Casa")
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            viewModel.uiState.value.session?.exercises?.size == 2
+        }
+        composeRule.onNodeWithTag("forja_select_exercise_1").assertIsDisplayed().performClick()
+        composeRule.onNodeWithTag("forja_exercise_name").assertIsDisplayed()
+        composeRule.onNodeWithTag("forja_reps_input").assertIsDisplayed()
+        composeRule.onNodeWithTag("forja_register_set").performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            viewModel.uiState.value.session?.exercises?.getOrNull(1)?.sets?.size == 1
+        }
+        val exercises = viewModel.uiState.value.session!!.exercises
+        assertEquals(0, exercises[0].sets.size)
+        assertEquals(1, exercises[1].sets.size)
+        assertEquals("press-de-suelo", exercises[1].exercise.exerciseId)
+        assertEquals(10, exercises[1].sets.single().repetitions)
+    }
+
+    @Test
     fun forjaUsesApprovedActionFirstVisualHierarchy() {
         showForja()
         composeRule.onNodeWithText("FORJA").assertIsDisplayed()
