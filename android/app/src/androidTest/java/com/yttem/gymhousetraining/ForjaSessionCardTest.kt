@@ -6,10 +6,15 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
@@ -47,7 +52,9 @@ class ForjaSessionCardTest {
     private fun showForja(darkTheme: Boolean = true) {
         composeRule.setContent {
             TempleTheme(darkTheme = darkTheme) {
-                ForjaSessionCard(viewModel, "Casa")
+                Column(Modifier.verticalScroll(rememberScrollState())) {
+                    ForjaSessionCard(viewModel, "Casa")
+                }
             }
         }
         composeRule.waitUntil(timeoutMillis = 5_000) {
@@ -164,12 +171,12 @@ class ForjaSessionCardTest {
         assertEquals("press-de-suelo", exercises[1].exercise.exerciseId)
         assertEquals(10, exercises[1].sets.single().repetitions)
 
-        composeRule.onNodeWithTag("forja_finish_session").performClick()
+        composeRule.onNodeWithTag("forja_finish_session").performScrollTo().performClick()
         composeRule.onNodeWithTag("forja_confirm_finish").performClick()
         composeRule.waitUntil(timeoutMillis = 5_000) {
             viewModel.uiState.value.session?.session?.status == "FINISHED"
         }
-        composeRule.onNodeWithTag("forja_session_summary").assertIsDisplayed()
+        composeRule.onNodeWithTag("forja_session_summary").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("1 series · 10 repeticiones").assertIsDisplayed()
         composeRule.onNodeWithText(Regex("Volumen externo: 80[,.]0 kg·reps")).assertIsDisplayed()
         composeRule.onNodeWithTag("forja_register_set").assertIsNotEnabled()
