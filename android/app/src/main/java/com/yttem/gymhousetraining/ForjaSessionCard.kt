@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -26,6 +27,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -66,6 +68,7 @@ fun ForjaSessionCard(viewModel: WorkoutSessionViewModel, currentLocation: String
     var repsText by remember { mutableStateOf("8") }
     var inputError by remember { mutableStateOf<String?>(null) }
     var editingSetId by remember { mutableStateOf<String?>(null) }
+    var showFinishConfirmation by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) { viewModel.startOrResume(currentLocation) }
     LaunchedEffect(exercise?.id, exercise?.exerciseNameSnapshot) {
@@ -322,6 +325,13 @@ fun ForjaSessionCard(viewModel: WorkoutSessionViewModel, currentLocation: String
                     ) { Text("Pausar sesión") }
                 }
 
+                if (!isFinished) {
+                    OutlinedButton(
+                        onClick = { showFinishConfirmation = true },
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).testTag("forja_finish_session")
+                    ) { Text("Finalizar sesión") }
+                }
+
                 if (completedSets.isNotEmpty()) {
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         Row(
@@ -393,8 +403,58 @@ fun ForjaSessionCard(viewModel: WorkoutSessionViewModel, currentLocation: String
                         }
                     }
                 }
+
+                if (isFinished) {
+                    val allSets = session.exercises.flatMap { it.sets }
+                    val totalSets = allSets.size
+                    val totalRepetitions = allSets.sumOf { it.repetitions }
+                    val totalVolume = allSets.sumOf { it.loadValue * it.repetitions }
+                    val completedExercises = session.exercises.count { it.sets.isNotEmpty() }
+                    val durationMinutes = (
+                        ((session.session.finishedAtEpochMillis ?: session.session.updatedAtEpochMillis) -
+                            session.session.startedAtEpochMillis) / 60_000L
+                    ).coerceAtLeast(0L)
+                    Surface(
+                        modifier = Modifier.fillMaxWidth().testTag("forja_session_summary"),
+                        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f),
+                        shape = RoundedCornerShape(14.dp)
+                    ) {
+                        Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Text("SESIÓN COMPLETADA", style = MaterialTheme.typography.labelMedium, color = TempleTokens.action)
+                            Text("Resumen de tu entrenamiento", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                            Text("$completedExercises de ${session.exercises.size} ejercicios con registros")
+                            Text("$totalSets series · $totalRepetitions repeticiones")
+                            Text("Volumen externo: ${String.format(java.util.Locale.getDefault(), "%.1f", totalVolume)} kg·reps")
+                            Text("Duración: $durationMinutes min")
+                            Text(
+                                "El volumen refleja únicamente la carga externa registrada; no estima el peso corporal.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
+                }
             }
         }
+    }
+    if (showFinishConfirmation) {
+        AlertDialog(
+            onDismissRequest = { showFinishConfirmation = false },
+            title = { Text("¿Finalizar esta sesión?") },
+            text = { Text("Guardaremos el entrenamiento con los registros que has completado. Podrás consultar el resumen en esta pantalla.") },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        showFinishConfirmation = false
+                        viewModel.finishSession()
+                    },
+                    modifier = Modifier.testTag("forja_confirm_finish")
+                ) { Text("Finalizar") }
+            },
+            dismissButton = {
+                TextButton(onClick = { showFinishConfirmation = false }) { Text("Seguir entrenando") }
+            }
+        )
     }
 }
 
