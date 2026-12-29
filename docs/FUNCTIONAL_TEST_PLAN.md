@@ -185,3 +185,4 @@ Automatización añadida para ROUT-UI-11 (descanso 601 s) y TMR-UI-13 (preset 12
 - FORJA-ROUT-03 P0: seleccionar el segundo ejercicio y registrar una serie. Esperado: el registro queda asociado al segundo ejercicio; no altera las series del primero.
 - FORJA-ROUT-04 P0: intentar iniciar otra rutina cuando la sesión activa ya tiene series registradas. Esperado: se bloquea el reemplazo y se conservan todos los registros existentes.
 - Automatización añadida: recorrido Compose multi-ejercicio y persistencia Room del snapshot/posición de ejercicio. Pendiente de CI.
+- FORJA-ROUT-05 P0: finalizar una sesión con registros. Esperado: confirmación explícita, estado FINISHED persistido, entrada de series bloqueada y resumen con ejercicios registrados, series, repeticiones, volumen externo (kg·reps) y duración.
