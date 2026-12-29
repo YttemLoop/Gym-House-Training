@@ -16,6 +16,7 @@ data class RoutineUiState(
     val isLoadingVersion: Boolean = false,
     val loadedVersion: RoutineVersion? = null,
     val loadedVersionId: String? = null,
+    val savedVersion: RoutineVersion? = null,
     val message: String? = null,
     val error: String? = null
 )
@@ -41,12 +42,13 @@ class RoutineViewModel(
             return
         }
         viewModelScope.launch {
-            mutableUiState.update { it.copy(isSaving = true, message = null, error = null) }
+            mutableUiState.update { it.copy(isSaving = true, savedVersion = null, message = null, error = null) }
             try {
                 val saved = repository.saveVersion(name, draft)
                 mutableUiState.update {
                     it.copy(
                         isSaving = false,
+                        savedVersion = saved,
                         message = "${name.trim()} guardada · versión ${saved.version}",
                         error = null
                     )
