@@ -55,8 +55,9 @@ private val ForjaShape = RoundedCornerShape(
 fun ForjaSessionCard(viewModel: WorkoutSessionViewModel, currentLocation: String) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val session = uiState.session
-    val selectedPosition = uiState.selectedExercisePosition.coerceIn(0, (session?.exercises?.lastIndex ?: 0).coerceAtLeast(0))
-    val selectedExercise = session?.exercises?.getOrNull(selectedPosition)
+    val exercises = session?.exercises.orEmpty().sortedBy { it.exercise.position }
+    val selectedPosition = uiState.selectedExercisePosition.coerceIn(0, (exercises.lastIndex).coerceAtLeast(0))
+    val selectedExercise = exercises.getOrNull(selectedPosition)
     val exercise = selectedExercise?.exercise
     val completedSets = selectedExercise?.sets.orEmpty().sortedBy { it.position }
 
@@ -137,14 +138,14 @@ fun ForjaSessionCard(viewModel: WorkoutSessionViewModel, currentLocation: String
 
             if (session != null) {
                 Text(session.session.name, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
-                if (session.exercises.size > 1) {
+                if (exercises.size > 1) {
                     Text(
                         "EJERCICIOS DE LA RUTINA · ${selectedPosition + 1} DE ${session.exercises.size}",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        session.exercises.forEachIndexed { index, item ->
+                        exercises.forEachIndexed { index, item ->
                             FilterChip(
                                 selected = index == selectedPosition,
                                 onClick = { viewModel.selectExercise(index) },
