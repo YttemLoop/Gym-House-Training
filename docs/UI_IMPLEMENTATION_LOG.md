@@ -182,3 +182,13 @@ Estado: UI inicial y primer constructor de rutinas añadidos; build y pruebas CI
 - Test Compose de recorrido completo añadido; ejecución CI y revisión visual aún pendientes.
 
 - Refinamiento visual adicional: las rutinas guardadas se presentan en tarjetas Temple independientes, con etiqueta de estado, metadatos compactos y acción de carga a ancho completo; el área mantiene separación y jerarquía sin añadir ruido visual.
+
+
+## 29-12-2026 — FORJA conectada a rutinas guardadas
+
+- Tras cargar una rutina persistida, el editor conserva el ID de la versión exacta y un snapshot separado de sus sesiones. El botón «Iniciar … en FORJA» utiliza ese snapshot; los cambios no guardados del editor nunca se atribuyen falsamente a la versión persistida.
+- La acción de inicio aparece junto al selector de sesiones y se desactiva si la sesión guardada no contiene ejercicios.
+- FORJA muestra el nombre de la rutina/sesión, la ubicación y la navegación entre ejercicios mediante controles compactos adaptables.
+- Al cambiar de ejercicio se cargan su nombre y objetivos previstos; carga y repeticiones se precargan si la rutina los define. Los registros se muestran y guardan por ejercicio, no como una lista global.
+- Se mantiene la edición libre cuando la sesión no procede de una rutina.
+- Pendiente: revisión visual en dispositivo (360 dp, escalado de fuente, TalkBack y tema claro/oscuro), pruebas CI y validación de cierre/resumen de sesión.
