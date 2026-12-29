@@ -157,3 +157,15 @@ Este documento es el registro de evidencias reales. El plan de pruebas define qu
 - Implementación añadida después: `RoutineViewModel.loadVersion`, carga de la versión actual desde Room y restauración en el constructor (nombre, modalidad, fidelidad, referencia profesional, sesiones y ejercicios). La acción «Cargar y editar» permite guardar el resultado como nueva versión.
 - Test instrumentado ROUT-22 añadido para crear, cargar, editar y guardar una segunda versión. **Pendiente de CI**; no declarar validado hasta ejecución verde.
 - La APK `latest-dev` no se actualiza con esta iteración mientras la compilación y los tests no finalicen correctamente.
+
+
+## 29-12-2026 — Integración inicial de rutinas con FORJA
+
+- Corregido el fallo RoutineBuilderCard.kt:71 (clearEditor no resuelto) sustituyendo la llamada prematura por el reinicio explícito del estado del editor.
+- El dominio RoutineVersion conserva ahora versionId; el repositorio devuelve el ID inmutable al guardar y cargar. El editor utiliza ese ID y los días del snapshot guardado para iniciar sesiones, evitando asociar cambios locales no guardados a una versión anterior.
+- FORJA puede iniciar una sesión desde una sesión guardada de una rutina. Room guarda la referencia a rutina/versión, ubicación, nombre de sesión y todos los ejercicios ordenados con sus parámetros previstos.
+- FORJA permite seleccionar cada ejercicio de la sesión y registra las series por posición de ejercicio. Se muestran objetivos de series/repeticiones/descanso y se precargan carga y repeticiones previstas cuando existen.
+- Una rutina no puede reemplazar una sesión activa que ya tenga series; la operación es transaccional y preserva los datos existentes. Una sesión vacía puede convertirse en sesión de rutina.
+- Tests añadidos: ForjaSessionCardTest.routineSessionShowsMultipleExercisesAndRecordsSetsAgainstSelectedExercise y WorkoutSessionPersistenceTest.routineSessionKeepsVersionSnapshotAndRoutesSetsToTheSelectedExercise.
+- Ejecución CI para HEAD: pendiente. No se afirma compilación ni tests aprobados hasta que finalicen build, unit tests e instrumented tests.
+- La APK latest-dev permanece en la versión publicada anterior; no contiene esta iteración.
