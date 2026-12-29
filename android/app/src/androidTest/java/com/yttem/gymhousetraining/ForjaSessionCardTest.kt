@@ -171,7 +171,7 @@ class ForjaSessionCardTest {
         }
         composeRule.onNodeWithTag("forja_session_summary").assertIsDisplayed()
         composeRule.onNodeWithText("1 series · 10 repeticiones").assertIsDisplayed()
-        composeRule.onNodeWithText("Volumen externo: 80.0 kg·reps").assertIsDisplayed()
+        composeRule.onNodeWithText(Regex("Volumen externo: 80[,.]0 kg·reps")).assertIsDisplayed()
         composeRule.onNodeWithTag("forja_register_set").assertIsNotEnabled()
     }
 
