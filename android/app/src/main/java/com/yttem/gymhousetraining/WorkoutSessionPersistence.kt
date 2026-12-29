@@ -268,7 +268,7 @@ interface WorkoutSessionRepository {
         locationName: String?
     ): String
     fun observeSession(sessionId: String): kotlinx.coroutines.flow.Flow<WorkoutSessionWithExercises?>
-    suspend fun saveSet(sessionId: String, exercisePosition: Int, exerciseName: String, loadKg: Double, repetitions: Int, setId: String?): WorkoutSetEntity
+    suspend fun saveSet(sessionId: String, exercisePosition: Int = 0, exerciseName: String, loadKg: Double, repetitions: Int, setId: String?): WorkoutSetEntity
     suspend fun deleteSet(setId: String)
     suspend fun setStatus(sessionId: String, status: String)
 }
