@@ -38,10 +38,15 @@ import androidx.compose.ui.unit.dp
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun RoutineBuilderCard(viewModel: RoutineViewModel) {
+fun RoutineBuilderCard(
+    viewModel: RoutineViewModel,
+    workoutSessionViewModel: WorkoutSessionViewModel,
+    currentLocation: String
+) {
     val persistedState by viewModel.uiState.collectAsStateWithLifecycle()
     var routineId by remember { mutableStateOf("routine-${UUID.randomUUID()}") }
     var isEditingSavedRoutine by remember { mutableStateOf(false) }
+    var loadedVersionId by remember { mutableStateOf<String?>(null) }
     var routineName by remember { mutableStateOf("Mi rutina") }
     var mode by remember { mutableStateOf(RoutineMode.PERSONAL) }
     var fidelity by remember { mutableStateOf(RoutineFidelity.FAITHFUL) }
@@ -60,6 +65,7 @@ fun RoutineBuilderCard(viewModel: RoutineViewModel) {
     LaunchedEffect(persistedState.loadedVersion) {
         val loaded = persistedState.loadedVersion ?: return@LaunchedEffect
         routineId = loaded.routineId
+        loadedVersionId = persistedState.loadedVersionId
         routineName = persistedState.routines.firstOrNull { it.id == loaded.routineId }?.name ?: routineName
         mode = loaded.mode
         fidelity = loaded.fidelity
@@ -199,6 +205,35 @@ fun RoutineBuilderCard(viewModel: RoutineViewModel) {
                         clearEditor()
                                     },
                     label = { Text("+ Sesión") }
+                )
+            }
+
+            val savedVersionId = persistedState.routines.firstOrNull { it.id == routineId }?.currentVersionId
+                ?: loadedVersionId
+            if (isEditingSavedRoutine && savedVersionId != null) {
+                val selectedDay = days.getOrNull(selectedDayIndex)
+                OutlinedButton(
+                    onClick = {
+                        selectedDay?.let {
+                            workoutSessionViewModel.startRoutineSession(
+                                routineName = routineName,
+                                routineId = routineId,
+                                versionId = savedVersionId,
+                                day = it,
+                                locationName = currentLocation
+                            )
+                        }
+                    },
+                    enabled = selectedDay?.exercises?.isNotEmpty() == true,
+                    modifier = Modifier.fillMaxWidth().testTag("routine_start_selected_session"),
+                    shape = RoundedCornerShape(12.dp)
+                ) {
+                    Text("Iniciar ${selectedDay?.label ?: "sesión"} en FORJA")
+                }
+                Text(
+                    "Se iniciará con los ejercicios y objetivos guardados en esta versión. Los cambios posteriores en la rutina no modificarán esta sesión.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
             OutlinedTextField(
