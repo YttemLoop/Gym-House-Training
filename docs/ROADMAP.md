@@ -86,9 +86,9 @@ Leyenda: [x] implementado y validado; [~] implementación en curso o pendiente d
 
 ## Próxima iteración prioritaria
 1. Obtener resultado de CI del primer vertical slice FORJA + Temple; corregir cualquier fallo.
-2. Validar Room v2, migración y recuperación de sesiones/series en CI; después enlazar FORJA con rutinas persistidas.
-3. Conectar FORJA a rutinas guardadas y permitir cargar/editar versiones desde UI.
-4. Persistir preferencias, perfil, ubicaciones e inventario.
-5. Completar catálogo de ejercicios y controles de sesión.
+2. Validar Room v2, migración y recuperación de sesiones/series en CI.
+3. [~] Conectar FORJA a rutinas guardadas: inicio desde snapshot versionado, varios ejercicios ordenados y registro de series por ejercicio; CI y pruebas instrumentadas pendientes.
+4. Completar cierre de sesión, resumen real y recuperación de sesión interrumpida.
+5. Persistir preferencias, perfil, ubicaciones e inventario; completar catálogo validado y controles de sesión.
 
 La prioridad es cerrar el ciclo de entrenamiento sin perder datos antes de ampliar pantallas.
