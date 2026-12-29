@@ -20,6 +20,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -144,12 +145,12 @@ fun ForjaSessionCard(viewModel: WorkoutSessionViewModel, currentLocation: String
                     )
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         session.exercises.forEachIndexed { index, item ->
-                            OutlinedButton(
+                            FilterChip(
+                                selected = index == selectedPosition,
                                 onClick = { viewModel.selectExercise(index) },
-                                enabled = index != selectedPosition,
                                 modifier = Modifier.testTag("forja_select_exercise_$index"),
-                                shape = RoundedCornerShape(8.dp)
-                            ) { Text("${index + 1}. ${item.exercise.exerciseNameSnapshot}") }
+                                label = { Text("${index + 1}. ${item.exercise.exerciseNameSnapshot}") }
+                            )
                         }
                     }
                 }
