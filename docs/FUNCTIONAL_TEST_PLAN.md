@@ -178,3 +178,10 @@ La prueba instrumentada cubre los textos y el cambio de ubicación; la revisión
 - TMR-UI-15 P1: introducir manualmente valores 1 y 600 s y ajustar ±15 s. Esperado: se respetan los límites 1–600 s.
 
 Automatización añadida para ROUT-UI-11 (descanso 601 s) y TMR-UI-13 (preset 120 s). Pendiente de ejecución CI; los casos visuales compactos requieren revisión en dispositivo.
+
+## FORJA — sesiones procedentes de rutinas (29-12-2026)
+- FORJA-ROUT-01 P0: cargar una rutina guardada y seleccionar una sesión con varios ejercicios. Esperado: el botón de inicio usa exclusivamente el snapshot de la versión guardada, no los cambios locales aún no guardados.
+- FORJA-ROUT-02 P0: iniciar la sesión. Esperado: se crea/actualiza una sesión local con rutina, versión, ubicación y todos los ejercicios en el orden previsto; cada ejercicio conserva series, rango de repeticiones, carga y descanso planificados.
+- FORJA-ROUT-03 P0: seleccionar el segundo ejercicio y registrar una serie. Esperado: el registro queda asociado al segundo ejercicio; no altera las series del primero.
+- FORJA-ROUT-04 P0: intentar iniciar otra rutina cuando la sesión activa ya tiene series registradas. Esperado: se bloquea el reemplazo y se conservan todos los registros existentes.
+- Automatización añadida: recorrido Compose multi-ejercicio y persistencia Room del snapshot/posición de ejercicio. Pendiente de CI.
