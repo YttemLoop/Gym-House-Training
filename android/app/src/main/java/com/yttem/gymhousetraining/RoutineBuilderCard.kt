@@ -48,6 +48,7 @@ fun RoutineBuilderCard(
     var isEditingSavedRoutine by remember { mutableStateOf(false) }
     var loadedVersionId by remember { mutableStateOf<String?>(null) }
     var savedVersionDays by remember { mutableStateOf<List<RoutineDay>>(emptyList()) }
+    var savedVersionName by remember { mutableStateOf("Mi rutina") }
     var routineName by remember { mutableStateOf("Mi rutina") }
     var mode by remember { mutableStateOf(RoutineMode.PERSONAL) }
     var fidelity by remember { mutableStateOf(RoutineFidelity.FAITHFUL) }
@@ -68,7 +69,8 @@ fun RoutineBuilderCard(
         routineId = loaded.routineId
         loadedVersionId = loaded.versionId ?: persistedState.loadedVersionId
         savedVersionDays = loaded.days
-        routineName = persistedState.routines.firstOrNull { it.id == loaded.routineId }?.name ?: routineName
+        savedVersionName = persistedState.routines.firstOrNull { it.id == loaded.routineId }?.name ?: routineName
+        routineName = savedVersionName
         mode = loaded.mode
         fidelity = loaded.fidelity
         professionalSource = loaded.professionalSource.orEmpty()
@@ -98,6 +100,7 @@ fun RoutineBuilderCard(
         val saved = persistedState.savedVersion ?: return@LaunchedEffect
         loadedVersionId = saved.versionId
         savedVersionDays = saved.days
+        savedVersionName = routineName
         routineId = saved.routineId
         isEditingSavedRoutine = true
     }
@@ -225,7 +228,7 @@ fun RoutineBuilderCard(
                     onClick = {
                         selectedDay?.let {
                             workoutSessionViewModel.startRoutineSession(
-                                routineName = routineName,
+                                routineName = savedVersionName,
                                 routineId = routineId,
                                 versionId = savedVersionId,
                                 day = it,
