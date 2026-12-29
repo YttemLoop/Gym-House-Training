@@ -65,6 +65,21 @@ class WorkoutSessionPersistenceTest {
             assertEquals(0, afterSet?.exercises?.get(0)?.sets?.size ?: -1)
             assertEquals(1, afterSet?.exercises?.get(1)?.sets?.size ?: -1)
             assertEquals(10, afterSet?.exercises?.get(1)?.sets?.single()?.repetitions)
+
+            val replacementFailure = runCatching {
+                repository.startRoutineSession(
+                    routineName = "Otra rutina",
+                    routineId = "routine-other",
+                    versionId = "version-1",
+                    day = day,
+                    locationName = "Gimnasio"
+                )
+            }.exceptionOrNull()
+            assertNotNull(replacementFailure)
+            val preserved = repository.observeSession(sessionId).first()
+            assertEquals("Fuerza · Sesión B", preserved?.session?.name)
+            assertEquals(1, preserved?.exercises?.get(1)?.sets?.size ?: -1)
+            assertEquals(10, preserved?.exercises?.get(1)?.sets?.single()?.repetitions)
         } finally {
             database.close()
         }
