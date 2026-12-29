@@ -47,6 +47,7 @@ fun RoutineBuilderCard(
     var routineId by remember { mutableStateOf("routine-${UUID.randomUUID()}") }
     var isEditingSavedRoutine by remember { mutableStateOf(false) }
     var loadedVersionId by remember { mutableStateOf<String?>(null) }
+    var savedVersionDays by remember { mutableStateOf<List<RoutineDay>>(emptyList()) }
     var routineName by remember { mutableStateOf("Mi rutina") }
     var mode by remember { mutableStateOf(RoutineMode.PERSONAL) }
     var fidelity by remember { mutableStateOf(RoutineFidelity.FAITHFUL) }
@@ -65,7 +66,8 @@ fun RoutineBuilderCard(
     LaunchedEffect(persistedState.loadedVersion) {
         val loaded = persistedState.loadedVersion ?: return@LaunchedEffect
         routineId = loaded.routineId
-        loadedVersionId = persistedState.loadedVersionId
+        loadedVersionId = loaded.versionId ?: persistedState.loadedVersionId
+        savedVersionDays = loaded.days
         routineName = persistedState.routines.firstOrNull { it.id == loaded.routineId }?.name ?: routineName
         mode = loaded.mode
         fidelity = loaded.fidelity
@@ -90,6 +92,14 @@ fun RoutineBuilderCard(
         repsText = "8-12"
         restText = "90"
         entryError = null
+    }
+
+    LaunchedEffect(persistedState.savedVersion) {
+        val saved = persistedState.savedVersion ?: return@LaunchedEffect
+        loadedVersionId = saved.versionId
+        savedVersionDays = saved.days
+        routineId = saved.routineId
+        isEditingSavedRoutine = true
     }
 
     fun editExercise(dayIndex: Int, exercise: RoutineExercise) {
@@ -208,10 +218,9 @@ fun RoutineBuilderCard(
                 )
             }
 
-            val savedVersionId = persistedState.routines.firstOrNull { it.id == routineId }?.currentVersionId
-                ?: loadedVersionId
+            val savedVersionId = loadedVersionId
             if (isEditingSavedRoutine && savedVersionId != null) {
-                val selectedDay = days.getOrNull(selectedDayIndex)
+                val selectedDay = savedVersionDays.getOrNull(selectedDayIndex)
                 OutlinedButton(
                     onClick = {
                         selectedDay?.let {
