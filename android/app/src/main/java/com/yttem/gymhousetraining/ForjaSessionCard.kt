@@ -68,6 +68,11 @@ fun ForjaSessionCard(viewModel: WorkoutSessionViewModel, currentLocation: String
     LaunchedEffect(Unit) { viewModel.startOrResume(currentLocation) }
     LaunchedEffect(exercise?.id, exercise?.exerciseNameSnapshot) {
         exercise?.exerciseNameSnapshot?.let { exerciseName = it }
+        loadText = exercise?.loadValue?.formatLoad() ?: "0"
+        repsText = exercise?.repsMin?.let { minimum ->
+            val maximum = exercise.repsMax ?: minimum
+            ((minimum + maximum) / 2).toString()
+        } ?: "8"
         editingSetId = null
         inputError = null
     }
