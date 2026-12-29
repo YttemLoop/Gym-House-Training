@@ -120,8 +120,14 @@ abstract class WorkoutSessionDao {
     @Query("SELECT * FROM workout_sessions WHERE id = :sessionId LIMIT 1")
     abstract fun observeSession(sessionId: String): kotlinx.coroutines.flow.Flow<WorkoutSessionWithExercises?>
 
-    @Query("SELECT * FROM workout_session_exercises WHERE sessionId = :sessionId ORDER BY position LIMIT 1")
-    abstract suspend fun findFirstExercise(sessionId: String): WorkoutSessionExerciseEntity?
+    @Query("SELECT * FROM workout_session_exercises WHERE sessionId = :sessionId AND position = :position LIMIT 1")
+    abstract suspend fun findExercise(sessionId: String, position: Int): WorkoutSessionExerciseEntity?
+
+    @Query("SELECT EXISTS(SELECT 1 FROM workout_sets WHERE sessionExerciseId IN (SELECT id FROM workout_session_exercises WHERE sessionId = :sessionId))")
+    abstract suspend fun hasAnySets(sessionId: String): Boolean
+
+    @Query("DELETE FROM workout_session_exercises WHERE sessionId = :sessionId")
+    abstract suspend fun deleteExercises(sessionId: String)
 
     @Query("SELECT COUNT(*) FROM workout_sets WHERE sessionExerciseId = :exerciseId")
     abstract suspend fun countSets(exerciseId: String): Int
@@ -134,6 +140,9 @@ abstract class WorkoutSessionDao {
 
     @Insert(onConflict = OnConflictStrategy.ABORT)
     abstract suspend fun insertExercise(exercise: WorkoutSessionExerciseEntity)
+
+    @Insert(onConflict = OnConflictStrategy.ABORT)
+    abstract suspend fun insertExercises(exercises: List<WorkoutSessionExerciseEntity>)
 
     @Insert(onConflict = OnConflictStrategy.ABORT)
     abstract suspend fun insertSet(set: WorkoutSetEntity)
@@ -162,6 +171,30 @@ abstract class WorkoutSessionDao {
     }
 
     @Transaction
+    open suspend fun startRoutineSession(
+        candidate: WorkoutSessionEntity,
+        exercises: List<WorkoutSessionExerciseEntity>
+    ): WorkoutSessionEntity {
+        require(exercises.isNotEmpty()) { "La sesión necesita al menos un ejercicio." }
+        val existing = findActiveSession()
+        val session = if (existing == null) {
+            insertSession(candidate)
+            candidate
+        } else {
+            require(!hasAnySets(existing.id)) {
+                "Hay series registradas en la sesión actual. Termínala antes de iniciar otra rutina."
+            }
+            deleteExercises(existing.id)
+            candidate.copy(
+                id = existing.id,
+                startedAtEpochMillis = existing.startedAtEpochMillis
+            ).also { updateSession(it) }
+        }
+        insertExercises(exercises.map { it.copy(sessionId = session.id) })
+        return session
+    }
+
+    @Transaction
     open suspend fun saveSet(
         sessionId: String,
         exerciseName: String,
@@ -169,6 +202,7 @@ abstract class WorkoutSessionDao {
         reps: Int,
         setId: String?,
         now: Long,
+        exercisePosition: Int,
         newExerciseId: String,
         newSetId: String
     ): WorkoutSetEntity {
@@ -177,10 +211,10 @@ abstract class WorkoutSessionDao {
         require(reps in 1..999)
         val session = findActiveSession() ?: error("No hay una sesión activa.")
         require(session.id == sessionId) { "La sesión ya no está activa." }
-        val exercise = findFirstExercise(sessionId) ?: WorkoutSessionExerciseEntity(
+        val exercise = findExercise(sessionId, exercisePosition) ?: WorkoutSessionExerciseEntity(
             id = newExerciseId,
             sessionId = sessionId,
-            position = 0,
+            position = exercisePosition,
             sourceRoutineExerciseId = null,
             exerciseId = null,
             exerciseNameSnapshot = exerciseName.trim(),
@@ -226,8 +260,15 @@ abstract class WorkoutSessionDao {
 
 interface WorkoutSessionRepository {
     suspend fun getOrCreateActiveSession(locationName: String?): String
+    suspend fun startRoutineSession(
+        routineName: String,
+        routineId: String,
+        versionId: String,
+        day: RoutineDay,
+        locationName: String?
+    ): String
     fun observeSession(sessionId: String): kotlinx.coroutines.flow.Flow<WorkoutSessionWithExercises?>
-    suspend fun saveSet(sessionId: String, exerciseName: String, loadKg: Double, repetitions: Int, setId: String?): WorkoutSetEntity
+    suspend fun saveSet(sessionId: String, exercisePosition: Int, exerciseName: String, loadKg: Double, repetitions: Int, setId: String?): WorkoutSetEntity
     suspend fun deleteSet(setId: String)
     suspend fun setStatus(sessionId: String, status: String)
 }
@@ -258,10 +299,56 @@ class RoomWorkoutSessionRepository(
         ).id
     }
 
+    override suspend fun startRoutineSession(
+        routineName: String,
+        routineId: String,
+        versionId: String,
+        day: RoutineDay,
+        locationName: String?
+    ): String {
+        require(routineName.isNotBlank())
+        require(day.exercises.isNotEmpty()) { "Añade ejercicios a esta sesión antes de iniciarla." }
+        val timestamp = now()
+        val sessionId = newId()
+        val session = WorkoutSessionEntity(
+            id = sessionId,
+            name = "$routineName · ${day.label}",
+            status = "IN_PROGRESS",
+            locationName = locationName,
+            sourceRoutineId = routineId,
+            sourceRoutineVersionId = versionId,
+            startedAtEpochMillis = timestamp,
+            updatedAtEpochMillis = timestamp,
+            finishedAtEpochMillis = null,
+            restTimerStatus = "IDLE",
+            restTimerDurationSeconds = null,
+            restTimerRemainingSeconds = null,
+            restTimerDeadlineEpochMillis = null
+        )
+        val exercises = day.exercises.mapIndexed { index, exercise ->
+            WorkoutSessionExerciseEntity(
+                id = newId(),
+                sessionId = sessionId,
+                position = index,
+                sourceRoutineExerciseId = exercise.id,
+                exerciseId = exercise.exerciseId,
+                exerciseNameSnapshot = exercise.exerciseId.replace("-", " "),
+                plannedSets = exercise.sets,
+                repsMin = exercise.repsMin,
+                repsMax = exercise.repsMax,
+                loadValue = exercise.loadValue,
+                loadUnit = exercise.loadUnit ?: "kg",
+                restSeconds = exercise.restSeconds
+            )
+        }
+        return dao.startRoutineSession(session, exercises).id
+    }
+
     override fun observeSession(sessionId: String) = dao.observeSession(sessionId)
 
     override suspend fun saveSet(
         sessionId: String,
+        exercisePosition: Int,
         exerciseName: String,
         loadKg: Double,
         repetitions: Int,
@@ -273,6 +360,7 @@ class RoomWorkoutSessionRepository(
         reps = repetitions,
         setId = setId,
         now = now(),
+        exercisePosition = exercisePosition,
         newExerciseId = newId(),
         newSetId = newId()
     )
@@ -296,6 +384,7 @@ data class WorkoutSessionUiState(
     val isSavingSet: Boolean = false,
     val lastSavedSetId: String? = null,
     val saveRevision: Long = 0L,
+    val selectedExercisePosition: Int = 0,
     val error: String? = null
 )
 
@@ -329,13 +418,47 @@ class WorkoutSessionViewModel(
         }
     }
 
+    fun selectExercise(position: Int) {
+        val count = mutableUiState.value.session?.exercises?.size ?: return
+        if (position in 0 until count) {
+            mutableUiState.update { it.copy(selectedExercisePosition = position, error = null) }
+        }
+    }
+
+    fun startRoutineSession(
+        routineName: String,
+        routineId: String,
+        versionId: String,
+        day: RoutineDay,
+        locationName: String?
+    ) {
+        viewModelScope.launch {
+            try {
+                val id = repository.startRoutineSession(routineName, routineId, versionId, day, locationName)
+                activeSessionId = id
+                mutableUiState.update { it.copy(selectedExercisePosition = 0, error = null) }
+                if (!observingSession) {
+                    observingSession = true
+                    repository.observeSession(id).collect { session ->
+                        mutableUiState.update { it.copy(session = session, isLoading = false) }
+                    }
+                }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                mutableUiState.update { it.copy(error = error.message ?: "No se pudo iniciar la rutina.") }
+            }
+        }
+    }
+
     fun saveSet(exerciseName: String, loadKg: Double, repetitions: Int, setId: String? = null) {
         val sessionId = activeSessionId ?: return
         if (mutableUiState.value.isSavingSet) return
         mutableUiState.update { it.copy(isSavingSet = true, error = null) }
         viewModelScope.launch {
             try {
-                val saved = repository.saveSet(sessionId, exerciseName, loadKg, repetitions, setId)
+                val position = mutableUiState.value.selectedExercisePosition
+                val saved = repository.saveSet(sessionId, position, exerciseName, loadKg, repetitions, setId)
                 mutableUiState.update { it.copy(isSavingSet = false, lastSavedSetId = saved.id, saveRevision = it.saveRevision + 1, error = null) }
             } catch (cancelled: CancellationException) {
                 mutableUiState.update { it.copy(isSavingSet = false) }
