@@ -192,3 +192,4 @@ Estado: UI inicial y primer constructor de rutinas añadidos; build y pruebas CI
 - Al cambiar de ejercicio se cargan su nombre y objetivos previstos; carga y repeticiones se precargan si la rutina los define. Los registros se muestran y guardan por ejercicio, no como una lista global.
 - Se mantiene la edición libre cuando la sesión no procede de una rutina.
 - Pendiente: revisión visual en dispositivo (360 dp, escalado de fuente, TalkBack y tema claro/oscuro), pruebas CI y validación de cierre/resumen de sesión.
+- Cierre de sesión: acción con confirmación explícita; al finalizar se muestra un resumen persistido con ejercicios registrados, series, repeticiones, volumen de carga externa y duración. La pantalla distingue el volumen externo y no lo presenta como volumen total corporal.
