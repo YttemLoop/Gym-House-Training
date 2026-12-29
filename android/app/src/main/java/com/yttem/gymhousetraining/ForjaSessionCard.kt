@@ -3,6 +3,8 @@ package com.yttem.gymhousetraining
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -47,12 +49,15 @@ private val ForjaShape = RoundedCornerShape(
     bottomStart = 20.dp
 )
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ForjaSessionCard(viewModel: WorkoutSessionViewModel, currentLocation: String) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val session = uiState.session
-    val exercise = session?.exercises?.firstOrNull()?.exercise
-    val completedSets = session?.exercises?.firstOrNull()?.sets.orEmpty().sortedBy { it.position }
+    val selectedPosition = uiState.selectedExercisePosition.coerceIn(0, (session?.exercises?.lastIndex ?: 0).coerceAtLeast(0))
+    val selectedExercise = session?.exercises?.getOrNull(selectedPosition)
+    val exercise = selectedExercise?.exercise
+    val completedSets = selectedExercise?.sets.orEmpty().sortedBy { it.position }
 
     var exerciseName by remember { mutableStateOf("") }
     var loadText by remember { mutableStateOf("0") }
@@ -61,8 +66,10 @@ fun ForjaSessionCard(viewModel: WorkoutSessionViewModel, currentLocation: String
     var editingSetId by remember { mutableStateOf<String?>(null) }
 
     LaunchedEffect(Unit) { viewModel.startOrResume(currentLocation) }
-    LaunchedEffect(exercise?.exerciseNameSnapshot) {
+    LaunchedEffect(exercise?.id, exercise?.exerciseNameSnapshot) {
         exercise?.exerciseNameSnapshot?.let { exerciseName = it }
+        editingSetId = null
+        inputError = null
     }
     LaunchedEffect(uiState.saveRevision) {
         if (uiState.lastSavedSetId != null && uiState.lastSavedSetId == editingSetId) {
@@ -122,6 +129,27 @@ fun ForjaSessionCard(viewModel: WorkoutSessionViewModel, currentLocation: String
                 Text("LOCAL · PRIVADO", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
 
+            if (session != null) {
+                Text(session.session.name, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                if (session.exercises.size > 1) {
+                    Text(
+                        "EJERCICIOS DE LA RUTINA · ${selectedPosition + 1} DE ${session.exercises.size}",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        session.exercises.forEachIndexed { index, item ->
+                            OutlinedButton(
+                                onClick = { viewModel.selectExercise(index) },
+                                enabled = index != selectedPosition,
+                                modifier = Modifier.testTag("forja_select_exercise_$index"),
+                                shape = RoundedCornerShape(8.dp)
+                            ) { Text("${index + 1}. ${item.exercise.exerciseNameSnapshot}") }
+                        }
+                    }
+                }
+            }
+
             if (uiState.isLoading) {
                 Text("Recuperando tu sesión…", color = MaterialTheme.colorScheme.onSurfaceVariant)
             } else if (session == null) {
@@ -139,6 +167,22 @@ fun ForjaSessionCard(viewModel: WorkoutSessionViewModel, currentLocation: String
                         modifier = Modifier.fillMaxWidth().testTag("forja_exercise_name"),
                         shape = RoundedCornerShape(12.dp)
                     )
+                    if (exercise != null && (exercise.plannedSets != null || exercise.repsMin != null || exercise.restSeconds != null)) {
+                        Text(
+                            buildString {
+                                append("PLAN")
+                                exercise.plannedSets?.let { append(" · $it series") }
+                                if (exercise.repsMin != null) {
+                                    append(" · ${exercise.repsMin}")
+                                    if (exercise.repsMax != null && exercise.repsMax != exercise.repsMin) append("–${exercise.repsMax}")
+                                    append(" reps")
+                                }
+                                exercise.restSeconds?.let { append(" · descanso $it s") }
+                            },
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
                 }
 
                 Card(
