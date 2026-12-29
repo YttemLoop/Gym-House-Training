@@ -15,7 +15,8 @@ data class RoutineVersion(
     val fidelity: RoutineFidelity = RoutineFidelity.FAITHFUL,
     val professionalSource: String? = null,
     val sourceDate: String? = null,
-    val days: List<RoutineDay>
+    val days: List<RoutineDay>,
+    val versionId: String? = null
 ) {
     init {
         require(routineId.isNotBlank())
