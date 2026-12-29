@@ -18,6 +18,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.util.UUID
@@ -344,7 +345,15 @@ class RoomWorkoutSessionRepository(
         return dao.startRoutineSession(session, exercises).id
     }
 
-    override fun observeSession(sessionId: String) = dao.observeSession(sessionId)
+    override fun observeSession(sessionId: String) = dao.observeSession(sessionId).map { aggregate ->
+        aggregate?.copy(
+            exercises = aggregate.exercises
+                .sortedBy { it.exercise.position }
+                .map { exercise ->
+                    exercise.copy(sets = exercise.sets.sortedBy { it.position })
+                }
+        )
+    }
 
     override suspend fun saveSet(
         sessionId: String,
