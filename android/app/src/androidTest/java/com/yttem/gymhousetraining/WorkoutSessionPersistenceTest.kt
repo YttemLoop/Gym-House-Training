@@ -16,6 +16,61 @@ import org.junit.runner.RunWith
 @RunWith(AndroidJUnit4::class)
 class WorkoutSessionPersistenceTest {
     @Test
+    fun routineSessionKeepsVersionSnapshotAndRoutesSetsToTheSelectedExercise() = runBlocking {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val database = Room.inMemoryDatabaseBuilder(
+            context,
+            GymHouseDatabase::class.java
+        ).allowMainThreadQueries().build()
+        var nextId = 0
+        val repository = RoomWorkoutSessionRepository(
+            database.workoutSessionDao(),
+            now = { 30_000L },
+            newId = { "routine-session-${++nextId}" }
+        )
+        try {
+            val day = RoutineDay(
+                id = "day-b",
+                label = "Sesión B",
+                exercises = listOf(
+                    RoutineExercise("row-1", "jalon-al-pecho", sets = 3, repsMin = 8, repsMax = 12),
+                    RoutineExercise("row-2", "press-inclinado", sets = 2, repsMin = 10, repsMax = 10)
+                )
+            )
+            val sessionId = repository.startRoutineSession(
+                routineName = "Fuerza",
+                routineId = "routine-source",
+                versionId = "version-7",
+                day = day,
+                locationName = "Gimnasio"
+            )
+            val firstSnapshot = repository.observeSession(sessionId).first()
+            assertNotNull(firstSnapshot)
+            assertEquals("routine-source", firstSnapshot?.session?.sourceRoutineId)
+            assertEquals("version-7", firstSnapshot?.session?.sourceRoutineVersionId)
+            assertEquals("Fuerza · Sesión B", firstSnapshot?.session?.name)
+            assertEquals(2, firstSnapshot?.exercises?.size)
+            assertEquals(3, firstSnapshot?.exercises?.get(0)?.exercise?.plannedSets)
+            assertEquals(2, firstSnapshot?.exercises?.get(1)?.exercise?.plannedSets)
+
+            repository.saveSet(
+                sessionId = sessionId,
+                exercisePosition = 1,
+                exerciseName = "press inclinado",
+                loadKg = 10.0,
+                repetitions = 10,
+                setId = null
+            )
+            val afterSet = repository.observeSession(sessionId).first()
+            assertEquals(0, afterSet?.exercises?.get(0)?.sets?.size ?: -1)
+            assertEquals(1, afterSet?.exercises?.get(1)?.sets?.size ?: -1)
+            assertEquals(10, afterSet?.exercises?.get(1)?.sets?.single()?.repetitions)
+        } finally {
+            database.close()
+        }
+    }
+
+    @Test
     fun sessionAndSetSurviveDatabaseReopenAndEditingKeepsIdentity() = runBlocking {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val databaseName = "workout-session-${UUID.randomUUID()}.db"
