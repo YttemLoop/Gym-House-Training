@@ -319,7 +319,7 @@ private fun TrainingScreen(location: String, routineViewModel: RoutineViewModel,
         Text("Entrena con intención. Ajusta cada serie a cómo te encuentras hoy.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         ForjaSessionCard(workoutSessionViewModel, location)
         RestTimerCard()
-        RoutineBuilderCard(routineViewModel)
+        RoutineBuilderCard(routineViewModel, workoutSessionViewModel, location)
     }
 }
 
