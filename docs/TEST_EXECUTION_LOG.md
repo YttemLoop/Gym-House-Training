@@ -169,3 +169,4 @@ Este documento es el registro de evidencias reales. El plan de pruebas define qu
 - Tests añadidos: ForjaSessionCardTest.routineSessionShowsMultipleExercisesAndRecordsSetsAgainstSelectedExercise y WorkoutSessionPersistenceTest.routineSessionKeepsVersionSnapshotAndRoutesSetsToTheSelectedExercise.
 - Ejecución CI para HEAD: pendiente. No se afirma compilación ni tests aprobados hasta que finalicen build, unit tests e instrumented tests.
 - La APK latest-dev permanece en la versión publicada anterior; no contiene esta iteración.
+- Añadido cierre de sesión con confirmación y resumen calculado desde los registros reales (ejercicios con registros, series, repeticiones, volumen externo y duración); se aclara que el volumen no estima carga corporal. El test Compose amplía el recorrido multi-ejercicio y comprueba el resumen y el bloqueo de nuevas series. CI pendiente.
