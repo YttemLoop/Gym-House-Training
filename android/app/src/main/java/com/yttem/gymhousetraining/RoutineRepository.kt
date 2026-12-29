@@ -107,7 +107,7 @@ class RoomRoutineRepository(
         )
 
         val savedVersion = dao.saveVersion(routine, version, dayRows, exerciseRows)
-        return draft.copy(version = savedVersion)
+        return draft.copy(version = savedVersion, versionId = versionId)
     }
 
     override suspend fun loadVersion(versionId: String): RoutineVersion? {
@@ -141,7 +141,8 @@ class RoomRoutineRepository(
             fidelity = RoutineFidelity.valueOf(version.fidelity),
             professionalSource = version.professionalSource,
             sourceDate = version.sourceDate,
-            days = days
+            days = days,
+            versionId = version.versionId
         )
     }
 }
