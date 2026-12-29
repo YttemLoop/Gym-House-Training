@@ -68,7 +68,12 @@ fun RoutineBuilderCard(viewModel: RoutineViewModel) {
         days.addAll(loaded.days)
         selectedDayIndex = 0
         isEditingSavedRoutine = true
-        clearEditor()
+        editingExerciseId = null
+        exerciseName = ""
+        setsText = "3"
+        repsText = "8-12"
+        restText = "90"
+        entryError = null
         viewModel.clearLoadedVersion()
     }
 
