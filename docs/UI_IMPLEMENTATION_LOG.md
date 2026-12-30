@@ -238,3 +238,6 @@ Estado: UI inicial y primer constructor de rutinas añadidos; build y pruebas CI
 - Próximo trabajo visual: adaptar las imágenes de ejercicios a fichas reales del catálogo, sustituir el hero ilustrativo por el recurso de inicio adecuado si su licencia/uso y dimensiones son correctos, y desarrollar la pantalla de descanso con barra de enfriamiento sin anillo circular.
 - Revisar navegación inferior, estados vacíos, tipografía con escalado Android, contraste y zonas táctiles en emulador.
 - La implementación de esta iteración queda pendiente de build, pruebas unitarias e instrumentadas y revisión visual en dispositivo. No declarar validación hasta obtener resultados CI.
+
+- Navegación inferior: se unifica el fondo con la superficie Temple y el destino seleccionado usa el tono de acción paja; cabecera renombrada a GYM HOUSE TRAINING / FORJA.
+- Sesión: cuando el ejercicio tiene series planificadas, se muestra una barra horizontal con el progreso real de series registradas; no se inventa una meta cuando la rutina no la define.
