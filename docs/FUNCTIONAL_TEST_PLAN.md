@@ -212,3 +212,12 @@ Automatización añadida para ROUT-UI-11 (descanso 601 s) y TMR-UI-13 (preset 12
 - VIS-06 P1: abrir Progreso tras finalizar una sesión. Pendiente de integración del historial real; no validar métricas hasta conectar consultas persistidas.
 - VIS-07 P1: revisar en pantalla 360 dp, escala de fuente 1.3× y modo claro/oscuro. Esperado: sin recortes, solapamientos ni scroll horizontal.
 - VIS-02 y VIS-05 tienen tests Compose añadidos; toda la suite sigue pendiente de CI y revisión física.
+
+
+## Biblioteca FORJA ampliada — 2026-12-30
+- LIB-05: abrir la biblioteca y verificar el catálogo inicial de 35 movimientos. Esperado: contador y resultados coinciden.
+- LIB-06: localizar Elevación lateral con mancuernas y Press Pallof. Esperado: ambos aparecen en la biblioteca y se pueden seleccionar desde el constructor.
+- LIB-07: buscar por nombre, músculo o equipamiento tras ampliar el catálogo. Esperado: coincidencias sin resultados duplicados ni pérdida del borrador.
+- LIB-08: revisar los filtros de patrón. Esperado: todos los ejercicios quedan clasificados en una de las categorías disponibles; no hay categorías sin resultados por error de etiqueta.
+- Test Compose automatizado añadido para el contador y dos ejercicios nuevos; pendiente de ejecución CI.
+- Pendiente de validación manual: correspondencia entre material y variantes, legibilidad de descripciones, TalkBack y escalado de fuente.
