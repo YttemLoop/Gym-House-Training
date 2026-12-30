@@ -98,12 +98,21 @@ La prioridad es cerrar el ciclo de entrenamiento sin perder datos antes de ampli
 
 - [x] Reorganizar Entrenar en Sesión y Rutinas, con biblioteca integrada en el constructor.
 - [x] Añadir ilustración motivacional vectorial offline y hero de Inicio.
-- [x] Catálogo semilla de 12 ejercicios con búsqueda/filtros y enlace al constructor.
+- [x] Catálogo semilla ampliado a 35 ejercicios con búsqueda, filtros combinables de patrón/equipamiento y enlace al constructor (CI build/unit success; instrumentadas pendientes).
 - [ ] Integrar biblioteca con entidades persistidas, variantes y medios de técnica validados.
-- [ ] Incorporar catálogo ampliado y propuestas de rutinas predefinidas, con revisión de metodología.
+- [~] Catálogo ampliado a 35 ejercicios y tres plantillas editables; pendiente enriquecer técnica por pasos, variantes/equivalencias y revisión metodológica.
 - [ ] Validar accesibilidad, tamaños de pantalla y contraste; ejecutar CI corregida.
 
 - [x] Añadir tres plantillas semilla editables de rutina (2 días full body, 4 días torso/pierna y 3 sesiones breves).
 - [ ] Diseñar el generador adaptativo con metodología versionada, explicaciones y validación de seguridad; las plantillas no equivalen a un plan personalizado.
 
 - [x] Añadir selector de ejercicios dentro del constructor para no perder borradores al explorar la biblioteca.
+
+
+## Calidad de entrega — 2026-12-30
+
+- [x] Convención de nombre de APK con versión de producto y número de build incorporada al workflow. El enlace estable `latest-dev` se conserva.
+- [~] Validar la nueva convención en la siguiente ejecución CI y confirmar que el asset de release se descarga con el nombre esperado.
+- [~] Catálogo de 35 movimientos y filtro por equipamiento implementados; el build/unit test del run #209 terminó correctamente. Instrumented tests pendientes de resultado.
+- [ ] Completar el ciclo de entrenamiento: varios ejercicios en una sesión, cierre/resumen, temporizador persistente y recuperación robusta.
+- [ ] Persistir preferencias, perfil, ubicaciones e inventario para que los filtros de material se basen en el equipo real de cada ubicación.
