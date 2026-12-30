@@ -170,11 +170,15 @@ class MainActivityTest {
     }
 
     @Test
-    fun exerciseLibraryTabIsAvailableForBrowsing() {
+    fun routineDraftSurvivesSwitchingBetweenForjaSections() {
         openTraining()
-        composeRule.onNodeWithTag("forja_section_library").performClick()
-        composeRule.onNodeWithText("Encuentra tu movimiento").assertIsDisplayed()
-        composeRule.onNodeWithText("12 ejercicios").assertExists()
+        composeRule.onNodeWithTag("forja_section_routines").performClick()
+        val routineName = composeRule.onNodeWithTag("routine_name")
+        routineName.performScrollTo().performTextClearance()
+        routineName.performTextInput("Borrador persistente")
+        composeRule.onNodeWithTag("forja_section_session").performClick()
+        composeRule.onNodeWithTag("forja_section_routines").performClick()
+        composeRule.onNodeWithTag("routine_name").assertTextContains("Borrador persistente")
     }
 
     @Test
