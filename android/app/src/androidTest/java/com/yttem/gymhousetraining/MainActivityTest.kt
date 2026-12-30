@@ -57,6 +57,17 @@ class MainActivityTest {
     }
 
     @Test
+    fun progressScreenShowsHonestEmptyStateBeforeAnyCompletedWorkout() {
+        composeRule.onNodeWithTag("onboarding_continue").performClick()
+        composeRule.onNodeWithTag("tab_progress").performClick()
+        composeRule.onNodeWithText("Tu progreso, a tu ritmo").assertIsDisplayed()
+        composeRule.onNodeWithText("Todavía no hay sesiones finalizadas").assertIsDisplayed()
+        composeRule.onNodeWithText("SESIONES").assertIsDisplayed()
+        composeRule.onNodeWithText("VOLUMEN").assertIsDisplayed()
+        composeRule.onNodeWithText("MARCAS").assertIsDisplayed()
+    }
+
+    @Test
     fun userCanSelectAnotherTrainingLocationOnHome() {
         composeRule.onNodeWithTag("onboarding_continue").performClick()
         composeRule.onNodeWithText("Urbanización").performClick()
