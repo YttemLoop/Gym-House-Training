@@ -255,56 +255,42 @@ private fun HomeScreen(
     minutes: String,
     onStart: () -> Unit
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
         ForjaHeroCard(
-            eyebrow = "GYM HOUSE TRAINING · TEMPLE",
-            title = "Hazte más fuerte. A tu manera.",
-            subtitle = "Tu plan se adapta a tu tiempo, tu material y cómo te encuentras.",
-            actionLabel = "ABRIR FORJA",
+            eyebrow = "GYM HOUSE TRAINING · FORJA",
+            title = "La fuerza se construye.",
+            subtitle = "Tu entrenamiento se adapta a tu tiempo, tu material y tu ritmo.",
+            actionLabel = "EMPEZAR ENTRENAMIENTO",
             onAction = onStart
         )
-        Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
-            Text("TU ESPACIO DE ENTRENAMIENTO", style = MaterialTheme.typography.labelMedium, color = TempleTokens.action)
-            Text("¿Qué te viene bien hoy?", style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold)
-            Text("No necesitas hacerlo perfecto. Solo encontrar el siguiente paso que encaje contigo.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
         Card(
-            shape = RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp, bottomEnd = 4.dp, bottomStart = 18.dp),
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.28f))
+            shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp, bottomEnd = 4.dp, bottomStart = 20.dp),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.32f))
         ) {
-            Column(Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("TU OBJETIVO", style = MaterialTheme.typography.labelMedium, color = TempleTokens.action)
+            Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text("TU PUNTO DE PARTIDA", style = MaterialTheme.typography.labelMedium, color = TempleTokens.action)
                 Text(goal, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-                Text("$experience · $days · $minutes", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Text("Ajustaremos cada sesión al tiempo y a cómo te encuentres hoy.", style = MaterialTheme.typography.bodyMedium)
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Surface(color = MaterialTheme.colorScheme.surfaceVariant, shape = RoundedCornerShape(999.dp)) {
+                        Text(experience, modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp), style = MaterialTheme.typography.labelSmall)
+                    }
+                    Surface(color = MaterialTheme.colorScheme.surfaceVariant, shape = RoundedCornerShape(999.dp)) {
+                        Text("$days · $minutes", modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp), style = MaterialTheme.typography.labelSmall)
+                    }
+                }
+                Text("Puedes cambiar estos datos cuando quieras. No son límites: son el punto de partida del plan.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text("¿Dónde vas a entrenar?", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+            Text("DÓNDE ENTRENAS", style = MaterialTheme.typography.labelMedium, color = TempleTokens.action)
+            Text("Elige tu espacio", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 listOf("Casa", "Urbanización", "Vacaciones").forEach { place ->
                     FilterChip(selected = location == place, onClick = { onLocationChange(place) }, label = { Text(place) })
                 }
             }
-            Text("La propuesta tendrá en cuenta el equipamiento disponible en ${location.lowercase()}.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
-        Card(
-            shape = RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp, bottomEnd = 4.dp, bottomStart = 18.dp),
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.28f))
-        ) {
-            Column(Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("TU SIGUIENTE PASO", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
-                Text("Entrena, descansa o prepara tu rutina", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-                Text("Puedes empezar una sesión libre, elegir una rutina guardada o construir una nueva.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Button(
-                    onClick = onStart,
-                    colors = ButtonDefaults.buttonColors(containerColor = TempleTokens.action, contentColor = TempleTokens.onAction),
-                    shape = RoundedCornerShape(12.dp),
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 58.dp).testTag("home_start_training")
-                ) { Text("ENTRAR EN FORJA", fontWeight = FontWeight.Bold) }
-            }
+            Text("La ubicación seleccionada sirve como contexto. El filtro por inventario real llegará con la persistencia de equipamiento.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }
