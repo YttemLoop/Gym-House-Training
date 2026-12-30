@@ -2,6 +2,7 @@ package com.yttem.gymhousetraining
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertExists
+import androidx.compose.ui.test.assertDoesNotExist
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
@@ -213,6 +214,17 @@ class MainActivityTest {
         composeRule.onNodeWithText("35 ejercicios").assertExists()
         composeRule.onNodeWithText("Elevación lateral con mancuernas").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("Press Pallof").performScrollTo().assertIsDisplayed()
+    }
+
+
+    @Test
+    fun exerciseLibraryCanFilterByEquipment() {
+        openTraining()
+        composeRule.onNodeWithTag("forja_section_routines").performClick()
+        composeRule.onNodeWithTag("routine_open_exercise_library").performScrollTo().performClick()
+        composeRule.onNodeWithText("Máquina").performScrollTo().performClick()
+        composeRule.onNodeWithText("Extensión de rodilla en máquina").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Sentadilla goblet").assertDoesNotExist()
     }
 
 }
