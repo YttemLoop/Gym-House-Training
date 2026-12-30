@@ -41,7 +41,8 @@ import androidx.compose.ui.unit.dp
 fun RoutineBuilderCard(
     viewModel: RoutineViewModel,
     workoutSessionViewModel: WorkoutSessionViewModel,
-    currentLocation: String
+    currentLocation: String,
+    initialExerciseName: String? = null
 ) {
     val persistedState by viewModel.uiState.collectAsStateWithLifecycle()
     var routineId by remember { mutableStateOf("routine-${UUID.randomUUID()}") }
@@ -62,6 +63,14 @@ fun RoutineBuilderCard(
     var entryError by remember { mutableStateOf<String?>(null) }
     val days = remember {
         mutableStateListOf(RoutineDay(id = "day-1", label = "Sesión A", exercises = emptyList()))
+    }
+
+    LaunchedEffect(initialExerciseName) {
+        if (!initialExerciseName.isNullOrBlank()) {
+            mode = RoutineMode.PERSONAL
+            exerciseName = initialExerciseName
+            entryError = null
+        }
     }
 
     LaunchedEffect(persistedState.loadedVersion) {
