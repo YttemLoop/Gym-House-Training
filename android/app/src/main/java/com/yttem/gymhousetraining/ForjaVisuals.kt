@@ -93,7 +93,7 @@ private val StarterExerciseCatalog = listOf(
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun ExerciseLibraryCard(onAddExercise: (String) -> Unit) {
+fun ExerciseLibraryCard(onAddExercise: (ExerciseCatalogEntry) -> Unit) {
     var query by remember { mutableStateOf("") }
     var selectedPattern by remember { mutableStateOf("Todos") }
     val patterns = listOf("Todos", "Pierna", "Bisagra", "Empuje", "Tracción", "Cadera", "Core", "Brazos")
@@ -135,7 +135,7 @@ fun ExerciseLibraryCard(onAddExercise: (String) -> Unit) {
                     Text("${exercise.pattern} · ${exercise.equipment}", style = MaterialTheme.typography.labelSmall, color = TempleTokens.action)
                     Text(exercise.muscles, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Text(exercise.description, style = MaterialTheme.typography.bodySmall)
-                    OutlinedButton(onClick = { onAddExercise(exercise.name) }, modifier = Modifier.fillMaxWidth()) {
+                    OutlinedButton(onClick = { onAddExercise(exercise) }, modifier = Modifier.fillMaxWidth()) {
                         Text("Añadir a mi rutina")
                     }
                 }
