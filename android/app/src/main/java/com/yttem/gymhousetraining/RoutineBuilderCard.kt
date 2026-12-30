@@ -91,7 +91,13 @@ fun RoutineBuilderCard(
         days.clear()
         days.addAll(template.days)
         selectedDayIndex = 0
-        clearEditor()
+        editingExerciseId = null
+        exerciseName = ""
+        selectedCatalogExerciseId = null
+        setsText = "3"
+        repsText = "8-12"
+        restText = "90"
+        entryError = null
     }
 
     LaunchedEffect(persistedState.loadedVersion) {
@@ -121,6 +127,7 @@ fun RoutineBuilderCard(
     fun clearEditor() {
         editingExerciseId = null
         exerciseName = ""
+        selectedCatalogExerciseId = null
         setsText = "3"
         repsText = "8-12"
         restText = "90"
