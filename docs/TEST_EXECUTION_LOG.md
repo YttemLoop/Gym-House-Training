@@ -195,3 +195,13 @@ Este documento es el registro de evidencias reales. El plan de pruebas define qu
 - La ejecución #177 (run 52647124378) y la ejecución #185 (run 52647445284) aparecen pendientes en GitHub Actions; al último chequeo no devuelven jobs. No hay evidencia de que el código más reciente haya sido compilado ni probado por CI.
 - Se añadieron y actualizaron pruebas para: selector de biblioteca en diálogo, carga/guardado de plantillas y conservación del borrador al alternar Sesión/Rutinas.
 - La PR #1 continúa abierta y GitHub devuelve `mergeable=false`; no se ha fusionado.
+
+## Iteración visual FORJA — 2026-12-30
+
+- Inicio: simplificación de jerarquía, hero FORJA y contexto personal sin CTA duplicadas.
+- Sesión: controles horizontales de carga/repeticiones y progreso real de series planificadas.
+- Navegación: cabecera FORJA y selección con color de acción Temple.
+- Progreso: pantalla vacía con métricas «—» hasta disponer de sesiones finalizadas; no se generan datos ficticios.
+- Tests Compose añadidos/actualizados para Inicio y estado vacío de Progreso.
+- Build y tests de esta revisión: pendientes. GitHub Actions run 52733301890 aparecía pending y sin jobs en el último chequeo; no se ha podido confirmar compilación.
+- No se ha generado APK nueva ni se ha actualizado `latest-dev`. La APK publicada sigue siendo anterior a los cambios FORJA descritos.
