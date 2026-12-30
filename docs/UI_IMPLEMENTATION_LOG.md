@@ -207,3 +207,34 @@ Estado: UI inicial y primer constructor de rutinas añadidos; build y pruebas CI
 - Se incorporan tres plantillas de rutina editables (cuerpo completo 2 días, torso/pierna 4 días y sesiones breves 3 días). Al elegir una, se cargan sesiones y ejercicios en el constructor como propuesta de la app; el usuario puede revisar y modificar antes de guardar.
 
 - El constructor incorpora un selector de biblioteca en diálogo: permite elegir un ejercicio sin abandonar la edición del borrador. La pestaña Biblioteca queda como espacio de exploración, evitando que navegar entre secciones destruya el estado local del constructor.
+
+
+## Revisión visual FORJA basada en el paquete Temple — 30-12-2026
+
+### Referencias revisadas en GitHub
+- Sistema visual: `docs/diseno/temple-android/sistema-diseno.md`.
+- Siete referencias HTML: inicio, splash, variaciones A/B/C de sesión, descanso y progresión.
+- Catálogo de pantallas y recursos: `docs/diseno/temple-android/catalogo-pantallas.md`.
+- 86 imágenes gráficas disponibles en `docs/diseno/temple-android/assets/` en la rama `main`.
+- Se han comparado las referencias con la implementación Compose de la rama `feature/compose-onboarding-home-shell`.
+
+### Criterio de diseño para esta iteración
+- La sesión toma como referencia de interacción la variación B (Fragua Táctil), conservando el ajuste directo de carga y repeticiones de la variación A y la lectura de esfuerzo de la C.
+- La referencia es una guía de composición, no una captura para incrustar como pantalla.
+- Se conserva la navegación funcional existente mientras no haya equivalencia completa de destinos y estados en la nueva propuesta.
+- No se copian métricas ficticias de las pantallas de referencia. El inicio muestra únicamente objetivo, experiencia, disponibilidad y ubicación que existen en el estado actual.
+- La ubicación sigue siendo contexto visual; no se afirma que el inventario real filtre todavía el catálogo.
+
+### Cambios aplicados
+- Inicio simplificado: eliminado el bloque duplicado de «siguiente paso» y la repetición de llamadas a la acción.
+- Hero FORJA: acción principal más visible, esquina forjada normalizada a 20/20/4/20 dp, ilustración ajustada para evitar recortes y botón con el color de acción Temple.
+- Contexto personal agrupado en un único panel: objetivo, experiencia, días y duración.
+- Ubicación separada como decisión operativa, con una nota explícita sobre la futura conexión al inventario persistido.
+- Controles de carga y repeticiones reorganizados en una fila horizontal: menos, cifra editable mediante teclado y más. Cada botón mantiene etiqueta de accesibilidad y 64 dp de superficie táctil.
+- Pruebas Compose de inicio actualizadas para comprobar la nueva jerarquía y la acción principal.
+
+### Pendiente de integración y validación
+- Los 86 recursos binarios y los diseños HTML se encuentran en `main`; la rama de desarrollo de la PR #1 todavía está cuatro commits por detrás de `main`. No se han copiado ni duplicado esos binarios dentro de los recursos Android en esta iteración.
+- Próximo trabajo visual: adaptar las imágenes de ejercicios a fichas reales del catálogo, sustituir el hero ilustrativo por el recurso de inicio adecuado si su licencia/uso y dimensiones son correctos, y desarrollar la pantalla de descanso con barra de enfriamiento sin anillo circular.
+- Revisar navegación inferior, estados vacíos, tipografía con escalado Android, contraste y zonas táctiles en emulador.
+- La implementación de esta iteración queda pendiente de build, pruebas unitarias e instrumentadas y revisión visual en dispositivo. No declarar validación hasta obtener resultados CI.
