@@ -19,6 +19,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -85,7 +86,7 @@ data class ExerciseCatalogEntry(
     val description: String
 )
 
-private val StarterExerciseCatalog = listOf(
+internal val StarterExerciseCatalog = listOf(
     ExerciseCatalogEntry("goblet-squat", "Sentadilla goblet", "Pierna", "Mancuerna", "Cuádriceps · glúteos", "Sujeta una mancuerna cerca del pecho y controla el descenso."),
     ExerciseCatalogEntry("db-romanian-deadlift", "Peso muerto rumano con mancuernas", "Bisagra", "Mancuernas", "Isquios · glúteos", "Lleva la cadera atrás manteniendo la carga cerca del cuerpo."),
     ExerciseCatalogEntry("db-floor-press", "Press de suelo con mancuernas", "Empuje", "Mancuernas · suelo", "Pectoral · tríceps", "Desciende con control hasta apoyar suavemente los brazos."),
@@ -215,6 +216,7 @@ fun ExerciseLibraryCard(onAddExercise: (ExerciseCatalogEntry) -> Unit, showAddAc
 
 @Composable
 fun RoutineTemplatePicker(onSelectTemplate: (String) -> Unit) {
+    var expandedTemplateId by remember { mutableStateOf<String?>(null) }
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text("PUNTO DE PARTIDA", style = MaterialTheme.typography.labelMedium, color = TempleTokens.action)
@@ -233,6 +235,22 @@ fun RoutineTemplatePicker(onSelectTemplate: (String) -> Unit) {
                     Text(template.name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                     Text(template.description, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Text("${template.focus} · ${template.days.sumOf { it.exercises.size }} ejercicios", style = MaterialTheme.typography.labelSmall)
+                    TextButton(onClick = { expandedTemplateId = if (expandedTemplateId == template.id) null else template.id }, modifier = Modifier.fillMaxWidth()) {
+                        Text(if (expandedTemplateId == template.id) "Ocultar detalle" else "Ver sesiones y ejercicios")
+                    }
+                    if (expandedTemplateId == template.id) {
+                        Column(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                            template.days.forEach { day ->
+                                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                    Text(day.name, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                                    day.exercises.forEach { item ->
+                                        val exerciseName = StarterExerciseCatalog.firstOrNull { it.id == item.exerciseId }?.name ?: item.exerciseId
+                                        Text("$exerciseName — ${item.sets} series · ${item.repsMin}–${item.repsMax} rep. · ${item.restSeconds}s descanso", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                    }
+                                }
+                            }
+                        }
+                    }
                     OutlinedButton(onClick = { onSelectTemplate(template.id) }, modifier = Modifier.fillMaxWidth()) {
                         Text("Usar esta plantilla")
                     }
