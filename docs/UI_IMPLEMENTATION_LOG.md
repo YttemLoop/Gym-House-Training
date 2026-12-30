@@ -244,3 +244,13 @@ Estado: UI inicial y primer constructor de rutinas añadidos; build y pruebas CI
 
 - Progreso: sustituido el placeholder genérico por una pantalla FORJA con jerarquía propia, panel de historial, métricas vacías explícitas y criterio de comparación justa. Las cifras se muestran como «—» hasta que existan sesiones finalizadas; no se simulan marcas ni volumen.
 - Prueba Compose añadida para verificar el estado vacío del progreso.
+
+
+## Catálogo FORJA ampliado — 2026-12-30
+
+- La biblioteca inicial pasa de 12 a 35 ejercicios de referencia.
+- Se incorporan variantes de pierna, bisagra/cadera, empuje, tracción, brazos y core, con identificación estable, patrón, material, grupos musculares y una indicación breve de ejecución.
+- Se incluyen opciones de peso corporal, mancuernas, banco, polea, máquinas y banda; el catálogo describe material necesario, pero todavía no valida inventario ni compatibilidad automática por ubicación.
+- Se añade prueba Compose para verificar el tamaño del catálogo y localizar movimientos añadidos.
+- El contenido es informativo, no una prescripción ni una biblioteca clínica. Las descripciones no sustituyen aprendizaje técnico supervisado.
+- Pendiente: media validada por ejercicio, instrucciones por pasos, errores frecuentes, variantes/equivalencias revisadas, favoritos, ejercicios personalizados y filtros por inventario real.
