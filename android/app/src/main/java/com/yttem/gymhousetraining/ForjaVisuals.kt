@@ -145,3 +145,32 @@ fun ExerciseLibraryCard(onAddExercise: (String) -> Unit) {
         Text("Los ejercicios son una biblioteca inicial de referencia. Revisa la técnica y adapta el movimiento a tus posibilidades.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
+
+
+@Composable
+fun RoutineTemplatePicker(onSelectTemplate: (String) -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text("PUNTO DE PARTIDA", style = MaterialTheme.typography.labelMedium, color = TempleTokens.action)
+            Text("Plantillas editables", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Text("No son prescripciones. Elige una estructura y revisa todos sus ejercicios y parámetros antes de guardarla.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        StarterRoutineTemplates.forEach { template ->
+            Card(
+                shape = RoundedCornerShape(14.dp),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+                border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.24f))
+            ) {
+                Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text("PROPUESTA EDITABLE", style = MaterialTheme.typography.labelSmall, color = TempleTokens.action)
+                    Text(template.name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                    Text(template.description, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text("${template.focus} · ${template.days.sumOf { it.exercises.size }} ejercicios", style = MaterialTheme.typography.labelSmall)
+                    OutlinedButton(onClick = { onSelectTemplate(template.id) }, modifier = Modifier.fillMaxWidth()) {
+                        Text("Usar esta plantilla")
+                    }
+                }
+            }
+        }
+    }
+}
