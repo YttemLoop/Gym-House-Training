@@ -261,7 +261,8 @@ private fun HomeScreen(
             title = "La fuerza se construye.",
             subtitle = "Tu entrenamiento se adapta a tu tiempo, tu material y tu ritmo.",
             actionLabel = "EMPEZAR ENTRENAMIENTO",
-            onAction = onStart
+            onAction = onStart,
+            actionTestTag = "home_start_training"
         )
         Card(
             shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp, bottomEnd = 4.dp, bottomStart = 20.dp),
