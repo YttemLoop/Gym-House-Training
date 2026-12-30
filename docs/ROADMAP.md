@@ -102,3 +102,6 @@ La prioridad es cerrar el ciclo de entrenamiento sin perder datos antes de ampli
 - [ ] Integrar biblioteca con entidades persistidas, variantes y medios de técnica validados.
 - [ ] Incorporar catálogo ampliado y propuestas de rutinas predefinidas, con revisión de metodología.
 - [ ] Validar accesibilidad, tamaños de pantalla y contraste; ejecutar CI corregida.
+
+- [x] Añadir tres plantillas semilla editables de rutina (2 días full body, 4 días torso/pierna y 3 sesiones breves).
+- [ ] Diseñar el generador adaptativo con metodología versionada, explicaciones y validación de seguridad; las plantillas no equivalen a un plan personalizado.
