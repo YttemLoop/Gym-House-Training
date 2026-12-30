@@ -7,6 +7,9 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
@@ -14,10 +17,12 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.window.Dialog
 import androidx.compose.runtime.LaunchedEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.getValue
@@ -42,8 +47,6 @@ fun RoutineBuilderCard(
     viewModel: RoutineViewModel,
     workoutSessionViewModel: WorkoutSessionViewModel,
     currentLocation: String,
-    initialExerciseName: String? = null,
-    initialExerciseId: String? = null,
     initialTemplateId: String? = null
 ) {
     val persistedState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -64,16 +67,9 @@ fun RoutineBuilderCard(
     var selectedDayIndex by remember { mutableStateOf(0) }
     var editingExerciseId by remember { mutableStateOf<String?>(null) }
     var entryError by remember { mutableStateOf<String?>(null) }
+    var showExerciseLibrary by remember { mutableStateOf(false) }
     val days = remember {
         mutableStateListOf(RoutineDay(id = "day-1", label = "Sesión A", exercises = emptyList()))
-    }
-
-    LaunchedEffect(initialExerciseName, initialExerciseId) {
-        if (!initialExerciseName.isNullOrBlank()) {
-            exerciseName = initialExerciseName
-            selectedCatalogExerciseId = initialExerciseId
-            entryError = null
-        }
     }
 
     LaunchedEffect(initialTemplateId) {
@@ -286,6 +282,10 @@ fun RoutineBuilderCard(
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
+            OutlinedButton(
+                onClick = { showExerciseLibrary = true },
+                modifier = Modifier.fillMaxWidth().testTag("routine_open_exercise_library")
+            ) { Text("Explorar biblioteca de ejercicios") }
             OutlinedTextField(
                 value = exerciseName,
                 onValueChange = { exerciseName = it; selectedCatalogExerciseId = null; entryError = null },
@@ -494,6 +494,28 @@ fun RoutineBuilderCard(
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
+        }
+    }
+    if (showExerciseLibrary) {
+        Dialog(onDismissRequest = { showExerciseLibrary = false }) {
+            Surface(
+                shape = RoundedCornerShape(20.dp),
+                color = MaterialTheme.colorScheme.background
+            ) {
+                Column(
+                    modifier = Modifier.fillMaxWidth()
+                        .heightIn(max = 640.dp)
+                        .verticalScroll(rememberScrollState())
+                        .padding(16.dp)
+                ) {
+                    ExerciseLibraryCard(onAddExercise = { exercise ->
+                        exerciseName = exercise.name
+                        selectedCatalogExerciseId = exercise.id
+                        entryError = null
+                        showExerciseLibrary = false
+                    })
+                }
+            }
         }
     }
 }
