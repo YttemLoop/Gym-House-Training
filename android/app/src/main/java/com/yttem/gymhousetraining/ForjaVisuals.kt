@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
@@ -90,6 +91,7 @@ private val StarterExerciseCatalog = listOf(
     ExerciseCatalogEntry("triceps-extension", "Extensión de tríceps", "Brazos", "Mancuerna", "Tríceps", "Usa un recorrido cómodo y controla la fase de descenso.")
 )
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ExerciseLibraryCard(onAddExercise: (String) -> Unit) {
     var query by remember { mutableStateOf("") }
