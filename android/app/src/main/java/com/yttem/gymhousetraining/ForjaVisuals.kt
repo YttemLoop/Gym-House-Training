@@ -161,6 +161,7 @@ fun RoutineTemplatePicker(onSelectTemplate: (String) -> Unit) {
             Text("PUNTO DE PARTIDA", style = MaterialTheme.typography.labelMedium, color = TempleTokens.action)
             Text("Plantillas editables", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
             Text("No son prescripciones. Elige una estructura y revisa todos sus ejercicios y parámetros antes de guardarla.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text("Elegir otra plantilla sustituye el contenido actual del editor. Guarda primero los cambios que quieras conservar.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         StarterRoutineTemplates.forEach { template ->
             Card(
