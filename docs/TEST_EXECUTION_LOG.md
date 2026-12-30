@@ -170,3 +170,13 @@ Este documento es el registro de evidencias reales. El plan de pruebas define qu
 - Ejecución CI para HEAD: pendiente. No se afirma compilación ni tests aprobados hasta que finalicen build, unit tests e instrumented tests.
 - La APK latest-dev permanece en la versión publicada anterior; no contiene esta iteración.
 - Añadido cierre de sesión con confirmación y resumen calculado desde los registros reales (ejercicios con registros, series, repeticiones, volumen externo y duración); se aclara que el volumen no estima carga corporal. El test Compose amplía el recorrido multi-ejercicio y comprueba el resumen y el bloqueo de nuevas series. CI pendiente.
+
+
+## 2026-12-30 — CI #71 (run 52328509037)
+
+- Build, unit tests, APK debug y exportación de esquema Room: PASS.
+- Android instrumented tests: FAIL antes de ejecutar pruebas, durante `compileDebugAndroidTestKotlin`.
+- Errores concretos: `MainActivityTest.kt:3:33` import inexistente de `assertExists`; líneas 66 y 78, paso de `Regex` a `onNodeWithText`, cuyo argumento es `String`.
+- Correcciones realizadas en la rama: import explícito de `assertExists`, matcher por `testTag` para temporizador y búsquedas por texto parcial para versiones de rutina.
+- La pantalla Entrenar también ha cambiado de jerarquía; los tests de constructor ahora seleccionan explícitamente la sección Rutinas.
+- Resultado de la corrección: pendiente de una nueva ejecución CI. No se considera aprobada la suite instrumentada ni la APK nueva como validada.
