@@ -1,0 +1,145 @@
+package com.yttem.gymhousetraining
+
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+
+@Composable
+fun ForjaHeroCard(
+    eyebrow: String = "FORJA · TU ESPACIO",
+    title: String = "La fuerza se construye.",
+    subtitle: String = "Un entrenamiento que se adapta a tu vida, no al revés.",
+    actionLabel: String? = null,
+    onAction: (() -> Unit)? = null
+) {
+    Card(
+        shape = RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp, bottomEnd = 5.dp, bottomStart = 22.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+        border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.32f))
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Image(
+                painter = painterResource(R.drawable.forja_hero_art),
+                contentDescription = "Ilustración FORJA: atleta levantando una barra entre formas geométricas",
+                modifier = Modifier.size(width = 116.dp, height = 150.dp),
+                contentScale = ContentScale.Crop
+            )
+            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(7.dp)) {
+                Text(eyebrow, style = MaterialTheme.typography.labelSmall, color = TempleTokens.action)
+                Text(title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                if (actionLabel != null && onAction != null) {
+                    Button(onClick = onAction, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(10.dp)) {
+                        Text(actionLabel)
+                    }
+                }
+            }
+        }
+    }
+}
+
+data class ExerciseCatalogEntry(
+    val id: String,
+    val name: String,
+    val pattern: String,
+    val equipment: String,
+    val muscles: String,
+    val description: String
+)
+
+private val StarterExerciseCatalog = listOf(
+    ExerciseCatalogEntry("goblet-squat", "Sentadilla goblet", "Pierna", "Mancuerna", "Cuádriceps · glúteos", "Sujeta una mancuerna cerca del pecho y controla el descenso."),
+    ExerciseCatalogEntry("db-romanian-deadlift", "Peso muerto rumano con mancuernas", "Bisagra", "Mancuernas", "Isquios · glúteos", "Lleva la cadera atrás manteniendo la carga cerca del cuerpo."),
+    ExerciseCatalogEntry("db-floor-press", "Press de suelo con mancuernas", "Empuje", "Mancuernas · suelo", "Pectoral · tríceps", "Desciende con control hasta apoyar suavemente los brazos."),
+    ExerciseCatalogEntry("incline-db-press", "Press inclinado con mancuernas", "Empuje", "Mancuernas · banco", "Pectoral · hombros", "Ajusta el banco y evita perder el control escapular."),
+    ExerciseCatalogEntry("one-arm-db-row", "Remo a una mano", "Tracción", "Mancuerna · apoyo", "Espalda · bíceps", "Tracciona hacia la cadera sin girar el tronco."),
+    ExerciseCatalogEntry("lat-pulldown", "Jalón al pecho", "Tracción", "Polea", "Dorsal · bíceps", "Lleva la barra hacia la parte alta del pecho sin balancearte."),
+    ExerciseCatalogEntry("db-shoulder-press", "Press de hombros sentado", "Empuje", "Mancuernas · banco", "Deltoides · tríceps", "Empuja en un recorrido cómodo y estable."),
+    ExerciseCatalogEntry("glute-bridge", "Puente de glúteos", "Cadera", "Suelo · opcional mancuerna", "Glúteos", "Eleva la pelvis sin hiperextender la zona lumbar."),
+    ExerciseCatalogEntry("dead-bug", "Dead bug", "Core", "Suelo", "Core", "Alterna brazo y pierna manteniendo el tronco estable."),
+    ExerciseCatalogEntry("calf-raise", "Elevación de gemelos", "Pierna", "Mancuernas opcionales", "Gemelos", "Realiza una pausa breve arriba y baja de forma controlada."),
+    ExerciseCatalogEntry("db-curl", "Curl de bíceps", "Brazos", "Mancuernas", "Bíceps", "Mantén el codo estable y evita impulsarte."),
+    ExerciseCatalogEntry("triceps-extension", "Extensión de tríceps", "Brazos", "Mancuerna", "Tríceps", "Usa un recorrido cómodo y controla la fase de descenso.")
+)
+
+@Composable
+fun ExerciseLibraryCard(onAddExercise: (String) -> Unit) {
+    var query by remember { mutableStateOf("") }
+    var selectedPattern by remember { mutableStateOf("Todos") }
+    val patterns = listOf("Todos", "Pierna", "Bisagra", "Empuje", "Tracción", "Cadera", "Core", "Brazos")
+    val filtered = StarterExerciseCatalog.filter { exercise ->
+        (selectedPattern == "Todos" || exercise.pattern == selectedPattern) &&
+            (query.isBlank() || listOf(exercise.name, exercise.muscles, exercise.equipment).any { it.contains(query, ignoreCase = true) })
+    }
+
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text("BIBLIOTECA · CATÁLOGO INICIAL", style = MaterialTheme.typography.labelMedium, color = TempleTokens.action)
+            Text("Encuentra tu movimiento", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+            Text("Una selección inicial, ampliable con ejercicios propios. Filtra por patrón y material.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        OutlinedTextField(
+            value = query,
+            onValueChange = { query = it },
+            label = { Text("Buscar ejercicio, músculo o material") },
+            modifier = Modifier.fillMaxWidth(),
+            singleLine = true
+        )
+        androidx.compose.foundation.layout.FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            patterns.forEach { pattern ->
+                FilterChip(selected = selectedPattern == pattern, onClick = { selectedPattern = pattern }, label = { Text(pattern) })
+            }
+        }
+        Text("${filtered.size} ejercicios", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        filtered.forEach { exercise ->
+            Card(
+                shape = RoundedCornerShape(14.dp),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.24f))
+            ) {
+                Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                    Text(exercise.name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                    Text("${exercise.pattern} · ${exercise.equipment}", style = MaterialTheme.typography.labelSmall, color = TempleTokens.action)
+                    Text(exercise.muscles, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(exercise.description, style = MaterialTheme.typography.bodySmall)
+                    OutlinedButton(onClick = { onAddExercise(exercise.name) }, modifier = Modifier.fillMaxWidth()) {
+                        Text("Añadir a mi rutina")
+                    }
+                }
+            }
+        }
+        if (filtered.isEmpty()) Text("No hay ejercicios con esos filtros. Prueba otra búsqueda.", style = MaterialTheme.typography.bodyMedium)
+        Text("Los ejercicios son una biblioteca inicial de referencia. Revisa la técnica y adapta el movimiento a tus posibilidades.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}
