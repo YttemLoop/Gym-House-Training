@@ -1,0 +1,242 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entrenamiento — Variación B: Fragua Táctil</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'temper-straw': '#E8C468',
+        'on-temper-straw': '#241A00',
+        'temper-bronze': '#C8813F',
+        'on-temper-bronze': '#2E1500',
+        'temper-purple': '#8B5A9E',
+        'on-temper-purple': '#FFFFFF',
+        'temper-blue': '#3F6FD1',
+        'on-temper-blue': '#FFFFFF',
+        'cooling-steel': '#6C7684',
+        'error': '#E5604D',
+        'on-error': '#260000',
+        'light-background': '#F3EFE6',
+        'light-surface': '#FAF7F0',
+        'light-surface-elevated': '#EBE5D9',
+        'light-on-surface': '#181B20',
+        'light-on-surface-muted': '#525862',
+        'light-primary': '#755B02',
+        'light-on-primary': '#FFFFFF',
+        'light-outline': '#D0C5B2',
+        'light-outline-edge': '#DFD7C8',
+        'dark-background': '#0E1013',
+        'dark-surface': '#181B20',
+        'dark-surface-elevated': '#22262D',
+        'dark-on-surface': '#F2EEE6',
+        'dark-on-surface-muted': '#8A939E',
+        'dark-primary': '#E8C468',
+        'dark-on-primary': '#241A00',
+        'dark-outline': '#323741',
+        'dark-outline-edge': '#3E4450',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'md': '12px',
+        'lg': '20px',
+        'pill': '9999px',
+      },
+      spacing: {
+        'unit': '4px',
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        'touch-min': '48px',
+        'touch-workout': '64px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Archivo"', 'sans-serif'],
+        'body': ['"Archivo"', 'sans-serif'],
+        'label': ['"Archivo"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '60px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-sm': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'press': '120ms',
+        'confirm': '280ms',
+        'transition': '320ms',
+        'celebrate': '450ms',
+      },
+      transitionDelay: {
+        'press': '0ms',
+        'confirm': '0ms',
+        'transition': '0ms',
+        'celebrate': '0ms',
+      },
+      transitionTimingFunction: {
+        'press': 'cubic-bezier(0.2, 0.9, 0.3, 1.15)',
+        'confirm': 'cubic-bezier(0.18, 0.89, 0.32, 1.28)',
+        'transition': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'celebrate': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62.5..125,100..900&amp;display=swap" rel="stylesheet">
+  <style>
+    [hidden] { display: none !important; }
+    .forged-corner { border-radius: 20px 20px 4px 20px; }
+    .tabular-wide { font-variant-numeric: tabular-nums; font-variation-settings: 'wdth' 125; }
+  </style>
+</head>
+<body class="bg-dark-background text-dark-on-surface font-body antialiased selection:bg-temper-straw selection:text-on-temper-straw">
+
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-dark-background flex flex-col justify-between p-lg gap-md" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header compacto -->
+    <header class="flex items-center justify-between gap-sm">
+      <div class="flex items-center gap-sm">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Cerrar entrenamiento" class="rounded-md min-h-touch-min min-w-touch-min bg-dark-surface text-dark-on-surface inline-flex items-center justify-center border border-dark-outline border-t-dark-outline-edge">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+            <path d="M18 6L6 18"></path>
+            <path d="M6 6l12 12"></path>
+          </svg>
+        </button>
+        <div>
+          <h1 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">Press de banca</h1>
+          <p class="font-label text-label-sm text-dark-on-surface-muted" data-design-text-token="label-sm">Serie 3 de 4 · Meta 8 reps</p>
+        </div>
+      </div>
+
+      <span data-component-id="badge-status-purple" data-component-type="badge" data-component-variant="status" role="status" class="rounded-pill px-md py-xs bg-temper-purple text-on-temper-purple font-label text-label-sm shrink-0">
+        <span data-design-text-token="label-sm">Púrpura · Exigente</span>
+      </span>
+    </header>
+
+    <!-- Control propio 1: Carga de discos visual -->
+    <section class="forged-corner bg-dark-surface border border-dark-outline border-t-dark-outline-edge p-lg flex flex-col gap-md">
+      <div class="flex items-baseline justify-between">
+        <span class="font-label text-label-sm text-dark-on-surface-muted uppercase" data-design-text-token="label-sm">Carga en barra (20 kg)</span>
+        <div class="flex items-baseline gap-xs">
+          <span id="forge-weight" class="font-display text-display-lg-mobile tabular-wide text-dark-on-surface" data-design-text-token="display-lg-mobile">50.0</span>
+          <span class="font-label text-label-lg text-dark-on-surface-muted" data-design-text-token="label-lg">kg</span>
+        </div>
+      </div>
+
+      <!-- Representación visual de barra + discos por lado -->
+      <div class="h-3xl rounded-md bg-dark-background border border-dark-outline px-md flex items-center justify-between">
+        <div class="flex items-center gap-xs">
+          <div class="h-md w-sm rounded-sm bg-dark-on-surface-muted"></div>
+          <div id="plates-left" class="flex items-center gap-xs">
+            <div class="h-2xl w-md rounded-sm bg-temper-purple border border-dark-outline-edge flex items-center justify-center">
+              <span class="font-label text-label-sm text-on-temper-purple" data-design-text-token="label-sm">10</span>
+            </div>
+            <div class="h-xl w-md rounded-sm bg-temper-bronze border border-dark-outline-edge flex items-center justify-center">
+              <span class="font-label text-label-sm text-on-temper-bronze" data-design-text-token="label-sm">5</span>
+            </div>
+          </div>
+          <div class="h-sm w-xl bg-dark-surface-elevated border-y border-dark-outline-edge"></div>
+        </div>
+        <span class="font-label text-label-sm text-dark-on-surface-muted" data-design-text-token="label-sm">15 kg / lado</span>
+      </div>
+
+      <!-- Botones de discos táctiles (mínimo 48px) -->
+      <div class="grid grid-cols-4 gap-sm">
+        <button type="button" onclick="addPlate(2.5)" class="rounded-md min-h-touch-min bg-dark-surface-elevated text-dark-on-surface border border-dark-outline font-label text-label-lg active:scale-95 transition-transform duration-press">
+          <span data-design-text-token="label-lg">+2.5</span>
+        </button>
+        <button type="button" onclick="addPlate(5)" class="rounded-md min-h-touch-min bg-dark-surface-elevated text-dark-on-surface border border-dark-outline font-label text-label-lg active:scale-95 transition-transform duration-press">
+          <span data-design-text-token="label-lg">+5</span>
+        </button>
+        <button type="button" onclick="addPlate(10)" class="rounded-md min-h-touch-min bg-dark-surface-elevated text-dark-on-surface border border-dark-outline font-label text-label-lg active:scale-95 transition-transform duration-press">
+          <span data-design-text-token="label-lg">+10</span>
+        </button>
+        <button type="button" onclick="resetPlate()" class="rounded-md min-h-touch-min bg-dark-background text-dark-on-surface-muted border border-dark-outline font-label text-label-sm active:scale-95 transition-transform duration-press">
+          <span data-design-text-token="label-sm">Quitar</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Control propio 2: Dial de repeticiones con muescas -->
+    <section class="rounded-lg bg-dark-surface border border-dark-outline border-t-dark-outline-edge p-lg flex flex-col gap-md">
+      <div class="flex items-baseline justify-between">
+        <span class="font-label text-label-sm text-dark-on-surface-muted uppercase" data-design-text-token="label-sm">Dial de repeticiones</span>
+        <span id="forge-reps-label" class="font-title text-title-sm text-dark-on-surface tabular-wide" data-design-text-token="title-sm">8 reps</span>
+      </div>
+
+      <div class="grid grid-cols-5 gap-sm" role="radiogroup" aria-label="Seleccionar repeticiones">
+        <button type="button" onclick="setForgeReps(6, this)" class="rep-chip rounded-md min-h-touch-workout bg-dark-surface-elevated text-dark-on-surface-muted border border-dark-outline font-display text-display-lg-mobile tabular-wide">
+          <span data-design-text-token="display-lg-mobile">6</span>
+        </button>
+        <button type="button" onclick="setForgeReps(7, this)" class="rep-chip rounded-md min-h-touch-workout bg-dark-surface-elevated text-dark-on-surface-muted border border-dark-outline font-display text-display-lg-mobile tabular-wide">
+          <span data-design-text-token="display-lg-mobile">7</span>
+        </button>
+        <button type="button" onclick="setForgeReps(8, this)" class="rep-chip rounded-md min-h-touch-workout bg-temper-purple text-on-temper-purple border border-temper-purple font-display text-display-lg-mobile tabular-wide">
+          <span data-design-text-token="display-lg-mobile">8</span>
+        </button>
+        <button type="button" onclick="setForgeReps(9, this)" class="rep-chip rounded-md min-h-touch-workout bg-dark-surface-elevated text-dark-on-surface-muted border border-dark-outline font-display text-display-lg-mobile tabular-wide">
+          <span data-design-text-token="display-lg-mobile">9</span>
+        </button>
+        <button type="button" onclick="setForgeReps(10, this)" class="rep-chip rounded-md min-h-touch-workout bg-dark-surface-elevated text-dark-on-surface-muted border border-dark-outline font-display text-display-lg-mobile tabular-wide">
+          <span data-design-text-token="display-lg-mobile">10</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Dock inferior: Fundir serie + Enfriamiento -->
+    <footer class="grid grid-cols-3 gap-sm pt-sm">
+      <button type="button" class="rounded-md min-h-touch-workout bg-dark-surface-elevated text-dark-on-surface border border-dark-outline flex flex-col items-center justify-center px-sm">
+        <span class="font-title text-title-sm tabular-wide text-dark-on-surface" data-design-text-token="title-sm">01:30</span>
+        <span class="font-label text-label-sm text-dark-on-surface-muted" data-design-text-token="label-sm">Descanso</span>
+      </button>
+
+      <button data-component-id="button-primary-purple" data-component-type="button" data-component-variant="primary" type="button" class="col-span-2 forged-corner min-h-touch-workout px-lg bg-temper-purple text-on-temper-purple font-label text-label-lg inline-flex items-center justify-center gap-sm border border-temper-purple active:scale-95 transition-transform duration-press">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+          <path d="M5 13l4 4L19 7"></path>
+        </svg>
+        <span data-design-text-token="label-lg">Fundir serie</span>
+      </button>
+    </footer>
+
+  </div>
+
+  <script>
+    let currentWeight = 50.0;
+    function addPlate(kg) {
+      currentWeight += kg * 2;
+      document.getElementById('forge-weight').textContent = currentWeight.toFixed(1);
+    }
+    function resetPlate() {
+      currentWeight = 20.0;
+      document.getElementById('forge-weight').textContent = currentWeight.toFixed(1);
+    }
+    function setForgeReps(n, el) {
+      document.getElementById('forge-reps-label').textContent = n + ' reps';
+      document.querySelectorAll('.rep-chip').forEach(btn => {
+        btn.classList.remove('bg-temper-purple', 'text-on-temper-purple', 'border-temper-purple');
+        btn.classList.add('bg-dark-surface-elevated', 'text-dark-on-surface-muted', 'border-dark-outline');
+      });
+      el.classList.remove('bg-dark-surface-elevated', 'text-dark-on-surface-muted', 'border-dark-outline');
+      el.classList.add('bg-temper-purple', 'text-on-temper-purple', 'border-temper-purple');
+    }
+  </script>
+
+
+</body></html>

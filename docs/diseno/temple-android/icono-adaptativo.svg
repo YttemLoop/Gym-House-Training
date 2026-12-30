@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="432" height="432" role="img" aria-label="Icono adaptativo de Gym House Training — Temple">
+  <defs>
+    <linearGradient id="templeScale" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E8C468"/>
+      <stop offset="35%" stop-color="#C8813F"/>
+      <stop offset="70%" stop-color="#8B5A9E"/>
+      <stop offset="100%" stop-color="#3F6FD1"/>
+    </linearGradient>
+    <clipPath id="safeZoneClip">
+      <circle cx="54" cy="54" r="33"/>
+    </clipPath>
+  </defs>
+
+  <!-- Capa de fondo (108x108dp) -->
+  <rect width="108" height="108" fill="#0E1013"/>
+  <path d="M0 78 L108 30 L108 108 L0 108 Z" fill="#181B20"/>
+  <line x1="0" y1="78" x2="108" y2="30" stroke="#323741" stroke-width="1"/>
+
+  <!-- Capa de primer plano dentro de la zona segura de 66dp (r=33 desde centro 54,54) -->
+  <!-- Bloque de acero forjado con esquina forjada abajo-derecha -->
+  <path d="M29 37 C29 31.48 33.48 27 39 27 L69 27 C74.52 27 79 31.48 79 37 L79 75 C79 77.21 77.21 79 75 79 L39 79 C33.48 79 29 74.52 29 69 Z"
+        fill="#22262D" stroke="#3E4450" stroke-width="1.5"/>
+
+  <!-- Banda térmica del Temple atravesando el yunque -->
+  <path d="M35 61 L73 43 L73 53 L35 71 Z" fill="url(#templeScale)"/>
+
+  <!-- Corte arquitectónico superior en forma de cuña de templo/fragua -->
+  <path d="M40 37 L68 37 L68 41 L58 41 L58 50 L50 54 L50 41 L40 41 Z" fill="#F2EEE6"/>
+  <rect x="40" y="65" width="28" height="4" rx="1" fill="#F2EEE6"/>
+</svg>

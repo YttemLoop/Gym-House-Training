@@ -1,0 +1,312 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entrenamiento — Variación A: Yunque Directo</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'temper-straw': '#E8C468',
+        'on-temper-straw': '#241A00',
+        'temper-bronze': '#C8813F',
+        'on-temper-bronze': '#2E1500',
+        'temper-purple': '#8B5A9E',
+        'on-temper-purple': '#FFFFFF',
+        'temper-blue': '#3F6FD1',
+        'on-temper-blue': '#FFFFFF',
+        'cooling-steel': '#6C7684',
+        'error': '#E5604D',
+        'on-error': '#260000',
+        'light-background': '#F3EFE6',
+        'light-surface': '#FAF7F0',
+        'light-surface-elevated': '#EBE5D9',
+        'light-on-surface': '#181B20',
+        'light-on-surface-muted': '#525862',
+        'light-primary': '#755B02',
+        'light-on-primary': '#FFFFFF',
+        'light-outline': '#D0C5B2',
+        'light-outline-edge': '#DFD7C8',
+        'dark-background': '#0E1013',
+        'dark-surface': '#181B20',
+        'dark-surface-elevated': '#22262D',
+        'dark-on-surface': '#F2EEE6',
+        'dark-on-surface-muted': '#8A939E',
+        'dark-primary': '#E8C468',
+        'dark-on-primary': '#241A00',
+        'dark-outline': '#323741',
+        'dark-outline-edge': '#3E4450',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'md': '12px',
+        'lg': '20px',
+        'pill': '9999px',
+      },
+      spacing: {
+        'unit': '4px',
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        'touch-min': '48px',
+        'touch-workout': '64px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Archivo"', 'sans-serif'],
+        'body': ['"Archivo"', 'sans-serif'],
+        'label': ['"Archivo"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '60px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-sm': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'press': '120ms',
+        'confirm': '280ms',
+        'transition': '320ms',
+        'celebrate': '450ms',
+      },
+      transitionDelay: {
+        'press': '0ms',
+        'confirm': '0ms',
+        'transition': '0ms',
+        'celebrate': '0ms',
+      },
+      transitionTimingFunction: {
+        'press': 'cubic-bezier(0.2, 0.9, 0.3, 1.15)',
+        'confirm': 'cubic-bezier(0.18, 0.89, 0.32, 1.28)',
+        'transition': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'celebrate': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62.5..125,100..900&amp;display=swap" rel="stylesheet">
+  <style>
+    [hidden] { display: none !important; }
+    .forged-corner { border-radius: 20px 20px 4px 20px; }
+    .forged-corner-tl { border-radius: 4px 20px 20px 20px; }
+    .tabular-wide { font-variant-numeric: tabular-nums; font-variation-settings: 'wdth' 125; }
+    .temper-gradient { background: linear-gradient(90deg, #E8C468 0%, #C8813F 35%, #8B5A9E 70%, #3F6FD1 100%); }
+  </style>
+</head>
+<body class="bg-dark-background text-dark-on-surface font-body antialiased selection:bg-temper-straw selection:text-on-temper-straw">
+
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-dark-background flex flex-col justify-between p-lg gap-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Bar: Sesión y progresión térmica -->
+    <header class="flex flex-col gap-md">
+      <div class="flex items-center justify-between gap-sm">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Volver a rutina" class="rounded-md min-h-touch-min min-w-touch-min bg-dark-surface text-dark-on-surface inline-flex items-center justify-center border border-dark-outline border-t-dark-outline-edge transition-transform duration-press ease-press active:scale-95">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6"></path>
+          </svg>
+        </button>
+
+        <div class="flex flex-col items-center">
+          <span class="font-label text-label-sm text-dark-on-surface-muted uppercase" data-design-text-token="label-sm">GYM HOUSE TRAINING · DÍA A</span>
+          <span class="font-title text-title-sm text-dark-on-surface tabular-wide" data-design-text-token="title-sm">18:42 min</span>
+        </div>
+
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Ver técnica de sentadilla" class="rounded-md min-h-touch-min min-w-touch-min bg-dark-surface text-dark-on-surface inline-flex items-center justify-center border border-dark-outline border-t-dark-outline-edge transition-transform duration-press ease-press active:scale-95">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+            <path d="M12 16v-4"></path>
+            <path d="M12 8h.01"></path>
+            <path d="M4 12a8 8 0 0 1 8-8h6a2 2 0 0 1 2 2v6a8 8 0 0 1-8 8H6a2 2 0 0 1-2-2v-6z"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Barra de progresión térmica (único degradado permitido) -->
+      <div class="flex flex-col gap-xs">
+        <div class="h-xs w-full rounded-pill bg-dark-surface-elevated overflow-hidden border border-dark-outline">
+          <div class="h-full w-2/5 temper-gradient rounded-pill"></div>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-sm text-dark-on-surface-muted" data-design-text-token="label-sm">Ejercicio 2 de 4</span>
+          <span data-component-id="badge-status-bronze" data-component-type="badge" data-component-variant="status" role="status" class="rounded-pill px-md py-xs bg-temper-bronze text-on-temper-bronze font-label text-label-sm inline-flex items-center">
+            <span data-design-text-token="label-sm">Bronce · Efectiva</span>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Centro: Hero Yunque (legible en 2 segundos a 2 metros) -->
+    <main class="flex flex-col gap-lg my-auto">
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="forged-corner bg-dark-surface border border-dark-outline border-t-dark-outline-edge p-xl flex flex-col gap-lg">
+        <header class="flex items-start justify-between gap-md">
+          <div class="flex items-center gap-md">
+            <img src="images/image_1.png" alt="Sentadilla con barra" class="w-12 h-12 rounded-md object-cover border border-dark-outline shrink-0">
+            <div class="flex flex-col gap-xs">
+              <span class="font-label text-label-sm text-temper-bronze uppercase" data-design-text-token="label-sm">SERIE 2 DE 4</span>
+              <h1 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">Sentadilla con barra</h1>
+            </div>
+          </div>
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="rounded-sm px-sm py-xs bg-dark-surface-elevated text-dark-on-surface border border-dark-outline font-label text-label-sm shrink-0">
+            <span data-design-text-token="label-sm">2/4</span>
+          </span>
+        </header>
+
+        <!-- Cifras gigantes tabulares anchas + comparación con la última vez -->
+        <div class="grid grid-cols-2 gap-md pt-sm border-t border-dark-outline">
+          <div class="flex flex-col gap-xs">
+            <span class="font-label text-label-sm text-dark-on-surface-muted uppercase" data-design-text-token="label-sm">Peso total</span>
+            <div class="flex items-baseline gap-xs">
+              <span id="anvil-weight" class="font-display text-display-xl-mobile tabular-wide text-dark-on-surface" data-design-text-token="display-xl-mobile">60</span>
+              <span class="font-label text-label-lg text-dark-on-surface-muted" data-design-text-token="label-lg">kg</span>
+            </div>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <span class="font-label text-label-sm text-dark-on-surface-muted uppercase" data-design-text-token="label-sm">Repeticiones</span>
+            <div class="flex items-baseline gap-xs">
+              <span id="anvil-reps" class="font-display text-display-xl-mobile tabular-wide text-temper-bronze" data-design-text-token="display-xl-mobile">8</span>
+              <span class="font-label text-label-lg text-dark-on-surface-muted" data-design-text-token="label-lg">reps</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Guía rápida de discos + motivación de progreso -->
+        <div class="rounded-md bg-dark-surface-elevated border border-dark-outline p-md flex flex-col gap-sm">
+          <div class="flex items-center justify-between gap-sm">
+            <div class="flex items-center gap-sm">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" class="text-temper-straw shrink-0" aria-hidden="true">
+                <path d="M4 12h16"></path>
+                <path d="M7 7v10"></path>
+                <path d="M17 7v10"></path>
+                <path d="M4 9v6"></path>
+                <path d="M20 9v6"></path>
+              </svg>
+              <span id="plate-guide" class="font-body text-body-md text-dark-on-surface" data-design-text-token="body-md">Barra 20 kg + 1×20 kg por lado</span>
+            </div>
+            <span class="font-label text-label-sm text-temper-straw shrink-0" data-design-text-token="label-sm">+2.5 kg vs mar</span>
+          </div>
+          <div class="flex items-center gap-xs pt-xs border-t border-dark-outline">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" class="text-temper-bronze shrink-0" aria-hidden="true">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+            </svg>
+            <span class="font-label text-label-sm text-dark-on-surface-muted" data-design-text-token="label-sm">Última vez: 57.5 kg × 8 · ¡Hoy templas más fuerte!</span>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <!-- Zona de pulgar (mitad inferior, mínimo 64px en controles activos) -->
+    <footer class="flex flex-col gap-md">
+      <!-- Ajuste rápido de PESO (+ / -) y REPETICIONES (+ / -) con una mano -->
+      <div class="grid grid-cols-2 gap-sm">
+        <!-- Control de Peso (+/- 2.5 kg) -->
+        <div class="rounded-md bg-dark-surface border border-dark-outline p-xs flex items-center justify-between gap-xs">
+          <button type="button" onclick="adjustWeight(-2.5)" aria-label="Restar 2.5 kilos" class="rounded-sm min-h-touch-workout min-w-touch-min bg-dark-surface-elevated text-dark-on-surface border border-dark-outline border-t-dark-outline-edge flex items-center justify-center transition-transform duration-press ease-press active:scale-95">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+              <path d="M5 12h14"></path>
+            </svg>
+          </button>
+          <div class="flex flex-col items-center">
+            <span class="font-label text-label-sm text-dark-on-surface-muted uppercase" data-design-text-token="label-sm">Peso</span>
+            <span id="anvil-weight-ctrl" class="font-title text-title-sm tabular-wide text-dark-on-surface" data-design-text-token="title-sm">60</span>
+          </div>
+          <button type="button" onclick="adjustWeight(2.5)" aria-label="Sumar 2.5 kilos" class="rounded-sm min-h-touch-workout min-w-touch-min bg-dark-surface-elevated text-dark-on-surface border border-dark-outline border-t-dark-outline-edge flex items-center justify-center transition-transform duration-press ease-press active:scale-95">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+              <path d="M12 5v14"></path>
+              <path d="M5 12h14"></path>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Control de Repeticiones (+/- 1 rep) -->
+        <div class="rounded-md bg-dark-surface border border-dark-outline p-xs flex items-center justify-between gap-xs">
+          <button type="button" onclick="adjustReps(-1)" aria-label="Restar una repetición" class="rounded-sm min-h-touch-workout min-w-touch-min bg-dark-surface-elevated text-dark-on-surface border border-dark-outline border-t-dark-outline-edge flex items-center justify-center transition-transform duration-press ease-press active:scale-95">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+              <path d="M5 12h14"></path>
+            </svg>
+          </button>
+          <div class="flex flex-col items-center">
+            <span class="font-label text-label-sm text-dark-on-surface-muted uppercase" data-design-text-token="label-sm">Reps</span>
+            <span id="anvil-reps-done" class="font-title text-title-sm tabular-wide text-dark-on-surface" data-design-text-token="title-sm">8</span>
+          </div>
+          <button type="button" onclick="adjustReps(1)" aria-label="Sumar una repetición" class="rounded-sm min-h-touch-workout min-w-touch-min bg-dark-surface-elevated text-dark-on-surface border border-dark-outline border-t-dark-outline-edge flex items-center justify-center transition-transform duration-press ease-press active:scale-95">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+              <path d="M12 5v14"></path>
+              <path d="M5 12h14"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Botón primario «Fundir serie» (64dp, esquina forjada) -->
+      <button id="melt-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="meltSet()" class="forged-corner min-h-touch-workout w-full px-xl bg-temper-bronze text-on-temper-bronze font-label text-label-lg inline-flex items-center justify-between gap-md border border-temper-bronze transition-transform duration-press ease-press active:scale-95">
+        <span class="flex items-center gap-sm">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+            <path d="M5 13l4 4L19 7"></path>
+          </svg>
+          <span id="melt-label" data-design-text-token="label-lg">Fundir serie (60 kg × 8)</span>
+        </span>
+        <span class="font-label text-label-sm opacity-90" data-design-text-token="label-sm">90s descanso</span>
+      </button>
+    </footer>
+
+  </div>
+
+  <script>
+    let weight = 60;
+    let reps = 8;
+    let melted = false;
+    function adjustReps(delta) {
+      reps = Math.max(1, reps + delta);
+      document.getElementById('anvil-reps').textContent = reps;
+      document.getElementById('anvil-reps-done').textContent = reps;
+      updateBtn();
+    }
+    function adjustWeight(delta) {
+      weight = Math.max(20, weight + delta);
+      const displayW = Number.isInteger(weight) ? weight : weight.toFixed(1);
+      document.getElementById('anvil-weight').textContent = displayW;
+      document.getElementById('anvil-weight-ctrl').textContent = displayW;
+      const perSide = (weight - 20) / 2;
+      document.getElementById('plate-guide').textContent = perSide > 0
+        ? `Barra 20 kg + ${perSide} kg por lado`
+        : 'Solo barra olímpica (20 kg)';
+      updateBtn();
+    }
+    function updateBtn() {
+      if (!melted) {
+        const displayW = Number.isInteger(weight) ? weight : weight.toFixed(1);
+        document.getElementById('melt-label').textContent = `Fundir serie (${displayW} kg × ${reps})`;
+      }
+    }
+    function meltSet() {
+      melted = !melted;
+      const btn = document.getElementById('melt-btn');
+      const label = document.getElementById('melt-label');
+      if (melted) {
+        btn.classList.remove('bg-temper-bronze', 'text-on-temper-bronze', 'border-temper-bronze');
+        btn.classList.add('bg-cooling-steel', 'text-dark-on-surface', 'border-dark-outline');
+        label.textContent = 'Serie fundida · Deshacer';
+      } else {
+        btn.classList.add('bg-temper-bronze', 'text-on-temper-bronze', 'border-temper-bronze');
+        btn.classList.remove('bg-cooling-steel', 'text-dark-on-surface', 'border-dark-outline');
+        updateBtn();
+      }
+    }
+  </script>
+
+
+</body></html>

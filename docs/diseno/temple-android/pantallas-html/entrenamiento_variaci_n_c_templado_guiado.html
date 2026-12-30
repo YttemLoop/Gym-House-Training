@@ -1,0 +1,218 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entrenamiento — Variación C: Templado Guiado</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'temper-straw': '#E8C468',
+        'on-temper-straw': '#241A00',
+        'temper-bronze': '#C8813F',
+        'on-temper-bronze': '#2E1500',
+        'temper-purple': '#8B5A9E',
+        'on-temper-purple': '#FFFFFF',
+        'temper-blue': '#3F6FD1',
+        'on-temper-blue': '#FFFFFF',
+        'cooling-steel': '#6C7684',
+        'error': '#E5604D',
+        'on-error': '#260000',
+        'light-background': '#F3EFE6',
+        'light-surface': '#FAF7F0',
+        'light-surface-elevated': '#EBE5D9',
+        'light-on-surface': '#181B20',
+        'light-on-surface-muted': '#525862',
+        'light-primary': '#755B02',
+        'light-on-primary': '#FFFFFF',
+        'light-outline': '#D0C5B2',
+        'light-outline-edge': '#DFD7C8',
+        'dark-background': '#0E1013',
+        'dark-surface': '#181B20',
+        'dark-surface-elevated': '#22262D',
+        'dark-on-surface': '#F2EEE6',
+        'dark-on-surface-muted': '#8A939E',
+        'dark-primary': '#E8C468',
+        'dark-on-primary': '#241A00',
+        'dark-outline': '#323741',
+        'dark-outline-edge': '#3E4450',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'md': '12px',
+        'lg': '20px',
+        'pill': '9999px',
+      },
+      spacing: {
+        'unit': '4px',
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        'touch-min': '48px',
+        'touch-workout': '64px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Archivo"', 'sans-serif'],
+        'body': ['"Archivo"', 'sans-serif'],
+        'label': ['"Archivo"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '60px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-sm': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'press': '120ms',
+        'confirm': '280ms',
+        'transition': '320ms',
+        'celebrate': '450ms',
+      },
+      transitionDelay: {
+        'press': '0ms',
+        'confirm': '0ms',
+        'transition': '0ms',
+        'celebrate': '0ms',
+      },
+      transitionTimingFunction: {
+        'press': 'cubic-bezier(0.2, 0.9, 0.3, 1.15)',
+        'confirm': 'cubic-bezier(0.18, 0.89, 0.32, 1.28)',
+        'transition': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'celebrate': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62.5..125,100..900&amp;display=swap" rel="stylesheet">
+  <style>
+    [hidden] { display: none !important; }
+    .forged-corner { border-radius: 20px 20px 4px 20px; }
+    .tabular-wide { font-variant-numeric: tabular-nums; font-variation-settings: 'wdth' 125; }
+  </style>
+</head>
+<body class="bg-dark-background text-dark-on-surface font-body antialiased selection:bg-temper-straw selection:text-on-temper-straw">
+
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-dark-background flex flex-col justify-between p-lg gap-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header con contexto de rutina -->
+    <header class="flex items-center justify-between gap-sm">
+      <div class="flex flex-col">
+        <span class="font-label text-label-sm text-temper-straw uppercase" data-design-text-token="label-sm">RUTINA INICIO · FUERZA BASE</span>
+        <h1 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">Peso muerto rumano</h1>
+      </div>
+
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Opciones del ejercicio" class="rounded-md min-h-touch-min min-w-touch-min bg-dark-surface text-dark-on-surface inline-flex items-center justify-center border border-dark-outline border-t-dark-outline-edge">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+          <circle cx="12" cy="6" r="1"></circle>
+          <circle cx="12" cy="12" r="1"></circle>
+          <circle cx="12" cy="18" r="1"></circle>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Escalera térmica asimétrica (evita tarjetas idénticas apiladas) -->
+    <main class="flex flex-col gap-md my-auto">
+
+      <!-- Serie 1: Completada (Paja, compacta) -->
+      <div class="rounded-md bg-dark-surface border border-dark-outline px-lg py-md flex items-center justify-between">
+        <div class="flex items-center gap-md">
+          <span class="h-sm w-sm rounded-pill bg-temper-straw"></span>
+          <span class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">Serie 1 · Paja</span>
+        </div>
+        <div class="flex items-center gap-sm">
+          <span class="font-body text-body-md tabular-wide text-dark-on-surface-muted" data-design-text-token="body-md">40 kg × 10</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" class="text-temper-straw" aria-hidden="true">
+            <path d="M5 13l4 4L19 7"></path>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Serie 2: ACTIVA (Bronce, expandida con esquina forjada) -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="forged-corner bg-dark-surface border border-temper-bronze p-xl flex flex-col gap-lg">
+        <div class="flex items-center justify-between">
+          <span data-component-id="badge-status-bronze" data-component-type="badge" data-component-variant="status" role="status" class="rounded-pill px-md py-xs bg-temper-bronze text-on-temper-bronze font-label text-label-sm">
+            <span data-design-text-token="label-sm">Serie 2 · Bronce · Activa</span>
+          </span>
+          <span class="font-label text-label-sm text-dark-on-surface-muted" data-design-text-token="label-sm">RPE 7/10</span>
+        </div>
+
+        <div class="flex items-baseline justify-between gap-md">
+          <div class="flex items-baseline gap-xs">
+            <span class="font-display text-display-xl-mobile tabular-wide text-dark-on-surface" data-design-text-token="display-xl-mobile">50 kg</span>
+          </div>
+          <div class="flex items-baseline gap-xs">
+            <span class="font-display text-display-xl-mobile tabular-wide text-temper-bronze" data-design-text-token="display-xl-mobile">8</span>
+            <span class="font-label text-label-lg text-dark-on-surface-muted" data-design-text-token="label-lg">reps</span>
+          </div>
+        </div>
+
+        <!-- Termómetro de esfuerzo rápido -->
+        <div class="flex flex-col gap-xs">
+          <span class="font-label text-label-sm text-dark-on-surface-muted" data-design-text-token="label-sm">¿Cómo la sentiste?</span>
+          <div class="grid grid-cols-4 gap-xs">
+            <button type="button" class="rounded-sm min-h-touch-min bg-dark-surface-elevated border border-temper-straw text-temper-straw font-label text-label-sm">
+              <span data-design-text-token="label-sm">Suave</span>
+            </button>
+            <button type="button" class="rounded-sm min-h-touch-min bg-temper-bronze text-on-temper-bronze font-label text-label-sm">
+              <span data-design-text-token="label-sm">Justa</span>
+            </button>
+            <button type="button" class="rounded-sm min-h-touch-min bg-dark-surface-elevated border border-temper-purple text-dark-on-surface font-label text-label-sm">
+              <span data-design-text-token="label-sm">Dura</span>
+            </button>
+            <button type="button" class="rounded-sm min-h-touch-min bg-dark-surface-elevated border border-temper-blue text-dark-on-surface font-label text-label-sm">
+              <span data-design-text-token="label-sm">Tope</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Series futuras (Púrpura y Azul, en espera, escala visual progresiva) -->
+      <div class="rounded-md bg-dark-surface border border-dark-outline px-lg py-sm flex items-center justify-between">
+        <div class="flex items-center gap-md">
+          <span class="h-sm w-sm rounded-pill bg-temper-purple"></span>
+          <span class="font-label text-label-sm text-dark-on-surface-muted" data-design-text-token="label-sm">Serie 3 · Púrpura</span>
+        </div>
+        <span class="font-label text-label-sm tabular-wide text-dark-on-surface-muted" data-design-text-token="label-sm">55 kg × 8</span>
+      </div>
+
+      <div class="rounded-md bg-dark-surface border border-dark-outline px-lg py-sm flex items-center justify-between">
+        <div class="flex items-center gap-md">
+          <span class="h-sm w-sm rounded-pill bg-temper-blue"></span>
+          <span class="font-label text-label-sm text-dark-on-surface-muted" data-design-text-token="label-sm">Serie 4 · Azul</span>
+        </div>
+        <span class="font-label text-label-sm tabular-wide text-dark-on-surface-muted" data-design-text-token="label-sm">60 kg × 6</span>
+      </div>
+
+    </main>
+
+    <!-- Barra inferior de acción + enfriamiento -->
+    <footer class="flex flex-col gap-sm">
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="forged-corner min-h-touch-workout w-full px-xl bg-temper-bronze text-on-temper-bronze font-label text-label-lg inline-flex items-center justify-center gap-sm border border-temper-bronze active:scale-95 transition-transform duration-press">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+          <path d="M5 13l4 4L19 7"></path>
+        </svg>
+        <span data-design-text-token="label-lg">Fundir serie y enfriar 90s</span>
+      </button>
+    </footer>
+
+  </div>
+
+
+
+</body></html>

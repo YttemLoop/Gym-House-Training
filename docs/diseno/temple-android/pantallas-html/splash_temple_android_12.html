@@ -1,0 +1,142 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Splash — Temple (Android 12+)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'temper-straw': '#E8C468',
+        'on-temper-straw': '#241A00',
+        'temper-bronze': '#C8813F',
+        'on-temper-bronze': '#2E1500',
+        'temper-purple': '#8B5A9E',
+        'on-temper-purple': '#FFFFFF',
+        'temper-blue': '#3F6FD1',
+        'on-temper-blue': '#FFFFFF',
+        'cooling-steel': '#6C7684',
+        'error': '#E5604D',
+        'on-error': '#260000',
+        'light-background': '#F3EFE6',
+        'light-surface': '#FAF7F0',
+        'light-surface-elevated': '#EBE5D9',
+        'light-on-surface': '#181B20',
+        'light-on-surface-muted': '#525862',
+        'light-primary': '#755B02',
+        'light-on-primary': '#FFFFFF',
+        'light-outline': '#D0C5B2',
+        'light-outline-edge': '#DFD7C8',
+        'dark-background': '#0E1013',
+        'dark-surface': '#181B20',
+        'dark-surface-elevated': '#22262D',
+        'dark-on-surface': '#F2EEE6',
+        'dark-on-surface-muted': '#8A939E',
+        'dark-primary': '#E8C468',
+        'dark-on-primary': '#241A00',
+        'dark-outline': '#323741',
+        'dark-outline-edge': '#3E4450',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'md': '12px',
+        'lg': '20px',
+        'pill': '9999px',
+      },
+      spacing: {
+        'unit': '4px',
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        'touch-min': '48px',
+        'touch-workout': '64px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Archivo"', 'sans-serif'],
+        'body': ['"Archivo"', 'sans-serif'],
+        'label': ['"Archivo"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '60px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-sm': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'press': '120ms',
+        'confirm': '280ms',
+        'transition': '320ms',
+        'celebrate': '450ms',
+      },
+      transitionDelay: {
+        'press': '0ms',
+        'confirm': '0ms',
+        'transition': '0ms',
+        'celebrate': '0ms',
+      },
+      transitionTimingFunction: {
+        'press': 'cubic-bezier(0.2, 0.9, 0.3, 1.15)',
+        'confirm': 'cubic-bezier(0.18, 0.89, 0.32, 1.28)',
+        'transition': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'celebrate': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62.5..125,100..900&amp;display=swap" rel="stylesheet">
+  <style>
+    @keyframes temperSweep {
+      0% { transform: translateX(-60%); opacity: 0.4; }
+      50% { transform: translateX(0%); opacity: 1; }
+      100% { transform: translateX(0%); opacity: 1; }
+    }
+    .animate-temper {
+      animation: temperSweep 850ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-temper { animation: none; opacity: 1; }
+    }
+  </style>
+</head>
+<body class="bg-dark-background text-dark-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-dark-background flex flex-col items-center justify-between p-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Zona segura superior Android 12+ -->
+    <div class="h-3xl"></div>
+
+    <!-- Símbolo central Android SplashScreen API (<1000ms) -->
+    <main class="flex flex-col items-center gap-lg">
+      <div class="w-3xl h-3xl flex items-center justify-center">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDggMTA4IiB3aWR0aD0iNDMyIiBoZWlnaHQ9IjQzMiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJJY29ubyBhZGFwdGF0aXZvIGRlIEd5bSBIb3VzZSBUcmFpbmluZyDigJQgVGVtcGxlIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0idGVtcGxlU2NhbGUiIHgxPSIwJSIgeTE9IjEwMCUiIHgyPSIxMDAlIiB5Mj0iMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjRThDNDY4Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMzUlIiBzdG9wLWNvbG9yPSIjQzg4MTNGIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iNzAlIiBzdG9wLWNvbG9yPSIjOEI1QTlFIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzNGNkZEMSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxjbGlwUGF0aCBpZD0ic2FmZVpvbmVDbGlwIj4KICAgICAgPGNpcmNsZSBjeD0iNTQiIGN5PSI1NCIgcj0iMzMiLz4KICAgIDwvY2xpcFBhdGg+CiAgPC9kZWZzPgoKICA8IS0tIENhcGEgZGUgZm9uZG8gKDEwOHgxMDhkcCkgLS0+CiAgPHJlY3Qgd2lkdGg9IjEwOCIgaGVpZ2h0PSIxMDgiIGZpbGw9IiMwRTEwMTMiLz4KICA8cGF0aCBkPSJNMCA3OCBMMTA4IDMwIEwxMDggMTA4IEwwIDEwOCBaIiBmaWxsPSIjMTgxQjIwIi8+CiAgPGxpbmUgeDE9IjAiIHkxPSI3OCIgeDI9IjEwOCIgeTI9IjMwIiBzdHJva2U9IiMzMjM3NDEiIHN0cm9rZS13aWR0aD0iMSIvPgoKICA8IS0tIENhcGEgZGUgcHJpbWVyIHBsYW5vIGRlbnRybyBkZSBsYSB6b25hIHNlZ3VyYSBkZSA2NmRwIChyPTMzIGRlc2RlIGNlbnRybyA1NCw1NCkgLS0+CiAgPCEtLSBCbG9xdWUgZGUgYWNlcm8gZm9yamFkbyBjb24gZXNxdWluYSBmb3JqYWRhIGFiYWpvLWRlcmVjaGEgLS0+CiAgPHBhdGggZD0iTTI5IDM3IEMyOSAzMS40OCAzMy40OCAyNyAzOSAyNyBMNjkgMjcgQzc0LjUyIDI3IDc5IDMxLjQ4IDc5IDM3IEw3OSA3NSBDNzkgNzcuMjEgNzcuMjEgNzkgNzUgNzkgTDM5IDc5IEMzMy40OCA3OSAyOSA3NC41MiAyOSA2OSBaIgogICAgICAgIGZpbGw9IiMyMjI2MkQiIHN0cm9rZT0iIzNFNDQ1MCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KCiAgPCEtLSBCYW5kYSB0w6lybWljYSBkZWwgVGVtcGxlIGF0cmF2ZXNhbmRvIGVsIHl1bnF1ZSAtLT4KICA8cGF0aCBkPSJNMzUgNjEgTDczIDQzIEw3MyA1MyBMMzUgNzEgWiIgZmlsbD0idXJsKCN0ZW1wbGVTY2FsZSkiLz4KCiAgPCEtLSBDb3J0ZSBhcnF1aXRlY3TDs25pY28gc3VwZXJpb3IgZW4gZm9ybWEgZGUgY3XDsWEgZGUgdGVtcGxvL2ZyYWd1YSAtLT4KICA8cGF0aCBkPSJNNDAgMzcgTDY4IDM3IEw2OCA0MSBMNTggNDEgTDU4IDUwIEw1MCA1NCBMNTAgNDEgTDQwIDQxIFoiIGZpbGw9IiNGMkVFRTYiLz4KICA8cmVjdCB4PSI0MCIgeT0iNjUiIHdpZHRoPSIyOCIgaGVpZ2h0PSI0IiByeD0iMSIgZmlsbD0iI0YyRUVFNiIvPgo8L3N2Zz4K" alt="Gym House Training" class="w-full h-full rounded-lg border border-dark-outline animate-temper">
+      </div>
+      <div class="flex flex-col items-center gap-xs">
+        <h1 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">Gym House Training</h1>
+        <span class="font-label text-label-sm text-dark-on-surface-muted uppercase" data-design-text-token="label-sm">TEMPLE · FUERZA CON BARRA</span>
+      </div>
+    </main>
+
+    <!-- Indicador de enlace inmediato sin espera artificial -->
+    <footer class="pb-lg">
+      <span class="font-label text-label-sm text-dark-on-surface-muted" data-design-text-token="label-sm">Android 12+ · Transición &lt; 1000 ms</span>
+    </footer>
+  </div>
+
+
+
+</body></html>
