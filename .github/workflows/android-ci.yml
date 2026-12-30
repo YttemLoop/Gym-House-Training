@@ -46,6 +46,16 @@ jobs:
         working-directory: android
         run: gradle --no-daemon :app:testDebugUnitTest :app:assembleDebug
 
+      - name: Name APK with product version and build number
+        id: apk
+        run: |
+          VERSION_NAME=$(sed -nE 's/.*versionName = "([^"]+)".*/\\1/p' android/app/build.gradle.kts | head -n 1)
+          test -n "$VERSION_NAME"
+          APK_NAME="Gym-House-Training-v${VERSION_NAME}-debug-build${GITHUB_RUN_NUMBER}.apk"
+          mkdir -p dist
+          cp android/app/build/outputs/apk/debug/app-debug.apk "dist/$APK_NAME"
+          echo "name=$APK_NAME" >> "$GITHUB_OUTPUT"
+
       - name: Verify Room schema export
         run: |
           test -n "$(find android/app/schemas -name '2.json' -print -quit)"
@@ -79,7 +89,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: gym-house-training-debug-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: dist/${{ steps.apk.outputs.name }}
           if-no-files-found: error
           retention-days: 1
 
@@ -88,7 +98,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release upload latest-dev android/app/build/outputs/apk/debug/app-debug.apk --clobber
+          gh release upload latest-dev "dist/${{ steps.apk.outputs.name }}" --clobber
 
   instrumented-tests:
     name: Android instrumented tests
