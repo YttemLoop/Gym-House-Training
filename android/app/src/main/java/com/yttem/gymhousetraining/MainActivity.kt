@@ -311,6 +311,7 @@ private fun HomeScreen(
 private fun TrainingScreen(location: String, routineViewModel: RoutineViewModel, workoutSessionViewModel: WorkoutSessionViewModel) {
     var section by remember { mutableStateOf("SESSION") }
     var selectedExercise by remember { mutableStateOf<String?>(null) }
+    var selectedTemplateId by remember { mutableStateOf<String?>(null) }
 
     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
         Row(
@@ -357,11 +358,16 @@ private fun TrainingScreen(location: String, routineViewModel: RoutineViewModel,
                     title = "Tu entrenamiento empieza aquí.",
                     subtitle = "Crea una rutina, carga una versión guardada o registra una indicación profesional."
                 )
+                RoutineTemplatePicker(onSelectTemplate = { templateId ->
+                    selectedTemplateId = templateId
+                    selectedExercise = null
+                })
                 RoutineBuilderCard(
                     routineViewModel,
                     workoutSessionViewModel,
                     location,
-                    initialExerciseName = selectedExercise
+                    initialExerciseName = selectedExercise,
+                    initialTemplateId = selectedTemplateId
                 )
             }
             else -> {
