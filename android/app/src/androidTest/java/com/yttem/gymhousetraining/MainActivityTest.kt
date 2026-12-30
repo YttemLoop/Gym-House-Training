@@ -35,10 +35,10 @@ class MainActivityTest {
     @Test
     fun onboardingCanBeCompletedAndHomeIsShown() {
         composeRule.onNodeWithTag("onboarding_continue").performClick()
-        composeRule.onNodeWithText("¿Qué te viene bien hoy?").assertIsDisplayed()
-        composeRule.onNodeWithText("TU ESPACIO DE ENTRENAMIENTO").assertIsDisplayed()
-        composeRule.onNodeWithText("TU OBJETIVO ACTUAL").assertIsDisplayed()
-        composeRule.onNodeWithText("TU SIGUIENTE PASO").assertIsDisplayed()
+        composeRule.onNodeWithText("La fuerza se construye.").assertIsDisplayed()
+        composeRule.onNodeWithText("TU PUNTO DE PARTIDA").assertIsDisplayed()
+        composeRule.onNodeWithText("DÓNDE ENTRENAS").assertIsDisplayed()
+        composeRule.onNodeWithTag("home_start_training").assertIsDisplayed()
         composeRule.onNodeWithTag("tab_home").assertExists()
     }
 
@@ -60,7 +60,7 @@ class MainActivityTest {
     fun userCanSelectAnotherTrainingLocationOnHome() {
         composeRule.onNodeWithTag("onboarding_continue").performClick()
         composeRule.onNodeWithText("Urbanización").performClick()
-        composeRule.onNodeWithText("La propuesta tendrá en cuenta el equipamiento disponible en urbanización.").assertExists()
+        composeRule.onNodeWithText("La ubicación seleccionada sirve como contexto. El filtro por inventario real llegará con la persistencia de equipamiento.").assertExists()
     }
 
     @Test
