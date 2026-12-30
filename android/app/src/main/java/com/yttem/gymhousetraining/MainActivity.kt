@@ -310,7 +310,6 @@ private fun HomeScreen(
 @Composable
 private fun TrainingScreen(location: String, routineViewModel: RoutineViewModel, workoutSessionViewModel: WorkoutSessionViewModel) {
     var section by remember { mutableStateOf("SESSION") }
-    var selectedExercise by remember { mutableStateOf<ExerciseCatalogEntry?>(null) }
     var selectedTemplateId by remember { mutableStateOf<String?>(null) }
 
     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
@@ -366,16 +365,11 @@ private fun TrainingScreen(location: String, routineViewModel: RoutineViewModel,
                     routineViewModel,
                     workoutSessionViewModel,
                     location,
-                    initialExerciseName = selectedExercise?.name,
-                    initialExerciseId = selectedExercise?.id,
                     initialTemplateId = selectedTemplateId
                 )
             }
             else -> {
-                ExerciseLibraryCard(onAddExercise = { exercise ->
-                    selectedExercise = exercise
-                    section = "ROUTINES"
-                })
+                ExerciseLibraryCard(onAddExercise = {}, showAddAction = false)
             }
         }
     }
