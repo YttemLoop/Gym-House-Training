@@ -31,12 +31,12 @@ en el desarrollo Android.
 
 El paquete contiene además 77 imágenes JPEG de ejercicios, grupos
 musculares, equipamiento y modalidades, y 9 PNG de pantallas e
-imágenes de apoyo (95 archivos, unos 81 MB descomprimidos). Esas
-imágenes binarias no están en esta carpeta del repositorio: quedan
-organizadas en local junto al paquete original y deben subirse por
-una vía binaria, por ejemplo desde la web de GitHub a
-`docs/diseno/temple-android/assets/`, o incorporarse directamente a
-los recursos de la app cuando se implemente cada pantalla.
+imágenes de apoyo (95 archivos, unos 81 MB descomprimidos). Las 86
+imágenes están completas en `assets/`, subidas desde la web de
+GitHub el 30 de diciembre de 2026 (commits `e135bfa` y `dc38c8a`),
+con nombres únicos que conservan la carpeta de origen. Desde ahí
+pueden incorporarse a los recursos de la app cuando se implemente
+cada pantalla.
 
 ## Cómo usarlo en la app
 
@@ -53,7 +53,6 @@ los recursos de la app cuando se implemente cada pantalla.
 
 ## Qué falta
 
-- Subir las 86 imágenes binarias por vía binaria o a recursos de la app.
 - Elegir la variación de entrenamiento definitiva entre A, B y C.
 - Los componentes que el sistema cita en `components/` no venían en
   el paquete.
