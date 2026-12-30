@@ -2,8 +2,8 @@
 <path android:fillColor="#181B20" android:pathData="M0,0h320v220h-320z"/>
 <path android:fillColor="#22262D" android:pathData="M0,0h190l-78,220h-112z"/>
 <path android:fillColor="#343A43" android:pathData="M248,0h72v220h-145z"/>
-<path android:fillColor="#7FA2FF" android:fillAlpha="0.20" android:pathData="M235,25a76,76 0,1 0,0.1 0"/>
-<path android:fillColor="#E8C468" android:fillAlpha="0.18" android:pathData="M265,155a42,42 0,1 0,0.1 0"/>
+<path android:fillColor="#7FA2FF" android:fillAlpha="0.20" android:pathData="M311,25a76,76 0,1 1,-152 0a76,76 0,1 1,152 0"/>
+<path android:fillColor="#E8C468" android:fillAlpha="0.18" android:pathData="M307,155a42,42 0,1 1,-84 0a42,42 0,1 1,84 0"/>
 <path android:fillColor="#B58AC5" android:pathData="M22,30l38,-18 18,38 -38,18z"/>
 <path android:fillColor="#E8C468" android:pathData="M278,28h18v56h-18z"/>
 <path android:fillColor="#F2EEE6" android:pathData="M155,52a20,20 0,1 0,0.1 0"/>
