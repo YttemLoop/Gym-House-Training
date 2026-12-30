@@ -105,3 +105,5 @@ La prioridad es cerrar el ciclo de entrenamiento sin perder datos antes de ampli
 
 - [x] Añadir tres plantillas semilla editables de rutina (2 días full body, 4 días torso/pierna y 3 sesiones breves).
 - [ ] Diseñar el generador adaptativo con metodología versionada, explicaciones y validación de seguridad; las plantillas no equivalen a un plan personalizado.
+
+- [x] Añadir selector de ejercicios dentro del constructor para no perder borradores al explorar la biblioteca.
