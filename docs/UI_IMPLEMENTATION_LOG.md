@@ -193,3 +193,13 @@ Estado: UI inicial y primer constructor de rutinas añadidos; build y pruebas CI
 - Se mantiene la edición libre cuando la sesión no procede de una rutina.
 - Pendiente: revisión visual en dispositivo (360 dp, escalado de fuente, TalkBack y tema claro/oscuro), pruebas CI y validación de cierre/resumen de sesión.
 - Cierre de sesión: acción con confirmación explícita; al finalizar se muestra un resumen persistido con ejercicios registrados, series, repeticiones, volumen de carga externa y duración. La pantalla distingue el volumen externo y no lo presenta como volumen total corporal.
+
+
+## Iteración FORJA + Temple — 2026-12-30
+
+- La pantalla Inicio incorpora un hero original de FORJA, con ilustración vectorial local (`forja_hero_art.xml`), mensaje motivacional no culpabilizante y CTA directo a entrenar.
+- Entrenar se organiza ahora en tres espacios: Sesión, Rutinas y Biblioteca. La sesión deja de competir visualmente con el constructor de rutinas en una única pantalla larga.
+- La biblioteca inicial incluye 12 ejercicios estructurados por patrón, equipamiento, grupos musculares y descripción breve; admite búsqueda y filtro, y permite preseleccionar un ejercicio en el constructor.
+- El constructor conserva la escritura libre de ejercicios y ahora puede recibir la selección de la biblioteca.
+- Pendiente: fotos/vídeos validados por ejercicio, detalle de técnica, catálogo ampliado y assets por familia de movimiento. La ilustración vectorial es un asset propio, no una fotografía ni una demostración biomecánica.
+- La validación CI #71 detectó errores de compilación en `MainActivityTest.kt` (matcher `assertExists` sin import y uso de `Regex` con un overload de texto que espera `String`). Corregidos en la rama; nueva ejecución pendiente.
