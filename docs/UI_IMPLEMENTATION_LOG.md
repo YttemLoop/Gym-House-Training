@@ -198,7 +198,7 @@ Estado: UI inicial y primer constructor de rutinas añadidos; build y pruebas CI
 ## Iteración FORJA + Temple — 2026-12-30
 
 - La pantalla Inicio incorpora un hero original de FORJA, con ilustración vectorial local (`forja_hero_art.xml`), mensaje motivacional no culpabilizante y CTA directo a entrenar.
-- Entrenar se organiza ahora en tres espacios: Sesión, Rutinas y Biblioteca. La sesión deja de competir visualmente con el constructor de rutinas en una única pantalla larga.
+- Entrenar ofrece dos destinos de navegación, Sesión y Rutinas, con desplazamiento entre secciones sin desmontar el constructor. La Biblioteca se abre dentro del constructor como selector en diálogo, de modo que elegir ejercicios no destruye el borrador.
 - La biblioteca inicial incluye 12 ejercicios estructurados por patrón, equipamiento, grupos musculares y descripción breve; admite búsqueda y filtro, y permite preseleccionar un ejercicio en el constructor.
 - El constructor conserva la escritura libre de ejercicios y ahora puede recibir la selección de la biblioteca.
 - Pendiente: fotos/vídeos validados por ejercicio, detalle de técnica, catálogo ampliado y assets por familia de movimiento. La ilustración vectorial es un asset propio, no una fotografía ni una demostración biomecánica.
