@@ -97,7 +97,30 @@ private val StarterExerciseCatalog = listOf(
     ExerciseCatalogEntry("dead-bug", "Dead bug", "Core", "Suelo", "Core", "Alterna brazo y pierna manteniendo el tronco estable."),
     ExerciseCatalogEntry("calf-raise", "Elevación de gemelos", "Pierna", "Mancuernas opcionales", "Gemelos", "Realiza una pausa breve arriba y baja de forma controlada."),
     ExerciseCatalogEntry("db-curl", "Curl de bíceps", "Brazos", "Mancuernas", "Bíceps", "Mantén el codo estable y evita impulsarte."),
-    ExerciseCatalogEntry("triceps-extension", "Extensión de tríceps", "Brazos", "Mancuerna", "Tríceps", "Usa un recorrido cómodo y controla la fase de descenso.")
+    ExerciseCatalogEntry("triceps-extension", "Extensión de tríceps", "Brazos", "Mancuerna", "Tríceps", "Usa un recorrido cómodo y controla la fase de descenso."),
+    ExerciseCatalogEntry("split-squat", "Sentadilla dividida", "Pierna", "Peso corporal · mancuernas opcionales", "Cuádriceps · glúteos", "Mantén una base estable y desciende solo hasta un rango cómodo."),
+    ExerciseCatalogEntry("reverse-lunge", "Zancada hacia atrás", "Pierna", "Peso corporal · mancuernas opcionales", "Glúteos · cuádriceps", "Da un paso atrás controlado y conserva el equilibrio."),
+    ExerciseCatalogEntry("step-up", "Subida al cajón", "Pierna", "Cajón o banco estable", "Glúteos · cuádriceps", "Usa una altura estable que permita subir sin impulso."),
+    ExerciseCatalogEntry("sumo-squat", "Sentadilla sumo", "Pierna", "Mancuerna opcional", "Aductores · glúteos · cuádriceps", "Coloca los pies en una apertura cómoda y mantén las rodillas alineadas."),
+    ExerciseCatalogEntry("hip-thrust", "Empuje de cadera", "Cadera", "Banco estable · mancuerna opcional", "Glúteos", "Apoya la espalda en una superficie estable y evita arquear la zona lumbar."),
+    ExerciseCatalogEntry("single-leg-glute-bridge", "Puente de glúteo unilateral", "Cadera", "Suelo", "Glúteos", "Eleva la pelvis sin rotar y reduce el recorrido si pierdes estabilidad."),
+    ExerciseCatalogEntry("leg-extension", "Extensión de rodilla en máquina", "Pierna", "Máquina", "Cuádriceps", "Ajusta el eje de la máquina y controla ambos sentidos del movimiento."),
+    ExerciseCatalogEntry("leg-curl", "Curl femoral en máquina", "Pierna", "Máquina", "Isquiosurales", "Ajusta el apoyo y evita movimientos bruscos."),
+    ExerciseCatalogEntry("push-up", "Flexiones", "Empuje", "Suelo", "Pectoral · tríceps · hombros", "Mantén el cuerpo alineado; eleva las manos si necesitas ajustar la dificultad."),
+    ExerciseCatalogEntry("incline-push-up", "Flexiones inclinadas", "Empuje", "Banco o apoyo estable", "Pectoral · tríceps", "Usa un apoyo firme y conserva el control del tronco."),
+    ExerciseCatalogEntry("db-bench-press", "Press de banca con mancuernas", "Empuje", "Mancuernas · banco", "Pectoral · tríceps", "Mantén las muñecas estables y utiliza un recorrido controlado."),
+    ExerciseCatalogEntry("chest-supported-row", "Remo con pecho apoyado", "Tracción", "Banco inclinado · mancuernas", "Espalda · bíceps", "Apoya el torso y evita elevar los hombros al tirar."),
+    ExerciseCatalogEntry("seated-cable-row", "Remo sentado en polea", "Tracción", "Polea", "Espalda · bíceps", "Tracciona sin balancear el tronco y vuelve lentamente."),
+    ExerciseCatalogEntry("face-pull", "Face pull", "Tracción", "Polea · cuerda", "Deltoides posterior · espalda alta", "Lleva la cuerda hacia la cara con control y sin forzar el hombro."),
+    ExerciseCatalogEntry("lateral-raise", "Elevación lateral con mancuernas", "Empuje", "Mancuernas", "Deltoides lateral", "Eleva hasta un rango cómodo sin impulso ni balanceo."),
+    ExerciseCatalogEntry("rear-delt-fly", "Apertura posterior", "Tracción", "Mancuernas · banco opcional", "Deltoides posterior · espalda alta", "Mantén una ligera flexión de codos y evita encoger los hombros."),
+    ExerciseCatalogEntry("hammer-curl", "Curl martillo", "Brazos", "Mancuernas", "Bíceps · braquial · antebrazo", "Mantén las palmas enfrentadas y evita impulsarte."),
+    ExerciseCatalogEntry("cable-triceps-pushdown", "Extensión de tríceps en polea", "Brazos", "Polea · cuerda o barra", "Tríceps", "Mantén los codos cerca del cuerpo y controla el retorno."),
+    ExerciseCatalogEntry("plank", "Plancha frontal", "Core", "Suelo", "Core", "Mantén una posición estable y termina antes de perder la alineación."),
+    ExerciseCatalogEntry("side-plank", "Plancha lateral", "Core", "Suelo", "Oblicuos · core", "Ajusta la palanca apoyando las rodillas si lo necesitas."),
+    ExerciseCatalogEntry("bird-dog", "Bird dog", "Core", "Suelo", "Core · estabilizadores", "Extiende brazo y pierna contrarios sin rotar la pelvis."),
+    ExerciseCatalogEntry("pallof-press", "Press Pallof", "Core", "Polea o banda", "Core", "Resiste la rotación manteniendo una postura cómoda y estable."),
+    ExerciseCatalogEntry("band-pull-apart", "Apertura con banda", "Tracción", "Banda elástica", "Espalda alta · deltoides posterior", "Separa las manos sin elevar los hombros y controla el regreso.")
 )
 
 @OptIn(ExperimentalLayoutApi::class)
