@@ -203,3 +203,5 @@ Estado: UI inicial y primer constructor de rutinas añadidos; build y pruebas CI
 - El constructor conserva la escritura libre de ejercicios y ahora puede recibir la selección de la biblioteca.
 - Pendiente: fotos/vídeos validados por ejercicio, detalle de técnica, catálogo ampliado y assets por familia de movimiento. La ilustración vectorial es un asset propio, no una fotografía ni una demostración biomecánica.
 - La validación CI #71 detectó errores de compilación en `MainActivityTest.kt` (matcher `assertExists` sin import y uso de `Regex` con un overload de texto que espera `String`). Corregidos en la rama; nueva ejecución pendiente.
+
+- Se incorporan tres plantillas de rutina editables (cuerpo completo 2 días, torso/pierna 4 días y sesiones breves 3 días). Al elegir una, se cargan sesiones y ejercicios en el constructor como propuesta de la app; el usuario puede revisar y modificar antes de guardar.
