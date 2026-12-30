@@ -127,3 +127,10 @@ Preferencias configurables:
 - Compartir programas o datos con profesionales mediante nube.
 - Recomendaciones de cargas basadas solo en edad, peso corporal o nivel autodeclarado.
 - Reescritura automática de una rutina profesional.
+
+
+## Biblioteca inicial de ejercicios y acceso desde FORJA — 2026-12-30
+
+La primera biblioteca local de referencia contiene 12 entradas semilla: sentadilla goblet, peso muerto rumano con mancuernas, press de suelo, press inclinado, remo a una mano, jalón al pecho, press de hombros sentado, puente de glúteos, dead bug, elevación de gemelos, curl de bíceps y extensión de tríceps.
+
+Cada entrada semilla expone ID, nombre, patrón, material, grupos musculares y una indicación textual breve. La búsqueda filtra nombre, grupos musculares y material; los filtros se basan en patrón. La acción «Añadir a mi rutina» preselecciona el nombre en el constructor: el usuario revisa y configura series, repeticiones y descanso antes de añadirlo. El catálogo inicial está embebido en la app y no constituye aún una base de datos editable ni un catálogo exhaustivo. Se ampliará a entidades persistidas, variantes, medios validados y favoritos.
