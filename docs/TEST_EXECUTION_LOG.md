@@ -180,3 +180,11 @@ Este documento es el registro de evidencias reales. El plan de pruebas define qu
 - Correcciones realizadas en la rama: import explícito de `assertExists`, matcher por `testTag` para temporizador y búsquedas por texto parcial para versiones de rutina.
 - La pantalla Entrenar también ha cambiado de jerarquía; los tests de constructor ahora seleccionan explícitamente la sección Rutinas.
 - Resultado de la corrección: pendiente de una nueva ejecución CI. No se considera aprobada la suite instrumentada ni la APK nueva como validada.
+
+
+## Iteración FORJA Hub y plantillas — 2026-12-30
+
+- Se añadieron tests instrumentados para el flujo Biblioteca → preselección en constructor y para cargar/guardar una plantilla editable.
+- Se preservan IDs estables de catálogo al pasar un ejercicio desde Biblioteca al constructor; si el usuario cambia manualmente el nombre, se genera la identidad libre correspondiente.
+- El run 52647124378 (#177) aparece pendiente y aún no devuelve jobs. No hay resultado de compilación ni de pruebas para esta iteración.
+- La suite no se declara verde y la PR no se fusiona mientras la validación requerida y la condición mergeable sigan sin resolverse.
