@@ -5,6 +5,7 @@ import androidx.compose.ui.test.assertExists
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextClearance
@@ -156,4 +157,15 @@ class MainActivityTest {
         composeRule.onNodeWithTag("routine_exercise_row_0_0").assertTextContains("press")
         composeRule.onNodeWithTag("routine_exercise_row_0_1").assertTextContains("remo")
     }
+    @Test
+    fun exerciseLibraryCanPreselectAnExerciseIntoRoutineBuilder() {
+        openTraining()
+        composeRule.onNodeWithTag("forja_section_library").performClick()
+        composeRule.onNodeWithText("Encuentra tu movimiento").assertIsDisplayed()
+        composeRule.onNodeWithText("Sentadilla goblet").assertIsDisplayed()
+        composeRule.onAllNodesWithText("Añadir a mi rutina")[0].performScrollTo().performClick()
+        composeRule.onNodeWithTag("routine_exercise_name").assertTextContains("Sentadilla goblet")
+        composeRule.onNodeWithText("Rutinas").assertIsDisplayed()
+    }
+
 }
