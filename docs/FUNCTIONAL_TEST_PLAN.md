@@ -203,3 +203,12 @@ Automatización añadida para ROUT-UI-11 (descanso 601 s) y TMR-UI-13 (preset 12
 - TPL-01: elegir cada plantilla carga sus sesiones y ejercicios correctos en el constructor.
 - TPL-02: la plantilla se guarda como rutina APP_PROPOSAL y aparece en Rutinas guardadas.
 - TPL-03: editar parámetros de la plantilla no modifica otras plantillas ni versiones ya guardadas.
+
+## FORJA visual — iteración de diseño aplicada (2026-12-30)
+- VIS-02 P0: abrir Inicio tras completar onboarding. Esperado: hero FORJA, punto de partida y ubicación, sin bloques duplicados ni dos llamadas principales.
+- VIS-03 P0: abrir Entrenar y editar peso/repeticiones. Esperado: stepper horizontal, teclado numérico, botones accesibles y superficies táctiles de 64 dp.
+- VIS-04 P0: iniciar/pausar/reanudar/posponer/ampliar/finalizar descanso. Esperado: estados legibles, valor temporal destacado y sin iniciar automáticamente otra serie.
+- VIS-05 P1: abrir Progreso sin sesiones finalizadas. Esperado: estado vacío con métricas «—», sin marcas ni volumen ficticios.
+- VIS-06 P1: abrir Progreso tras finalizar una sesión. Pendiente de integración del historial real; no validar métricas hasta conectar consultas persistidas.
+- VIS-07 P1: revisar en pantalla 360 dp, escala de fuente 1.3× y modo claro/oscuro. Esperado: sin recortes, solapamientos ni scroll horizontal.
+- VIS-02 y VIS-05 tienen tests Compose añadidos; toda la suite sigue pendiente de CI y revisión física.
