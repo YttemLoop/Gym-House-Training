@@ -5,10 +5,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -38,7 +40,7 @@ fun ForjaHeroCard(
     onAction: (() -> Unit)? = null
 ) {
     Card(
-        shape = RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp, bottomEnd = 5.dp, bottomStart = 22.dp),
+        shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp, bottomEnd = 4.dp, bottomStart = 20.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
         border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.32f))
     ) {
@@ -50,15 +52,20 @@ fun ForjaHeroCard(
             Image(
                 painter = painterResource(R.drawable.forja_hero_art),
                 contentDescription = "Ilustración FORJA: atleta levantando una barra entre formas geométricas",
-                modifier = Modifier.size(width = 116.dp, height = 150.dp),
-                contentScale = ContentScale.Crop
+                modifier = Modifier.size(width = 104.dp, height = 128.dp),
+                contentScale = ContentScale.Fit
             )
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(7.dp)) {
                 Text(eyebrow, style = MaterialTheme.typography.labelSmall, color = TempleTokens.action)
                 Text(title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                 Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 if (actionLabel != null && onAction != null) {
-                    Button(onClick = onAction, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(10.dp)) {
+                    Button(
+                        onClick = onAction,
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
+                        colors = ButtonDefaults.buttonColors(containerColor = TempleTokens.action, contentColor = TempleTokens.onAction),
+                        shape = RoundedCornerShape(topStart = 12.dp, topEnd = 12.dp, bottomEnd = 4.dp, bottomStart = 12.dp)
+                    ) {
                         Text(actionLabel)
                     }
                 }
