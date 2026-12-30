@@ -134,3 +134,8 @@ Preferencias configurables:
 La primera biblioteca local de referencia contiene 12 entradas semilla: sentadilla goblet, peso muerto rumano con mancuernas, press de suelo, press inclinado, remo a una mano, jalón al pecho, press de hombros sentado, puente de glúteos, dead bug, elevación de gemelos, curl de bíceps y extensión de tríceps.
 
 Cada entrada semilla expone ID, nombre, patrón, material, grupos musculares y una indicación textual breve. La búsqueda filtra nombre, grupos musculares y material; los filtros se basan en patrón. La acción «Añadir a mi rutina» preselecciona el nombre en el constructor: el usuario revisa y configura series, repeticiones y descanso antes de añadirlo. El catálogo inicial está embebido en la app y no constituye aún una base de datos editable ni un catálogo exhaustivo. Se ampliará a entidades persistidas, variantes, medios validados y favoritos.
+
+
+## Plantillas iniciales — implementación semilla (2026-12-30)
+
+Se han incorporado tres plantillas de partida: cuerpo completo de 2 días, torso/pierna de 4 días y sesiones breves de 3 días. Se cargan en el constructor con modalidad `APP_PROPOSAL`; no se activan ni guardan automáticamente. Cada plantilla tiene sesiones y ejercicios con series, rangos de repeticiones y descansos orientativos, sin cargas inventadas. El usuario puede editar el contenido antes de guardar una versión local. Estas plantillas son ejemplos editables, no recomendaciones individualizadas ni prescripciones profesionales. La lógica de generación adaptativa continúa pendiente.
