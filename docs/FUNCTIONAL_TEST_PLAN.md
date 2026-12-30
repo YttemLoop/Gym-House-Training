@@ -221,3 +221,7 @@ Automatización añadida para ROUT-UI-11 (descanso 601 s) y TMR-UI-13 (preset 12
 - LIB-08: revisar los filtros de patrón. Esperado: todos los ejercicios quedan clasificados en una de las categorías disponibles; no hay categorías sin resultados por error de etiqueta.
 - Test Compose automatizado añadido para el contador y dos ejercicios nuevos; pendiente de ejecución CI.
 - Pendiente de validación manual: correspondencia entre material y variantes, legibilidad de descripciones, TalkBack y escalado de fuente.
+
+- LIB-09: seleccionar cada filtro de material (mancuernas, peso corporal, polea, máquina, banda, banco y suelo). Esperado: solo aparecen ejercicios cuyo material declarado coincide; al volver a «Todo el material» se restaura el catálogo completo.
+- LIB-10: combinar filtro de material, patrón y búsqueda textual. Esperado: se aplican los tres criterios conjuntamente y el estado vacío es comprensible.
+- Test Compose automatizado añadido para el filtro Máquina; pendiente de CI.
