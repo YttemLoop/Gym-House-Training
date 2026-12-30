@@ -39,9 +39,9 @@ Relaciones: rutina → versión → día → ejercicio; sesión → ejercicio de
 
 La migración explícita `MIGRATION_1_2` conserva las cuatro tablas de rutinas y añade las tres tablas de ejecución; no se utiliza destructive migration. El schema se exporta desde KSP a `android/app/schemas` y CI comprueba la versión 2.
 
-La UI FORJA abre o recupera una sesión activa al entrar en Entrenar, muestra el estado, registra/edita/deshace series y permite pausar/reanudar. Los datos se guardan en Room y se recuperan al recrear la vista o reabrir la base local. La sesión libre todavía no está conectada a rutinas guardadas, inventario ni catálogo.
+La UI FORJA abre o recupera una sesión activa, muestra el estado, registra/edita/deshace series y permite pausar/reanudar/finalizar con resumen de la sesión actual. La sesión puede iniciarse libre o desde una sesión de una rutina guardada; en este último caso conserva el ID de rutina/versión y snapshots de ejercicios/objetivos. Los datos se guardan en Room y se recuperan al recrear la vista o reabrir la base local. El catálogo y el inventario aún no se persisten ni se usan para validar compatibilidad de una sesión.
 
-**Límites de la versión 2:** no están conectados a UI la finalización/resumen de sesión ni la recuperación de una sesión finalizada como nuevo entrenamiento; el temporizador aún no escribe/recupera su estado aunque la entidad reserva sus campos. No hay todavía persistencia de perfil, preferencias, ubicaciones, inventario ni exportación/importación. Migración y tests instrumentados deben pasar CI antes de declarar esta versión validada.
+**Límites de la versión 2:** el resumen se muestra al finalizar la sesión actual, pero todavía no existe una pantalla de historial de sesiones terminadas ni una analítica real de progreso. El temporizador aún no escribe/recupera su estado aunque la entidad reserva sus campos. No hay todavía persistencia de perfil, preferencias, ubicaciones, inventario, catálogo de ejercicios ni exportación/importación. Migración y tests instrumentados deben pasar CI antes de declarar esta versión validada.
 
 ## Reglas de integridad
 - Cada cambio crea una RoutineVersion nueva; nunca actualizar versiones utilizadas por sesiones anteriores.
@@ -62,3 +62,10 @@ La UI FORJA abre o recupera una sesión activa al entrar en Entrenar, muestra el
 - v4: catálogo y preferencias de ejercicio.
 - v5: planificación, sesiones y series realizadas.
 - Las versiones anteriores deben conservarse; nunca usar fallback destructivo en producción.
+
+
+## Biblioteca y plantillas semilla — 2026-12-30
+
+- El catálogo inicial de 12 ejercicios se encuentra en código (`StarterExerciseCatalog`), no en Room. Cada entrada tiene ID estable, nombre, patrón, material, grupos musculares y una nota descriptiva breve. La selección desde Biblioteca pasa el ID al constructor para evitar crear identidades distintas para el mismo ejercicio.
+- Tres plantillas de rutina se definen en `StarterRoutineTemplates`: full body 2 días, torso/pierna 4 días y sesiones breves 3 días. Se cargan como `APP_PROPOSAL` editable y solo se guardan cuando el usuario confirma el borrador.
+- Evolución propuesta: `exercise_definitions` + `exercise_variants` + `exercise_media` + `exercise_tags`; seeds versionados y migrables. Separar identidad de ejercicio de variante/equipamiento y mantener snapshots de nombre/variante en sesiones históricas. No guardar fotos o vídeos como blobs en Room; usar recursos locales o referencias con licencia y versión.
