@@ -224,3 +224,12 @@ Este documento es el registro de evidencias reales. El plan de pruebas define qu
 - Run PR #212 (`52747115870`), commit de PR `9e8733a7ebf818943f749a140c2f48e91f54c54c`: build/unit tests **in_progress** en la última consulta; no se declara resultado final.
 - La APK publicada por #209 incluye el catálogo de 35 ejercicios y filtros de equipamiento. La nueva convención de nombre se aplicará a las ejecuciones posteriores al cambio de workflow; la APK actual aún puede conservar el nombre anterior.
 - La suite instrumentada debe terminar antes de considerar validada la campaña. Build y unit tests verdes no equivalen a validación funcional completa.
+
+
+## Convención de APK versionada — seguimiento de CI
+
+- Workflow reparado y simplificado en commit `758b38c403509b6af4553a5efb130550d84cc815`.
+- Nombre previsto: `Gym-House-Training-v0.1.0-debug-build{run_number}.apk`.
+- La publicación de `latest-dev` elimina el APK anterior de desarrollo y publica un único asset versionado; se conserva el enlace de descarga directa al asset actual.
+- La convención aún no está validada por una ejecución posterior al cambio. No anunciar un nombre de archivo versionado como publicado hasta que el run termine con build/unit success y el asset se verifique.
+- La PR #1 sigue abierta; el estado de mergeability ha cambiado a `false` en la última lectura y debe revisarse antes de cualquier integración. No se fuerza el merge.
