@@ -193,6 +193,27 @@ fun ForjaSessionCard(viewModel: WorkoutSessionViewModel, currentLocation: String
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
+                    exercise?.plannedSets?.takeIf { it > 0 }?.let { plannedSets ->
+                        val progress = (completedSets.size.toFloat() / plannedSets.toFloat()).coerceIn(0f, 1f)
+                        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween
+                            ) {
+                                Text("SERIES COMPLETADAS", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                Text("${completedSets.size} / $plannedSets", style = MaterialTheme.typography.labelMedium, color = TempleTokens.action)
+                            }
+                            Box(
+                                modifier = Modifier.fillMaxWidth().heightIn(min = 6.dp)
+                                    .background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(999.dp))
+                            ) {
+                                Box(
+                                    modifier = Modifier.fillMaxWidth(progress).heightIn(min = 6.dp)
+                                        .background(TempleTokens.action, RoundedCornerShape(999.dp))
+                                )
+                            }
+                        }
+                    }
                 }
 
                 Card(
