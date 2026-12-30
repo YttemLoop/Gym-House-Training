@@ -158,14 +158,23 @@ class MainActivityTest {
         composeRule.onNodeWithTag("routine_exercise_row_0_1").assertTextContains("remo")
     }
     @Test
-    fun exerciseLibraryCanPreselectAnExerciseIntoRoutineBuilder() {
+    fun exerciseLibraryCanPreselectAnExerciseWithoutLeavingTheRoutineDraft() {
         openTraining()
-        composeRule.onNodeWithTag("forja_section_library").performClick()
+        composeRule.onNodeWithTag("forja_section_routines").performClick()
+        composeRule.onNodeWithTag("routine_open_exercise_library").performScrollTo().performClick()
         composeRule.onNodeWithText("Encuentra tu movimiento").assertIsDisplayed()
         composeRule.onNodeWithText("Sentadilla goblet").assertIsDisplayed()
         composeRule.onAllNodesWithText("Añadir a mi rutina")[0].performScrollTo().performClick()
         composeRule.onNodeWithTag("routine_exercise_name").assertTextContains("Sentadilla goblet")
-        composeRule.onNodeWithText("Rutinas").assertIsDisplayed()
+        composeRule.onNodeWithTag("routine_add_exercise").assertIsEnabled()
+    }
+
+    @Test
+    fun exerciseLibraryTabIsAvailableForBrowsing() {
+        openTraining()
+        composeRule.onNodeWithTag("forja_section_library").performClick()
+        composeRule.onNodeWithText("Encuentra tu movimiento").assertIsDisplayed()
+        composeRule.onNodeWithText("12 ejercicios").assertExists()
     }
 
     @Test
