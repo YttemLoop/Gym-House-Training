@@ -176,8 +176,8 @@ class MainActivityTest {
         val routineName = composeRule.onNodeWithTag("routine_name")
         routineName.performScrollTo().performTextClearance()
         routineName.performTextInput("Borrador persistente")
-        composeRule.onNodeWithTag("forja_section_session").performClick()
-        composeRule.onNodeWithTag("forja_section_routines").performClick()
+        composeRule.onNodeWithTag("forja_section_session").performScrollTo().performClick()
+        composeRule.onNodeWithTag("forja_section_routines").performScrollTo().performClick()
         composeRule.onNodeWithTag("routine_name").assertTextContains("Borrador persistente")
     }
 
