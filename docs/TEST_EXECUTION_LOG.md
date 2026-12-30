@@ -188,3 +188,10 @@ Este documento es el registro de evidencias reales. El plan de pruebas define qu
 - Se preservan IDs estables de catálogo al pasar un ejercicio desde Biblioteca al constructor; si el usuario cambia manualmente el nombre, se genera la identidad libre correspondiente.
 - El run 52647124378 (#177) aparece pendiente y aún no devuelve jobs. No hay resultado de compilación ni de pruebas para esta iteración.
 - La suite no se declara verde y la PR no se fusiona mientras la validación requerida y la condición mergeable sigan sin resolverse.
+
+
+## Estado de validación tras FORJA Hub — 2026-12-30
+
+- La ejecución #177 (run 52647124378) y la ejecución #185 (run 52647445284) aparecen pendientes en GitHub Actions; al último chequeo no devuelven jobs. No hay evidencia de que el código más reciente haya sido compilado ni probado por CI.
+- Se añadieron y actualizaron pruebas para: selector de biblioteca en diálogo, carga/guardado de plantillas y conservación del borrador al alternar Sesión/Rutinas.
+- La PR #1 continúa abierta y GitHub devuelve `mergeable=false`; no se ha fusionado.
