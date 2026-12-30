@@ -214,3 +214,13 @@ Este documento es el registro de evidencias reales. El plan de pruebas define qu
 - Run de validación de la corrección: 52746682571, iniciado para el commit 532d9cc046c8665f57db26430a295e9aa7859764. Ese run valida la configuración y el código existente en ese commit, no los commits posteriores del catálogo.
 - Biblioteca ampliada de 12 a 35 movimientos; test Compose añadido para contador y nuevos ejercicios. Los commits posteriores requieren su propia ejecución CI.
 - No se declara APK nueva hasta confirmar que la ejecución correspondiente al último commit termina correctamente y el asset se puede descargar.
+
+
+## Identificación de APK y campaña CI — 2026-12-30
+
+- Convención de nombre incorporada al workflow: `Gym-House-Training-v{versionName}-debug-build{run_number}.apk`. La versión funcional procede de `android/app/build.gradle.kts`; el número de build identifica la ejecución de GitHub Actions.
+- Se mantiene el enlace estable `latest-dev`, cuyo asset se reemplaza con la APK nombrada de cada build de desarrollo correcto.
+- Run push #209 (`52747074616`), commit `8d5613ed249ea27c37fc417d96b3e0ea19a23579`: build, tests unitarios, schema Room, artifact y publicación de latest-dev **success**. Job instrumentado seguía **in_progress** en la última consulta.
+- Run PR #212 (`52747115870`), commit de PR `9e8733a7ebf818943f749a140c2f48e91f54c54c`: build/unit tests **in_progress** en la última consulta; no se declara resultado final.
+- La APK publicada por #209 incluye el catálogo de 35 ejercicios y filtros de equipamiento. La nueva convención de nombre se aplicará a las ejecuciones posteriores al cambio de workflow; la APK actual aún puede conservar el nombre anterior.
+- La suite instrumentada debe terminar antes de considerar validada la campaña. Build y unit tests verdes no equivalen a validación funcional completa.
