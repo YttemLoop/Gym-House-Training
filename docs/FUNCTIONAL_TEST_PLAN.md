@@ -225,3 +225,6 @@ Automatización añadida para ROUT-UI-11 (descanso 601 s) y TMR-UI-13 (preset 12
 - LIB-09: seleccionar cada filtro de material (mancuernas, peso corporal, polea, máquina, banda, banco y suelo). Esperado: solo aparecen ejercicios cuyo material declarado coincide; al volver a «Todo el material» se restaura el catálogo completo.
 - LIB-10: combinar filtro de material, patrón y búsqueda textual. Esperado: se aplican los tres criterios conjuntamente y el estado vacío es comprensible.
 - Test Compose automatizado añadido para el filtro Máquina; pendiente de CI.
+
+- ROUT-23 P1: desplegar la vista previa de una plantilla. Esperado: muestra días, ejercicios, series, rango de repeticiones y descanso sin aplicar ni sustituir el borrador.
+- ROUT-24 P1: cerrar la vista previa y desplegar otra. Esperado: solo queda una plantilla expandida y la acción de aplicar sigue siendo explícita.
