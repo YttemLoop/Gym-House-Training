@@ -169,7 +169,7 @@ fun RoutineBuilderCard(
                 value = routineName,
                 onValueChange = { routineName = it },
                 label = { Text("Nombre de la rutina") },
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().testTag("routine_name"),
                 singleLine = true
             )
             Text("¿Cómo quieres crearla?", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
