@@ -87,3 +87,20 @@ Añadir cada decisión con fecha, contexto, alternativas y consecuencias. No bor
 - Motivo: evitar pérdida de entrenamiento y preservar el contexto exacto de lo realizado aunque cambien rutinas o catálogo.
 - Consecuencia: migración explícita `MIGRATION_1_2`, sin borrado destructivo. FORJA abre/recupera sesión activa, registra/edita/deshace series y pausa/reanuda. La integración con rutina, ubicación persistida, temporizador persistente, cierre/resumen, historial y exportación quedan pendientes.
 - Unidad de carga actual: kg en sesión libre; paso de UI provisional de 0,5 kg. Debe integrarse con preferencias e inventario antes de ofrecer configuración avanzada.
+
+
+## D-017 — Separar biblioteca, plantillas, rutinas y ejecución
+
+- **Fecha:** 2026-12-30
+- **Estado:** adoptada para la implementación inicial.
+- **Decisión:** la biblioteca define ejercicios y variantes; las plantillas son puntos de partida editables; las rutinas guardadas contienen sesiones y ejercicios ordenados; FORJA ejecuta una sesión libre o un snapshot de una versión de rutina.
+- **Motivo:** evitar mezclar catálogo, programación y ejecución. El historial debe registrar lo realizado, sin que editar la rutina reescriba sesiones pasadas.
+- **Consecuencia:** la biblioteca inicial y las plantillas semilla se mantienen separadas del esquema Room actual; el usuario puede crear/editar rutinas y guardar versiones. La futura biblioteca persistente tendrá IDs estables y metadatos estructurados.
+
+## D-018 — Mantener el borrador al navegar por FORJA
+
+- **Fecha:** 2026-12-30
+- **Estado:** adoptada.
+- **Decisión:** Sesión y Rutinas permanecen compuestas en la misma pantalla y la navegación desplaza a la sección elegida. La biblioteca se abre en un diálogo desde el constructor.
+- **Motivo:** no destruir el estado local del borrador al cambiar de sección o elegir un ejercicio.
+- **Consecuencia:** el selector no guarda automáticamente; devuelve ID y nombre del ejercicio al editor. El usuario confirma los parámetros y guarda la versión.
