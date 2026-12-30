@@ -42,7 +42,8 @@ fun RoutineBuilderCard(
     viewModel: RoutineViewModel,
     workoutSessionViewModel: WorkoutSessionViewModel,
     currentLocation: String,
-    initialExerciseName: String? = null
+    initialExerciseName: String? = null,
+    initialTemplateId: String? = null
 ) {
     val persistedState by viewModel.uiState.collectAsStateWithLifecycle()
     var routineId by remember { mutableStateOf("routine-${UUID.randomUUID()}") }
@@ -71,6 +72,23 @@ fun RoutineBuilderCard(
             exerciseName = initialExerciseName
             entryError = null
         }
+    }
+
+    LaunchedEffect(initialTemplateId) {
+        val template = StarterRoutineTemplates.firstOrNull { it.id == initialTemplateId } ?: return@LaunchedEffect
+        routineId = "routine-${UUID.randomUUID()}"
+        isEditingSavedRoutine = false
+        loadedVersionId = null
+        savedVersionDays = emptyList()
+        savedVersionName = template.name
+        routineName = template.name
+        mode = RoutineMode.APP_PROPOSAL
+        fidelity = RoutineFidelity.FAITHFUL
+        professionalSource = ""
+        days.clear()
+        days.addAll(template.days)
+        selectedDayIndex = 0
+        clearEditor()
     }
 
     LaunchedEffect(persistedState.loadedVersion) {
