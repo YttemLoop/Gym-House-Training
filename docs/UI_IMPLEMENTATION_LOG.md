@@ -205,3 +205,5 @@ Estado: UI inicial y primer constructor de rutinas añadidos; build y pruebas CI
 - La validación CI #71 detectó errores de compilación en `MainActivityTest.kt` (matcher `assertExists` sin import y uso de `Regex` con un overload de texto que espera `String`). Corregidos en la rama; nueva ejecución pendiente.
 
 - Se incorporan tres plantillas de rutina editables (cuerpo completo 2 días, torso/pierna 4 días y sesiones breves 3 días). Al elegir una, se cargan sesiones y ejercicios en el constructor como propuesta de la app; el usuario puede revisar y modificar antes de guardar.
+
+- El constructor incorpora un selector de biblioteca en diálogo: permite elegir un ejercicio sin abandonar la edición del borrador. La pestaña Biblioteca queda como espacio de exploración, evitando que navegar entre secciones destruya el estado local del constructor.
