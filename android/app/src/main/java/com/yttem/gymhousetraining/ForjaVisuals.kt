@@ -93,7 +93,7 @@ private val StarterExerciseCatalog = listOf(
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun ExerciseLibraryCard(onAddExercise: (ExerciseCatalogEntry) -> Unit) {
+fun ExerciseLibraryCard(onAddExercise: (ExerciseCatalogEntry) -> Unit, showAddAction: Boolean = true) {
     var query by remember { mutableStateOf("") }
     var selectedPattern by remember { mutableStateOf("Todos") }
     val patterns = listOf("Todos", "Pierna", "Bisagra", "Empuje", "Tracción", "Cadera", "Core", "Brazos")
@@ -135,14 +135,21 @@ fun ExerciseLibraryCard(onAddExercise: (ExerciseCatalogEntry) -> Unit) {
                     Text("${exercise.pattern} · ${exercise.equipment}", style = MaterialTheme.typography.labelSmall, color = TempleTokens.action)
                     Text(exercise.muscles, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Text(exercise.description, style = MaterialTheme.typography.bodySmall)
-                    OutlinedButton(onClick = { onAddExercise(exercise) }, modifier = Modifier.fillMaxWidth()) {
-                        Text("Añadir a mi rutina")
+                    if (showAddAction) {
+                        OutlinedButton(onClick = { onAddExercise(exercise) }, modifier = Modifier.fillMaxWidth()) {
+                            Text("Añadir a mi rutina")
+                        }
                     }
                 }
             }
         }
         if (filtered.isEmpty()) Text("No hay ejercicios con esos filtros. Prueba otra búsqueda.", style = MaterialTheme.typography.bodyMedium)
-        Text("Los ejercicios son una biblioteca inicial de referencia. Revisa la técnica y adapta el movimiento a tus posibilidades.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(
+            if (showAddAction) "Los ejercicios son una biblioteca inicial de referencia. Revisa la técnica y adapta el movimiento a tus posibilidades."
+            else "Explora el catálogo aquí. Para insertar un ejercicio sin perder tu borrador, usa el selector de biblioteca dentro del constructor de rutinas.",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
     }
 }
 
