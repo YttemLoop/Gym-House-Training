@@ -241,3 +241,6 @@ Estado: UI inicial y primer constructor de rutinas añadidos; build y pruebas CI
 
 - Navegación inferior: se unifica el fondo con la superficie Temple y el destino seleccionado usa el tono de acción paja; cabecera renombrada a GYM HOUSE TRAINING / FORJA.
 - Sesión: cuando el ejercicio tiene series planificadas, se muestra una barra horizontal con el progreso real de series registradas; no se inventa una meta cuando la rutina no la define.
+
+- Progreso: sustituido el placeholder genérico por una pantalla FORJA con jerarquía propia, panel de historial, métricas vacías explícitas y criterio de comparación justa. Las cifras se muestran como «—» hasta que existan sesiones finalizadas; no se simulan marcas ni volumen.
+- Prueba Compose añadida para verificar el estado vacío del progreso.
