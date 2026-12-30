@@ -31,6 +31,7 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
@@ -207,20 +208,27 @@ private fun MainShell(
             TopAppBar(
                 title = {
                     Column {
-                        Text("GYM HOUSE", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
-                        Text("Training", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                        Text("GYM HOUSE TRAINING", style = MaterialTheme.typography.labelSmall, color = TempleTokens.action, fontWeight = FontWeight.Bold)
+                        Text("FORJA", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                     }
                 }
             )
         },
         bottomBar = {
-            NavigationBar {
+            NavigationBar(containerColor = MaterialTheme.colorScheme.surface) {
                 MainTab.entries.forEach { tab ->
                     NavigationBarItem(
                         selected = selectedTab == tab,
                         onClick = { onTabChange(tab) },
                         icon = { Text(tab.marker, style = MaterialTheme.typography.titleLarge) },
                         label = { Text(tab.label) },
+                        colors = NavigationBarItemDefaults.colors(
+                            selectedIconColor = TempleTokens.action,
+                            selectedTextColor = TempleTokens.action,
+                            indicatorColor = MaterialTheme.colorScheme.surfaceVariant,
+                            unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                            unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
+                        ),
                         modifier = Modifier.testTag("tab_${tab.name.lowercase()}")
                     )
                 }
