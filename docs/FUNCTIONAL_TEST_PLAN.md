@@ -194,7 +194,7 @@ Automatización añadida para ROUT-UI-11 (descanso 601 s) y TMR-UI-13 (preset 12
 - HUB-02: iniciar desde Inicio abre FORJA.
 - LIB-01: búsqueda por nombre, músculo o equipamiento devuelve coincidencias.
 - LIB-02: filtros por patrón (pierna, bisagra, empuje, tracción, cadera, core y brazos) limitan resultados.
-- LIB-03: «Añadir a mi rutina» abre el constructor con el ejercicio preseleccionado, sin guardarlo ni crear series automáticamente.
+- LIB-03: desde el constructor, abrir el selector de biblioteca preselecciona el ejercicio sin abandonar ni perder el borrador; no guarda ni crea series automáticamente.
 - LIB-04: búsqueda sin coincidencias presenta un estado vacío explicativo.
 - VIS-01: ilustración local FORJA se carga en modo oscuro y claro sin red ni permiso.
 - Todos los casos quedan pendientes de ejecución en emulador y dispositivo físico.
