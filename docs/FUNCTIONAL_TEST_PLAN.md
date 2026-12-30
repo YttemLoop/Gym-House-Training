@@ -198,3 +198,7 @@ Automatización añadida para ROUT-UI-11 (descanso 601 s) y TMR-UI-13 (preset 12
 - LIB-04: búsqueda sin coincidencias presenta un estado vacío explicativo.
 - VIS-01: ilustración local FORJA se carga en modo oscuro y claro sin red ni permiso.
 - Todos los casos quedan pendientes de ejecución en emulador y dispositivo físico.
+
+- TPL-01: elegir cada plantilla carga sus sesiones y ejercicios correctos en el constructor.
+- TPL-02: la plantilla se guarda como rutina APP_PROPOSAL y aparece en Rutinas guardadas.
+- TPL-03: editar parámetros de la plantilla no modifica otras plantillas ni versiones ya guardadas.
