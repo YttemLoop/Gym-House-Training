@@ -205,3 +205,12 @@ Este documento es el registro de evidencias reales. El plan de pruebas define qu
 - Tests Compose añadidos/actualizados para Inicio y estado vacío de Progreso.
 - Build y tests de esta revisión: pendientes. GitHub Actions run 52733301890 aparecía pending y sin jobs en el último chequeo; no se ha podido confirmar compilación.
 - No se ha generado APK nueva ni se ha actualizado `latest-dev`. La APK publicada sigue siendo anterior a los cambios FORJA descritos.
+
+
+## Corrección de CI y ampliación de catálogo — 2026-12-30
+
+- Causa identificada de la ausencia de runs en la PR: el workflow escuchaba los eventos opened, reopened y ready_for_review, pero no synchronize; por tanto, nuevos commits sobre una PR ya abierta no disparaban validación. El evento push tampoco incluía la rama de trabajo actual para publicación de release.
+- Workflow actualizado: añade synchronize y publica latest-dev desde feature/compose-onboarding-home-shell tras build y tests unitarios.
+- Run de validación de la corrección: 52746682571, iniciado para el commit 532d9cc046c8665f57db26430a295e9aa7859764. Ese run valida la configuración y el código existente en ese commit, no los commits posteriores del catálogo.
+- Biblioteca ampliada de 12 a 35 movimientos; test Compose añadido para contador y nuevos ejercicios. Los commits posteriores requieren su propia ejecución CI.
+- No se declara APK nueva hasta confirmar que la ejecución correspondiente al último commit termina correctamente y el asset se puede descargar.
