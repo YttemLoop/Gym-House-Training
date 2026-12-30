@@ -70,7 +70,6 @@ fun RoutineBuilderCard(
 
     LaunchedEffect(initialExerciseName, initialExerciseId) {
         if (!initialExerciseName.isNullOrBlank()) {
-            mode = RoutineMode.PERSONAL
             exerciseName = initialExerciseName
             selectedCatalogExerciseId = initialExerciseId
             entryError = null
