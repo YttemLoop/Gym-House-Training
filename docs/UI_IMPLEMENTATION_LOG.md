@@ -254,3 +254,11 @@ Estado: UI inicial y primer constructor de rutinas añadidos; build y pruebas CI
 - Se añade prueba Compose para verificar el tamaño del catálogo y localizar movimientos añadidos.
 - El contenido es informativo, no una prescripción ni una biblioteca clínica. Las descripciones no sustituyen aprendizaje técnico supervisado.
 - Pendiente: media validada por ejercicio, instrucciones por pasos, errores frecuentes, variantes/equivalencias revisadas, favoritos, ejercicios personalizados y filtros por inventario real.
+
+
+## Filtro por equipamiento — 2026-12-30
+
+- La biblioteca incorpora un segundo eje de filtrado por material: mancuernas, peso corporal, polea, máquina, banda, banco y suelo.
+- Los filtros de patrón y equipamiento se combinan con la búsqueda por nombre, grupos musculares y material.
+- No se infiere que el usuario disponga del material: el filtro sirve para explorar y preparar una rutina. La comprobación contra inventarios reales por ubicación queda pendiente.
+- Se añade prueba Compose para comprobar que seleccionar Máquina muestra ejercicios de máquina y excluye movimientos incompatibles.
