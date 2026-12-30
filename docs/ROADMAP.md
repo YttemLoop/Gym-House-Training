@@ -96,7 +96,7 @@ La prioridad es cerrar el ciclo de entrenamiento sin perder datos antes de ampli
 
 ## Actualización 2026-12-30 — FORJA / Temple
 
-- [x] Reorganizar Entrenar en Sesión, Rutinas y Biblioteca.
+- [x] Reorganizar Entrenar en Sesión y Rutinas, con biblioteca integrada en el constructor.
 - [x] Añadir ilustración motivacional vectorial offline y hero de Inicio.
 - [x] Catálogo semilla de 12 ejercicios con búsqueda/filtros y enlace al constructor.
 - [ ] Integrar biblioteca con entidades persistidas, variantes y medios de técnica validados.
