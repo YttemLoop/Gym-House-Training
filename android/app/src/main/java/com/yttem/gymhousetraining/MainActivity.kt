@@ -254,20 +254,27 @@ private fun HomeScreen(
     onStart: () -> Unit
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
-        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        ForjaHeroCard(
+            eyebrow = "GYM HOUSE TRAINING · TEMPLE",
+            title = "Hazte más fuerte. A tu manera.",
+            subtitle = "Tu plan se adapta a tu tiempo, tu material y cómo te encuentras.",
+            actionLabel = "ABRIR FORJA",
+            onAction = onStart
+        )
+        Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
             Text("TU ESPACIO DE ENTRENAMIENTO", style = MaterialTheme.typography.labelMedium, color = TempleTokens.action)
             Text("¿Qué te viene bien hoy?", style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold)
-            Text("Tu plan es una propuesta, no una obligación.", style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text("No necesitas hacerlo perfecto. Solo encontrar el siguiente paso que encaje contigo.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         Card(
-            shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp, bottomEnd = 4.dp, bottomStart = 20.dp),
+            shape = RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp, bottomEnd = 4.dp, bottomStart = 18.dp),
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
             border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.28f))
         ) {
-            Column(Modifier.fillMaxWidth().padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text("TU OBJETIVO ACTUAL", style = MaterialTheme.typography.labelMedium, color = TempleTokens.action)
-                Text(goal, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-                Text("$experience · $days · $minutes", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Column(Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("TU OBJETIVO", style = MaterialTheme.typography.labelMedium, color = TempleTokens.action)
+                Text(goal, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                Text("$experience · $days · $minutes", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Text("Ajustaremos cada sesión al tiempo y a cómo te encuentres hoy.", style = MaterialTheme.typography.bodyMedium)
             }
         }
@@ -278,25 +285,23 @@ private fun HomeScreen(
                     FilterChip(selected = location == place, onClick = { onLocationChange(place) }, label = { Text(place) })
                 }
             }
+            Text("La propuesta tendrá en cuenta el equipamiento disponible en ${location.lowercase()}.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         Card(
-            shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp, bottomEnd = 4.dp, bottomStart = 20.dp),
+            shape = RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp, bottomEnd = 4.dp, bottomStart = 18.dp),
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.30f))
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.28f))
         ) {
-            Column(Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Column(Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text("TU SIGUIENTE PASO", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
-                Text("Sesión adaptable de cuerpo completo", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-                Text("La propuesta tendrá en cuenta el equipamiento disponible en ${location.lowercase()}.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("Entrena, descansa o prepara tu rutina", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                Text("Puedes empezar una sesión libre, elegir una rutina guardada o construir una nueva.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Button(
                     onClick = onStart,
                     colors = ButtonDefaults.buttonColors(containerColor = TempleTokens.action, contentColor = TempleTokens.onAction),
-                    shape = RoundedCornerShape(topStart = 12.dp, topEnd = 12.dp, bottomEnd = 4.dp, bottomStart = 12.dp),
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 60.dp).testTag("home_start_training")
-                ) {
-                    Text("VER MI ENTRENAMIENTO", fontWeight = FontWeight.Bold)
-                }
-                Text("También puedes elegir una sesión corta o descansar. No tienes que recuperar entrenamientos pendientes.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    shape = RoundedCornerShape(12.dp),
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 58.dp).testTag("home_start_training")
+                ) { Text("ENTRAR EN FORJA", fontWeight = FontWeight.Bold) }
             }
         }
     }
@@ -304,6 +309,9 @@ private fun HomeScreen(
 
 @Composable
 private fun TrainingScreen(location: String, routineViewModel: RoutineViewModel, workoutSessionViewModel: WorkoutSessionViewModel) {
+    var section by remember { mutableStateOf("SESSION") }
+    var selectedExercise by remember { mutableStateOf<String?>(null) }
+
     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -312,138 +320,56 @@ private fun TrainingScreen(location: String, routineViewModel: RoutineViewModel,
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
                 Text("FORJA", style = MaterialTheme.typography.labelLarge, color = TempleTokens.action)
-                Text("Tu sesión", style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold)
+                Text("Entrena a tu manera", style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold)
             }
             Text(location.uppercase(), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        Text("Entrena con intención. Ajusta cada serie a cómo te encuentras hoy.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        ForjaSessionCard(workoutSessionViewModel, location)
-        RestTimerCard()
-        RoutineBuilderCard(routineViewModel, workoutSessionViewModel, location)
-    }
-}
-
-
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-private fun RestTimerCard() {
-    val timer = remember { RestTimerEngine { SystemClock.elapsedRealtime() } }
-    var timerSnapshot by remember { mutableStateOf(timer.snapshot()) }
-    var durationText by remember { mutableStateOf("90") }
-    val durationSeconds = durationText.toIntOrNull()?.takeIf { it in 1..600 }
-
-    LaunchedEffect(timerSnapshot.status) {
-        while (timerSnapshot.status == RestTimerStatus.RUNNING) {
-            delay(250)
-            timerSnapshot = timer.snapshot()
-        }
-    }
-
-    val shownSeconds = if (timerSnapshot.status == RestTimerStatus.OVERTIME) {
-        timerSnapshot.overtimeSeconds
-    } else timerSnapshot.remainingSeconds
-    val timeLabel = "%02d:%02d".format(shownSeconds / 60, shownSeconds % 60)
-
-    Card(
-        shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp, bottomEnd = 4.dp, bottomStart = 20.dp),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.30f)),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
-    ) {
-        Column(Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
-            ) {
-                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    Text("TEMPLE · RECUPERACIÓN", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
-                    Text("Descanso", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-                }
-                Text(
-                    when (timerSnapshot.status) {
-                        RestTimerStatus.RUNNING -> "EN MARCHA"
-                        RestTimerStatus.PAUSED -> "PAUSADO"
-                        RestTimerStatus.COMPLETED, RestTimerStatus.OVERTIME -> "COMPLETADO"
-                        RestTimerStatus.INTERRUPTED -> "INTERRUMPIDO"
-                        RestTimerStatus.IDLE -> "PREPARADO"
-                    },
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-            Text(timeLabel, style = MaterialTheme.typography.displayLarge, color = TempleTokens.recovery, fontWeight = FontWeight.Bold, modifier = Modifier.testTag("rest_timer_value"))
-            when (timerSnapshot.status) {
-                RestTimerStatus.IDLE -> Text("Elige cuándo empezar a descansar.")
-                RestTimerStatus.RUNNING -> Text("Descansa el tiempo que necesites.")
-                RestTimerStatus.PAUSED -> Text("Temporizador pausado.")
-                RestTimerStatus.COMPLETED -> Text("Descanso terminado. Empieza cuando estés preparado.")
-                RestTimerStatus.OVERTIME -> Text("Tiempo excedido. No hay prisa.")
-                RestTimerStatus.INTERRUPTED -> Text("Temporizador interrumpido. Revísalo antes de continuar.")
-            }
-            if (timerSnapshot.status == RestTimerStatus.IDLE) {
-                OutlinedTextField(
-                    value = durationText,
-                    onValueChange = { durationText = it.filter(Char::isDigit).take(3) },
-                    label = { Text("Duración del descanso (1–600 s)") },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth().testTag("rest_timer_duration")
-                )
-                Text("Ajustes rápidos", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    listOf(45, 60, 90, 120, 180).forEach { preset ->
-                        FilterChip(
-                            selected = durationSeconds == preset,
-                            onClick = { durationText = preset.toString() },
-                            label = { Text("${preset}s") },
-                            modifier = Modifier.testTag("rest_timer_preset_${preset}")
-                        )
-                    }
-                }
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedButton(
-                        onClick = { durationText = ((durationSeconds ?: 90) - 15).coerceAtLeast(1).toString() },
-                        modifier = Modifier.weight(1f).heightIn(min = 56.dp)
-                    ) { Text("−15 s") }
-                    OutlinedButton(
-                        onClick = { durationText = ((durationSeconds ?: 90) + 15).coerceAtMost(600).toString() },
-                        modifier = Modifier.weight(1f).heightIn(min = 56.dp)
-                    ) { Text("+15 s") }
-                }
-                Button(
-                    onClick = { durationSeconds?.let { timerSnapshot = timer.start(it) } },
-                    enabled = durationSeconds != null,
-                    colors = ButtonDefaults.buttonColors(containerColor = TempleTokens.action, contentColor = TempleTokens.onAction),
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp).testTag("rest_timer_start")
-                ) {
-                    Text("Iniciar descanso · ${durationSeconds ?: "—"} s")
-                }
-            } else {
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    if (timerSnapshot.status == RestTimerStatus.RUNNING) {
-                        OutlinedButton(onClick = { timerSnapshot = timer.pause() }, modifier = Modifier.weight(1f).testTag("rest_timer_pause")) { Text("Pausar") }
-                    } else if (timerSnapshot.status == RestTimerStatus.PAUSED) {
-                        Button(onClick = { timerSnapshot = timer.resume() }, modifier = Modifier.weight(1f).testTag("rest_timer_resume")) { Text("Reanudar") }
-                    }
-                    OutlinedButton(
-                        onClick = { timerSnapshot = timer.addTime(30) },
-                        modifier = Modifier.weight(1f).testTag("rest_timer_add_30")
-                    ) { Text("+30 s") }
-                }
-                if (timerSnapshot.isFinished) {
-                    OutlinedButton(onClick = { timerSnapshot = timer.delayAlert(30) }, modifier = Modifier.fillMaxWidth().testTag("rest_timer_delay_alert")) {
-                        Text("Posponer aviso 30 s")
-                    }
-                }
-                OutlinedButton(onClick = { timerSnapshot = timer.finish() }, modifier = Modifier.fillMaxWidth().testTag("rest_timer_finish")) {
-                    Text("Finalizar descanso")
-                }
-            }
-            Text(
-                "El descanso se adapta a ti. El temporizador nunca inicia la siguiente serie por su cuenta.",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+        Text("Elige cómo quieres continuar. Tu sesión y tus rutinas permanecen separadas.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Row(horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+            FilterChip(
+                selected = section == "SESSION",
+                onClick = { section = "SESSION" },
+                label = { Text("Sesión") },
+                modifier = Modifier.testTag("forja_section_session")
             )
+            FilterChip(
+                selected = section == "ROUTINES",
+                onClick = { section = "ROUTINES" },
+                label = { Text("Rutinas") },
+                modifier = Modifier.testTag("forja_section_routines")
+            )
+            FilterChip(
+                selected = section == "LIBRARY",
+                onClick = { section = "LIBRARY" },
+                label = { Text("Biblioteca") },
+                modifier = Modifier.testTag("forja_section_library")
+            )
+        }
+
+        when (section) {
+            "SESSION" -> {
+                ForjaSessionCard(workoutSessionViewModel, location)
+                RestTimerCard()
+            }
+            "ROUTINES" -> {
+                ForjaHeroCard(
+                    eyebrow = "PLANIFICA · GUARDA · EVOLUCIONA",
+                    title = "Tu entrenamiento empieza aquí.",
+                    subtitle = "Crea una rutina, carga una versión guardada o registra una indicación profesional."
+                )
+                RoutineBuilderCard(
+                    routineViewModel,
+                    workoutSessionViewModel,
+                    location,
+                    initialExerciseName = selectedExercise
+                )
+            }
+            else -> {
+                ExerciseLibraryCard(onAddExercise = { exerciseName ->
+                    selectedExercise = exerciseName
+                    section = "ROUTINES"
+                })
+            }
         }
     }
 }
