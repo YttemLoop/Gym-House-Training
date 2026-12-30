@@ -491,30 +491,37 @@ private fun StepperEditor(
     modifier: Modifier = Modifier
 ) {
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(label, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        OutlinedTextField(
-            value = value,
-            onValueChange = onValueChange,
-            textStyle = MaterialTheme.typography.headlineSmall.copy(textAlign = TextAlign.Center),
-            keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
-            singleLine = true,
-            modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp).testTag("${testTag}_input"),
-            shape = RoundedCornerShape(10.dp)
-        )
-        Text(unit, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text("$label · $unit", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
             OutlinedButton(
                 onClick = decrement,
-                modifier = Modifier.weight(1f).heightIn(min = 48.dp).semantics { contentDescription = decrementLabel }.testTag("${testTag}_minus"),
-                shape = RoundedCornerShape(8.dp),
+                modifier = Modifier.size(64.dp).semantics { contentDescription = decrementLabel }.testTag("${testTag}_minus"),
+                shape = RoundedCornerShape(12.dp),
                 contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)
-            ) { Text("−", style = MaterialTheme.typography.titleLarge) }
+            ) {
+                Text("−", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Medium)
+            }
+            OutlinedTextField(
+                value = value,
+                onValueChange = onValueChange,
+                textStyle = MaterialTheme.typography.headlineMedium.copy(textAlign = TextAlign.Center, fontWeight = FontWeight.Bold),
+                keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
+                singleLine = true,
+                modifier = Modifier.weight(1f).heightIn(min = 64.dp).testTag("${testTag}_input"),
+                shape = RoundedCornerShape(12.dp)
+            )
             OutlinedButton(
                 onClick = increment,
-                modifier = Modifier.weight(1f).heightIn(min = 48.dp).semantics { contentDescription = incrementLabel }.testTag("${testTag}_plus"),
-                shape = RoundedCornerShape(8.dp),
+                modifier = Modifier.size(64.dp).semantics { contentDescription = incrementLabel }.testTag("${testTag}_plus"),
+                shape = RoundedCornerShape(12.dp),
                 contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)
-            ) { Text("+", style = MaterialTheme.typography.titleLarge) }
+            ) {
+                Text("+", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Medium)
+            }
         }
     }
 }
