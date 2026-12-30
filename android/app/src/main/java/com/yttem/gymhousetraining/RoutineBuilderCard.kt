@@ -43,6 +43,7 @@ fun RoutineBuilderCard(
     workoutSessionViewModel: WorkoutSessionViewModel,
     currentLocation: String,
     initialExerciseName: String? = null,
+    initialExerciseId: String? = null,
     initialTemplateId: String? = null
 ) {
     val persistedState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -56,6 +57,7 @@ fun RoutineBuilderCard(
     var fidelity by remember { mutableStateOf(RoutineFidelity.FAITHFUL) }
     var professionalSource by remember { mutableStateOf("") }
     var exerciseName by remember { mutableStateOf("") }
+    var selectedCatalogExerciseId by remember { mutableStateOf<String?>(null) }
     var setsText by remember { mutableStateOf("3") }
     var repsText by remember { mutableStateOf("8-12") }
     var restText by remember { mutableStateOf("90") }
@@ -66,10 +68,11 @@ fun RoutineBuilderCard(
         mutableStateListOf(RoutineDay(id = "day-1", label = "Sesión A", exercises = emptyList()))
     }
 
-    LaunchedEffect(initialExerciseName) {
+    LaunchedEffect(initialExerciseName, initialExerciseId) {
         if (!initialExerciseName.isNullOrBlank()) {
             mode = RoutineMode.PERSONAL
             exerciseName = initialExerciseName
+            selectedCatalogExerciseId = initialExerciseId
             entryError = null
         }
     }
@@ -107,6 +110,7 @@ fun RoutineBuilderCard(
         isEditingSavedRoutine = true
         editingExerciseId = null
         exerciseName = ""
+        selectedCatalogExerciseId = null
         setsText = "3"
         repsText = "8-12"
         restText = "90"
@@ -136,6 +140,7 @@ fun RoutineBuilderCard(
         selectedDayIndex = dayIndex
         editingExerciseId = exercise.id
         exerciseName = exercise.exerciseId.replace("-", " ")
+        selectedCatalogExerciseId = exercise.exerciseId
         setsText = exercise.sets?.toString().orEmpty()
         repsText = when {
             exercise.repsMin == null -> ""
@@ -277,7 +282,7 @@ fun RoutineBuilderCard(
             }
             OutlinedTextField(
                 value = exerciseName,
-                onValueChange = { exerciseName = it; entryError = null },
+                onValueChange = { exerciseName = it; selectedCatalogExerciseId = null; entryError = null },
                 label = { Text("Ejercicio o variante") },
                 modifier = Modifier.fillMaxWidth().testTag("routine_exercise_name"),
                 singleLine = true
@@ -323,7 +328,7 @@ fun RoutineBuilderCard(
                         val updated = if (editingExerciseId == null) {
                             current.exercises + RoutineExercise(
                                 id = "exercise-${UUID.randomUUID()}",
-                                exerciseId = exerciseName.trim().lowercase().replace(" ", "-"),
+                                exerciseId = selectedCatalogExerciseId ?: exerciseName.trim().lowercase().replace(" ", "-"),
                                 sets = sets,
                                 repsMin = reps[0],
                                 repsMax = reps.getOrNull(1) ?: reps[0],
@@ -332,7 +337,7 @@ fun RoutineBuilderCard(
                         } else {
                             current.exercises.map { existing ->
                                 if (existing.id == editingExerciseId) existing.copy(
-                                    exerciseId = exerciseName.trim().lowercase().replace(" ", "-"),
+                                    exerciseId = selectedCatalogExerciseId ?: exerciseName.trim().lowercase().replace(" ", "-"),
                                     sets = sets,
                                     repsMin = reps[0],
                                     repsMax = reps.getOrNull(1) ?: reps[0],
