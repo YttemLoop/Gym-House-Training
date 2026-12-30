@@ -128,9 +128,23 @@ private val StarterExerciseCatalog = listOf(
 fun ExerciseLibraryCard(onAddExercise: (ExerciseCatalogEntry) -> Unit, showAddAction: Boolean = true) {
     var query by remember { mutableStateOf("") }
     var selectedPattern by remember { mutableStateOf("Todos") }
+    var selectedEquipment by remember { mutableStateOf("Todo el material") }
     val patterns = listOf("Todos", "Pierna", "Bisagra", "Empuje", "Tracción", "Cadera", "Core", "Brazos")
+    val equipmentFilters = listOf("Todo el material", "Mancuernas", "Peso corporal", "Polea", "Máquina", "Banda", "Banco", "Suelo")
     val filtered = StarterExerciseCatalog.filter { exercise ->
+        val equipmentMatches = when (selectedEquipment) {
+            "Todo el material" -> true
+            "Mancuernas" -> exercise.equipment.contains("Mancuerna", ignoreCase = true)
+            "Peso corporal" -> exercise.equipment.contains("Peso corporal", ignoreCase = true) || exercise.equipment == "Suelo"
+            "Polea" -> exercise.equipment.contains("Polea", ignoreCase = true)
+            "Máquina" -> exercise.equipment.contains("Máquina", ignoreCase = true)
+            "Banda" -> exercise.equipment.contains("Banda", ignoreCase = true)
+            "Banco" -> exercise.equipment.contains("Banco", ignoreCase = true)
+            "Suelo" -> exercise.equipment.contains("Suelo", ignoreCase = true)
+            else -> true
+        }
         (selectedPattern == "Todos" || exercise.pattern == selectedPattern) &&
+            equipmentMatches &&
             (query.isBlank() || listOf(exercise.name, exercise.muscles, exercise.equipment).any { it.contains(query, ignoreCase = true) })
     }
 
@@ -153,6 +167,19 @@ fun ExerciseLibraryCard(onAddExercise: (ExerciseCatalogEntry) -> Unit, showAddAc
         ) {
             patterns.forEach { pattern ->
                 FilterChip(selected = selectedPattern == pattern, onClick = { selectedPattern = pattern }, label = { Text(pattern) })
+            }
+        }
+        Text("MATERIAL", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        androidx.compose.foundation.layout.FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            equipmentFilters.forEach { equipment ->
+                FilterChip(
+                    selected = selectedEquipment == equipment,
+                    onClick = { selectedEquipment = equipment },
+                    label = { Text(equipment) }
+                )
             }
         }
         Text("${filtered.size} ejercicios", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
