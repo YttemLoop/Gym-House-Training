@@ -92,3 +92,13 @@ Leyenda: [x] implementado y validado; [~] implementación en curso o pendiente d
 5. Persistir preferencias, perfil, ubicaciones e inventario; completar catálogo validado y controles de sesión.
 
 La prioridad es cerrar el ciclo de entrenamiento sin perder datos antes de ampliar pantallas.
+
+
+## Actualización 2026-12-30 — FORJA / Temple
+
+- [x] Reorganizar Entrenar en Sesión, Rutinas y Biblioteca.
+- [x] Añadir ilustración motivacional vectorial offline y hero de Inicio.
+- [x] Catálogo semilla de 12 ejercicios con búsqueda/filtros y enlace al constructor.
+- [ ] Integrar biblioteca con entidades persistidas, variantes y medios de técnica validados.
+- [ ] Incorporar catálogo ampliado y propuestas de rutinas predefinidas, con revisión de metodología.
+- [ ] Validar accesibilidad, tamaños de pantalla y contraste; ejecutar CI corregida.
