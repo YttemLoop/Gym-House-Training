@@ -204,4 +204,15 @@ class MainActivityTest {
         composeRule.onNodeWithText("Rutinas guardadas").assertExists()
     }
 
+
+    @Test
+    fun exerciseLibraryIncludesExpandedMovementCatalog() {
+        openTraining()
+        composeRule.onNodeWithTag("forja_section_routines").performClick()
+        composeRule.onNodeWithTag("routine_open_exercise_library").performScrollTo().performClick()
+        composeRule.onNodeWithText("35 ejercicios").assertExists()
+        composeRule.onNodeWithText("Elevación lateral con mancuernas").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Press Pallof").performScrollTo().assertIsDisplayed()
+    }
+
 }
