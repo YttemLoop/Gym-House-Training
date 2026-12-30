@@ -2,7 +2,7 @@ name: Android CI
 
 on:
   pull_request:
-    types: [opened, reopened, ready_for_review]
+    types: [opened, reopened, ready_for_review, synchronize]
     branches: [main]
     paths:
       - "android/**"
@@ -58,7 +58,6 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
-
       - name: Remove previous debug APK artifacts
         uses: actions/github-script@v7
         with:
@@ -85,7 +84,7 @@ jobs:
           retention-days: 1
 
       - name: Publish stable latest-development APK link
-        if: github.event_name == 'push' && github.ref == 'refs/heads/feature/forja-visual-system'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/feature/compose-onboarding-home-shell'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -105,11 +104,6 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
-
-      - name: Set up Gradle 8.13
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: "8.13"
 
       - name: Run Compose UI tests on emulator
         uses: reactivecircus/android-emulator-runner@v2
