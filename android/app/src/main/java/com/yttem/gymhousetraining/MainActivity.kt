@@ -242,11 +242,7 @@ private fun MainShell(
             when (selectedTab) {
                 MainTab.HOME -> HomeScreen(selectedLocation, onLocationChange, goal, experience, daysPerWeek, minutes, onStart = { onTabChange(MainTab.TRAIN) })
                 MainTab.TRAIN -> TrainingScreen(selectedLocation, routineViewModel, workoutSessionViewModel)
-                MainTab.PROGRESS -> PlaceholderScreen(
-                    title = "Tu progreso, a tu ritmo",
-                    body = "Aquí verás tendencias de fuerza, constancia y evolución. No compararemos ejercicios que no sean equivalentes ni convertiremos el descanso en una penalización.",
-                    note = "Aquí aparecerán tus tendencias cuando registres y finalices sesiones de entrenamiento."
-                )
+                MainTab.PROGRESS -> ProgressScreen()
                 MainTab.PROFILE -> ProfileScreen(goal, experience, daysPerWeek, minutes, selectedLocation)
             }
         }
@@ -479,6 +475,72 @@ private fun RestTimerCard() {
                 }
             }
             Text("El descanso se adapta a ti. El temporizador nunca inicia la siguiente serie por su cuenta.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+}
+
+
+@Composable
+private fun ProgressScreen() {
+    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
+            Text("TU EVOLUCIÓN", style = MaterialTheme.typography.labelMedium, color = TempleTokens.action)
+            Text("Tu progreso, a tu ritmo", style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold)
+            Text(
+                "Medimos lo que haces, no lo que deberías hacer. El descanso también forma parte del progreso.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+        Card(
+            shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp, bottomEnd = 4.dp, bottomStart = 20.dp),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.30f))
+        ) {
+            Column(Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text("TU HISTORIAL", style = MaterialTheme.typography.labelMedium, color = TempleTokens.action)
+                Text("Todavía no hay sesiones finalizadas", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                Text(
+                    "Cuando completes tus primeros entrenamientos, aquí aparecerán tus marcas y tendencias. No mostraremos cifras inventadas.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    ProgressMetricTile("SESIONES", "—", Modifier.weight(1f))
+                    ProgressMetricTile("VOLUMEN", "—", Modifier.weight(1f))
+                    ProgressMetricTile("MARCAS", "—", Modifier.weight(1f))
+                }
+            }
+        }
+        Card(
+            shape = RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp, bottomEnd = 4.dp, bottomStart = 16.dp),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.24f))
+        ) {
+            Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text("CRITERIO FORJA", style = MaterialTheme.typography.labelMedium, color = TempleTokens.action)
+                Text("Comparaciones justas", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                Text(
+                    "Solo compararemos el mismo ejercicio y condiciones equivalentes. No convertiremos una sesión más ligera o un día de recuperación en un retroceso.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun ProgressMetricTile(label: String, value: String, modifier: Modifier = Modifier) {
+    Surface(
+        modifier = modifier,
+        color = MaterialTheme.colorScheme.surface,
+        shape = RoundedCornerShape(12.dp),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.18f))
+    ) {
+        Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(label, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(value, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
         }
     }
 }
