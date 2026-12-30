@@ -168,4 +168,18 @@ class MainActivityTest {
         composeRule.onNodeWithText("Rutinas").assertIsDisplayed()
     }
 
+    @Test
+    fun starterRoutineTemplateLoadsEditableExercisesIntoBuilder() {
+        openTraining()
+        composeRule.onNodeWithTag("forja_section_routines").performClick()
+        composeRule.onNodeWithText("Plantillas editables").assertIsDisplayed()
+        composeRule.onAllNodesWithText("Usar esta plantilla")[0].performScrollTo().performClick()
+        composeRule.onNodeWithTag("routine_exercise_row_0_0").assertExists()
+        composeRule.onNodeWithTag("routine_save_draft").assertIsEnabled()
+        composeRule.onNodeWithTag("routine_save_draft").performScrollTo().performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithText("Cuerpo completo · 2 días", substring = true).fetchSemanticsNodes().isNotEmpty()
+        }
+    }
+
 }
