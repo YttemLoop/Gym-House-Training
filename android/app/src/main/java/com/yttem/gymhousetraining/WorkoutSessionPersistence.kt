@@ -456,7 +456,8 @@ class WorkoutSessionViewModel(
                     mutableUiState.update { it.copy(session = session, isLoading = false) }
                 }
                 .first { session ->
-                    session?.session?.status in setOf("FINISHED", "INTERRUPTED")
+                    session?.session?.status == "FINISHED" ||
+                        session?.session?.status == "INTERRUPTED"
                 }
         } finally {
             if (activeSessionId == id) {
