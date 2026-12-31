@@ -262,3 +262,10 @@ Este documento es el registro de evidencias reales. El plan de pruebas define qu
 - Nuevas pruebas instrumentadas: `lookingForAnActiveSessionDoesNotCreateOne` y `finishingSessionAllowsStartingAnotherFreeSession`.
 - Estado: **Pending CI**. Se añadieron casos; no se han ejecutado.
 - Commit adicional: `19786e7d` (observación terminal), `bd964c65` (CTA siguiente sesión), `df5ecbdb` y `8991287a` (tests).
+
+
+## Ajuste de CI — 2026-12-31
+- Se elimina el disparador `pull_request` duplicado; la validación del SHA de la rama se ejecuta en `push` y sus checks quedan asociados al commit de la PR.
+- Concurrencia por nombre de rama y `cancel-in-progress: true` para no acumular campañas obsoletas ni duplicar gasto/espera.
+- Último commit de workflow: `6a370cd1`.
+- Run asociado: `52877345672`, evento `push`, estado observado **queued** (31-12-2026 01:17 UTC). Aún no hay jobs ni resultados; no declarar build/test Pass.
