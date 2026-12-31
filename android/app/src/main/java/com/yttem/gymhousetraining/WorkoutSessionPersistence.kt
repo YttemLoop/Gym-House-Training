@@ -640,6 +640,29 @@ class WorkoutSessionViewModel(
         viewModelScope.launch {
             try {
                 repository.setStatus(sessionId, status)
+                val timer = mutableUiState.value.session?.session
+                when {
+                    status == "PAUSED" && timer?.restTimerStatus == "RUNNING" -> {
+                        val remaining = (((timer.restTimerDeadlineEpochMillis ?: System.currentTimeMillis()) -
+                            System.currentTimeMillis()).coerceAtLeast(0L) + 999L) / 1_000L
+                        repository.saveRestTimerState(
+                            sessionId = sessionId,
+                            status = "PAUSED",
+                            durationSeconds = timer.restTimerDurationSeconds,
+                            remainingSeconds = remaining.toInt(),
+                            deadlineEpochMillis = null
+                        )
+                    }
+                    status == "FINISHED" || status == "INTERRUPTED" -> {
+                        repository.saveRestTimerState(
+                            sessionId = sessionId,
+                            status = "IDLE",
+                            durationSeconds = null,
+                            remainingSeconds = null,
+                            deadlineEpochMillis = null
+                        )
+                    }
+                }
                 mutableUiState.update { it.copy(error = null) }
             } catch (cancelled: CancellationException) {
                 throw cancelled
