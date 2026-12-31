@@ -19,6 +19,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.util.UUID
@@ -448,8 +450,19 @@ class WorkoutSessionViewModel(
     private suspend fun observeActiveSession(id: String) {
         activeSessionId = id
         observingSession = true
-        repository.observeSession(id).collect { session ->
-            mutableUiState.update { it.copy(session = session, isLoading = false) }
+        try {
+            repository.observeSession(id)
+                .onEach { session ->
+                    mutableUiState.update { it.copy(session = session, isLoading = false) }
+                }
+                .first { session ->
+                    session?.session?.status in setOf("FINISHED", "INTERRUPTED")
+                }
+        } finally {
+            if (activeSessionId == id) {
+                activeSessionId = null
+                observingSession = false
+            }
         }
     }
 
