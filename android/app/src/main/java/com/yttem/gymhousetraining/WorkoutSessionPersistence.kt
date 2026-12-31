@@ -413,17 +413,21 @@ class WorkoutSessionViewModel(
 
     fun startOrResume(locationName: String?) {
         if (observingSession) return
+        observingSession = true
         viewModelScope.launch {
             try {
                 val id = repository.findActiveSessionId()
                 if (id == null) {
+                    observingSession = false
                     mutableUiState.update { it.copy(isLoading = false, session = null, error = null) }
                 } else {
                     observeActiveSession(id)
                 }
             } catch (cancelled: CancellationException) {
+                observingSession = false
                 throw cancelled
             } catch (_: Exception) {
+                observingSession = false
                 mutableUiState.update {
                     it.copy(isLoading = false, error = "No se pudo recuperar la sesión guardada.")
                 }
@@ -433,13 +437,16 @@ class WorkoutSessionViewModel(
 
     fun startFreeSession(locationName: String?) {
         if (observingSession) return
+        observingSession = true
         viewModelScope.launch {
             try {
                 val id = repository.getOrCreateActiveSession(locationName)
                 observeActiveSession(id)
             } catch (cancelled: CancellationException) {
+                observingSession = false
                 throw cancelled
             } catch (_: Exception) {
+                observingSession = false
                 mutableUiState.update {
                     it.copy(isLoading = false, error = "No se pudo iniciar una sesión nueva.")
                 }
