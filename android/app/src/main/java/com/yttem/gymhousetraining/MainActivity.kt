@@ -337,7 +337,7 @@ private fun TrainingScreen(location: String, routineViewModel: RoutineViewModel,
                 Text("SESIÓN ACTIVA", style = MaterialTheme.typography.labelMedium, color = TempleTokens.action)
                 Text("Concéntrate en la siguiente serie. El resto puede esperar.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 ForjaSessionCard(workoutSessionViewModel, location)
-                RestTimerCard()
+                RestTimerCard(workoutSessionViewModel)
                 OutlinedButton(onClick = { section = "ROUTINES" }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
                     Text("Ver y editar mis rutinas")
                 }
@@ -368,11 +368,36 @@ private fun TrainingScreen(location: String, routineViewModel: RoutineViewModel,
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun RestTimerCard() {
+private fun RestTimerCard(viewModel: WorkoutSessionViewModel) {
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val persistedSession = uiState.session?.session
     val timer = remember { RestTimerEngine { SystemClock.elapsedRealtime() } }
     var timerSnapshot by remember { mutableStateOf(timer.snapshot()) }
     var durationText by remember { mutableStateOf("90") }
     val durationSeconds = durationText.toIntOrNull()?.takeIf { it in 1..600 }
+
+    LaunchedEffect(
+        persistedSession?.id,
+        persistedSession?.restTimerStatus,
+        persistedSession?.restTimerDurationSeconds,
+        persistedSession?.restTimerRemainingSeconds,
+        persistedSession?.restTimerDeadlineEpochMillis
+    ) {
+        val duration = persistedSession?.restTimerDurationSeconds ?: 90
+        durationText = duration.toString()
+        timerSnapshot = timer.restore(
+            persistedStatus = runCatching { RestTimerStatus.valueOf(persistedSession?.restTimerStatus ?: "IDLE") }
+                .getOrDefault(RestTimerStatus.IDLE),
+            remainingSeconds = persistedSession?.restTimerRemainingSeconds,
+            deadlineEpochMillis = persistedSession?.restTimerDeadlineEpochMillis,
+            nowEpochMillis = System.currentTimeMillis()
+        )
+    }
+
+    fun applyTimerSnapshot(snapshot: RestTimerSnapshot, duration: Int = durationSeconds ?: 90) {
+        timerSnapshot = snapshot
+        viewModel.saveRestTimerSnapshot(snapshot, duration)
+    }
 
     LaunchedEffect(timerSnapshot.status) {
         while (timerSnapshot.status == RestTimerStatus.RUNNING) {
@@ -398,7 +423,7 @@ private fun RestTimerCard() {
                 verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    Text("TEMPLE · RECUPERACIÓN", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+                    Text("FORJA · RECUPERACIÓN", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
                     Text("Descanso", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                 }
                 Text(
@@ -447,7 +472,7 @@ private fun RestTimerCard() {
                     OutlinedButton(onClick = { durationText = ((durationSeconds ?: 90) + 15).coerceAtMost(600).toString() }, modifier = Modifier.weight(1f).heightIn(min = 56.dp)) { Text("+15 s") }
                 }
                 Button(
-                    onClick = { durationSeconds?.let { timerSnapshot = timer.start(it) } },
+                    onClick = { durationSeconds?.let { applyTimerSnapshot(timer.start(it), it) } },
                     enabled = durationSeconds != null,
                     colors = ButtonDefaults.buttonColors(containerColor = TempleTokens.action, contentColor = TempleTokens.onAction),
                     modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp).testTag("rest_timer_start")
@@ -455,18 +480,18 @@ private fun RestTimerCard() {
             } else {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     if (timerSnapshot.status == RestTimerStatus.RUNNING) {
-                        OutlinedButton(onClick = { timerSnapshot = timer.pause() }, modifier = Modifier.weight(1f).testTag("rest_timer_pause")) { Text("Pausar") }
+                        OutlinedButton(onClick = { applyTimerSnapshot(timer.pause()) }, modifier = Modifier.weight(1f).testTag("rest_timer_pause")) { Text("Pausar") }
                     } else if (timerSnapshot.status == RestTimerStatus.PAUSED) {
-                        Button(onClick = { timerSnapshot = timer.resume() }, modifier = Modifier.weight(1f).testTag("rest_timer_resume")) { Text("Reanudar") }
+                        Button(onClick = { applyTimerSnapshot(timer.resume()) }, modifier = Modifier.weight(1f).testTag("rest_timer_resume")) { Text("Reanudar") }
                     }
-                    OutlinedButton(onClick = { timerSnapshot = timer.addTime(30) }, modifier = Modifier.weight(1f).testTag("rest_timer_add_30")) { Text("+30 s") }
+                    OutlinedButton(onClick = { applyTimerSnapshot(timer.addTime(30)) }, modifier = Modifier.weight(1f).testTag("rest_timer_add_30")) { Text("+30 s") }
                 }
                 if (timerSnapshot.isFinished) {
-                    OutlinedButton(onClick = { timerSnapshot = timer.delayAlert(30) }, modifier = Modifier.fillMaxWidth().testTag("rest_timer_delay_alert")) {
+                    OutlinedButton(onClick = { applyTimerSnapshot(timer.delayAlert(30)) }, modifier = Modifier.fillMaxWidth().testTag("rest_timer_delay_alert")) {
                         Text("Posponer aviso 30 s")
                     }
                 }
-                OutlinedButton(onClick = { timerSnapshot = timer.finish() }, modifier = Modifier.fillMaxWidth().testTag("rest_timer_finish")) {
+                OutlinedButton(onClick = { applyTimerSnapshot(timer.finish()) }, modifier = Modifier.fillMaxWidth().testTag("rest_timer_finish")) {
                     Text("Finalizar descanso")
                 }
             }
