@@ -21,6 +21,7 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -60,6 +61,27 @@ class ForjaSessionCardTest {
         composeRule.waitUntil(timeoutMillis = 5_000) {
             !viewModel.uiState.value.isLoading
         }
+        composeRule.onNodeWithTag("forja_start_free_session")
+            .assertIsDisplayed()
+            .performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            viewModel.uiState.value.session != null
+        }
+    }
+
+    @Test
+    fun openingTrainingDoesNotCreateSessionUntilUserStarts() {
+        composeRule.setContent {
+            TempleTheme {
+                Column(Modifier.verticalScroll(rememberScrollState())) {
+                    ForjaSessionCard(viewModel, "Casa")
+                }
+            }
+        }
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            !viewModel.uiState.value.isLoading
+        }
+        assertNull(viewModel.uiState.value.session)
         composeRule.onNodeWithTag("forja_start_free_session")
             .assertIsDisplayed()
             .performClick()
