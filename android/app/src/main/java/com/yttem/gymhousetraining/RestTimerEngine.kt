@@ -48,6 +48,52 @@ class RestTimerEngine(private val monotonicNowMillis: () -> Long) {
     private var completedAtMillis: Long? = null
     private var alertSnoozedUntilMillis: Long? = null
 
+    /** Restore a timer persisted by the workout session after process recreation. */
+    fun restore(
+        persistedStatus: RestTimerStatus,
+        remainingSeconds: Int?,
+        deadlineEpochMillis: Long?,
+        nowEpochMillis: Long
+    ): RestTimerSnapshot {
+        val nowMonotonic = monotonicNowMillis()
+        alertSnoozedUntilMillis = null
+        completedAtMillis = null
+        when (persistedStatus) {
+            RestTimerStatus.RUNNING -> {
+                val remaining = (((deadlineEpochMillis ?: nowEpochMillis) - nowEpochMillis).coerceAtLeast(0L) + 999L) / 1_000L
+                if (remaining > 0L) {
+                    status = RestTimerStatus.RUNNING
+                    remainingMillis = remaining * 1_000L
+                    anchorMillis = nowMonotonic
+                } else {
+                    status = RestTimerStatus.OVERTIME
+                    remainingMillis = 0L
+                    anchorMillis = null
+                    completedAtMillis = nowMonotonic - (nowEpochMillis - (deadlineEpochMillis ?: nowEpochMillis)).coerceAtLeast(0L)
+                }
+            }
+            RestTimerStatus.PAUSED -> {
+                status = RestTimerStatus.PAUSED
+                remainingMillis = (remainingSeconds ?: 0).coerceAtLeast(0) * 1_000L
+                anchorMillis = null
+            }
+            RestTimerStatus.OVERTIME -> {
+                status = RestTimerStatus.OVERTIME
+                remainingMillis = 0L
+                anchorMillis = null
+                val elapsed = (nowEpochMillis - (deadlineEpochMillis ?: nowEpochMillis)).coerceAtLeast(0L)
+                completedAtMillis = nowMonotonic - elapsed
+            }
+            else -> {
+                status = persistedStatus
+                remainingMillis = 0L
+                anchorMillis = null
+                completedAtMillis = null
+            }
+        }
+        return snapshot()
+    }
+
     fun start(durationSeconds: Int): RestTimerSnapshot {
         require(durationSeconds in RestTimerPolicy.MIN_SECONDS..RestTimerPolicy.MAX_SECONDS)
         alertSnoozedUntilMillis = null
