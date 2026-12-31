@@ -242,7 +242,7 @@ fun RoutineTemplatePicker(onSelectTemplate: (String) -> Unit) {
                         Column(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                             template.days.forEach { day ->
                                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                    Text(day.name, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                                    Text(day.label, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
                                     day.exercises.forEach { item ->
                                         val exerciseName = StarterExerciseCatalog.firstOrNull { it.id == item.exerciseId }?.name ?: item.exerciseId
                                         Text("$exerciseName — ${item.sets} series · ${item.repsMin}–${item.repsMax} rep. · ${item.restSeconds}s descanso", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
