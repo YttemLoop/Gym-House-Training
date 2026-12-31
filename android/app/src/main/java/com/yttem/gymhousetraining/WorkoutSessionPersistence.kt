@@ -453,6 +453,11 @@ class WorkoutSessionViewModel(
 
     private var observingSession = false
 
+    init {
+        // Session recovery belongs to the ViewModel lifecycle, not to a screen being composed.
+        startOrResume(locationName = null)
+    }
+
     fun startOrResume(locationName: String?) {
         if (observingSession) return
         observingSession = true
