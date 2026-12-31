@@ -142,3 +142,9 @@ La prioridad es cerrar el ciclo de entrenamiento sin perder datos antes de ampli
 - [ ] Ejecutar build, unit tests y suite instrumentada en el SHA final. No hay validación CI de esta iteración.
 
 Motivo: abrir la pestaña Entrenar no debe iniciar ni persistir un entrenamiento que la persona no ha decidido comenzar.
+
+### Ajuste de ciclo de vida de sesión — 2026-12-31
+- [x] Cerrar la observación al finalizar/interrumpir una sesión para permitir iniciar la siguiente sin salir de la pestaña.
+- [x] Añadir CTA «Empezar otra sesión» tras mostrar el resumen.
+- [x] Añadir cobertura instrumentada para finalizar y crear una nueva sesión, además de comprobar que consultar sesión activa no crea registros.
+- [ ] Ejecutar pruebas en CI cuando vuelva a estar disponible la cuota; los tests añadidos no están validados por ejecución.
