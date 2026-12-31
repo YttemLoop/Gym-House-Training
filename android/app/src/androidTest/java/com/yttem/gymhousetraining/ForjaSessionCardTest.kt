@@ -203,6 +203,10 @@ class ForjaSessionCardTest {
         assertEquals(1, exercises[1].sets.size)
         assertEquals("press-de-suelo", exercises[1].exercise.exerciseId)
         assertEquals(10, exercises[1].sets.single().repetitions)
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            viewModel.uiState.value.session?.session?.restTimerStatus == "RUNNING"
+        }
+        assertEquals(60, viewModel.uiState.value.session?.session?.restTimerDurationSeconds)
 
         composeRule.onNodeWithTag("forja_finish_session").performScrollTo().performClick()
         composeRule.onNodeWithTag("forja_confirm_finish").performClick()
