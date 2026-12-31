@@ -304,14 +304,6 @@ private fun HomeScreen(
 private fun TrainingScreen(location: String, routineViewModel: RoutineViewModel, workoutSessionViewModel: WorkoutSessionViewModel) {
     var section by remember { mutableStateOf("SESSION") }
     var selectedTemplateId by remember { mutableStateOf<String?>(null) }
-    val sessionRequester = remember { BringIntoViewRequester() }
-    val routineRequester = remember { BringIntoViewRequester() }
-
-    LaunchedEffect(section) {
-        if (section == "SESSION") sessionRequester.bringIntoView()
-        else routineRequester.bringIntoView()
-    }
-
     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
         Row(
             modifier = Modifier.fillMaxWidth(),
