@@ -161,6 +161,23 @@ class ForjaSessionCardTest {
     }
 
     @Test
+    fun pausingWorkoutAlsoPausesItsRestTimer() {
+        showForja()
+        composeRule.onNodeWithTag("forja_exercise_name").performTextInput("Press de suelo")
+        composeRule.onNodeWithTag("forja_register_set").performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            viewModel.uiState.value.session?.session?.restTimerStatus == "RUNNING"
+        }
+
+        composeRule.onNodeWithTag("forja_pause_session").performScrollTo().performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            viewModel.uiState.value.session?.session?.status == "PAUSED" &&
+                viewModel.uiState.value.session?.session?.restTimerStatus == "PAUSED"
+        }
+        assertEquals(90, viewModel.uiState.value.session?.session?.restTimerRemainingSeconds)
+    }
+
+    @Test
     fun routineSessionShowsMultipleExercisesAndRecordsSetsAgainstSelectedExercise() {
         showForja()
         val day = RoutineDay(
