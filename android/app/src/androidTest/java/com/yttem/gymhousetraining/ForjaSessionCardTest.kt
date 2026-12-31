@@ -105,6 +105,10 @@ class ForjaSessionCardTest {
         val recorded = viewModel.uiState.value.session?.exercises?.single()?.sets?.single()
         assertEquals(0.5, recorded?.loadValue ?: -1.0, 0.0)
         assertEquals(9, recorded?.repetitions ?: -1)
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            viewModel.uiState.value.session?.session?.restTimerStatus == "RUNNING"
+        }
+        assertEquals(90, viewModel.uiState.value.session?.session?.restTimerDurationSeconds)
 
         composeRule.onNodeWithTag("forja_undo_set").performClick()
         composeRule.waitUntil(timeoutMillis = 5_000) {
