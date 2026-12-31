@@ -16,6 +16,24 @@ import org.junit.runner.RunWith
 @RunWith(AndroidJUnit4::class)
 class WorkoutSessionPersistenceTest {
     @Test
+    fun lookingForAnActiveSessionDoesNotCreateOne() = runBlocking {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val database = Room.inMemoryDatabaseBuilder(
+            context,
+            GymHouseDatabase::class.java
+        ).allowMainThreadQueries().build()
+        try {
+            val repository = RoomWorkoutSessionRepository(database.workoutSessionDao())
+            assertEquals(null, repository.findActiveSessionId())
+
+            val createdId = repository.getOrCreateActiveSession("Casa")
+            assertEquals(createdId, repository.findActiveSessionId())
+        } finally {
+            database.close()
+        }
+    }
+
+    @Test
     fun routineSessionKeepsVersionSnapshotAndRoutesSetsToTheSelectedExercise() = runBlocking {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val database = Room.inMemoryDatabaseBuilder(
