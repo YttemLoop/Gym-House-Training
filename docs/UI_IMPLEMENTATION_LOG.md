@@ -272,3 +272,13 @@ Estado: UI inicial y primer constructor de rutinas añadidos; build y pruebas CI
 - La acción «Usar esta plantilla» permanece separada de «Ver sesiones y ejercicios»: inspeccionar no sustituye el borrador.
 - Los parámetros siguen siendo propuestas editables, no recomendaciones individualizadas ni prescripciones.
 - Pendiente validar en Compose, escalado de texto y pantallas compactas mediante CI y dispositivo.
+
+
+## Rediseño FORJA — primera pasada de implementación — 2026-12-31
+
+- Se crea `docs/FORJA_PRODUCT_AND_DESIGN_SPEC_v1.md` como fuente funcional y visual del rediseño.
+- Se corrige el preview de plantillas: el modelo `RoutineDay` expone `label`, no `name`; el uso incorrecto impedía compilar.
+- La paleta semántica se alinea con la especificación: ámbar para acción primaria, bronce para trabajo, púrpura para esfuerzo alto y acero para descanso; se ajustan roles Material 3 en tema claro y oscuro.
+- Se separa la vista de sesión de la vista de planificación: la pestaña Entrenar presenta una superficie de sesión enfocada; las rutinas/plantillas se consultan en su sección propia y se vuelve a sesión con acción explícita.
+- Se elimina el scroll automático hacia secciones que ya no están montadas simultáneamente.
+- Pendiente: CI del commit más reciente, instrumentadas, modo sesión verdaderamente a pantalla completa, persistencia de onboarding/perfil/ubicación, timer conectado a evento de serie y persistencia real de timer, historial consultable y revisión visual en dispositivo.
