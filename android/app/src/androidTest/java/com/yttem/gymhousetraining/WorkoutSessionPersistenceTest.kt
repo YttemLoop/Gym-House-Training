@@ -136,6 +136,13 @@ class WorkoutSessionPersistenceTest {
                 repetitions = 11,
                 setId = firstSet.id
             )
+            repository.saveRestTimerState(
+                sessionId = sessionId,
+                status = "RUNNING",
+                durationSeconds = 90,
+                remainingSeconds = 90,
+                deadlineEpochMillis = 100_000L
+            )
             val beforeClose = repository.observeSession(sessionId).first()
             assertNotNull(beforeClose)
             assertEquals(1, beforeClose?.exercises?.single()?.sets?.size ?: 0)
@@ -161,6 +168,10 @@ class WorkoutSessionPersistenceTest {
             assertEquals(12.5, restored?.exercises?.single()?.sets?.single()?.loadValue ?: 0.0, 0.0)
             assertEquals(11, restored?.exercises?.single()?.sets?.single()?.repetitions ?: 0)
             assertTrue(restored?.exercises?.single()?.sets?.single()?.id == firstSet.id)
+            assertEquals("RUNNING", restored?.session?.restTimerStatus)
+            assertEquals(90, restored?.session?.restTimerDurationSeconds)
+            assertEquals(90, restored?.session?.restTimerRemainingSeconds)
+            assertEquals(100_000L, restored?.session?.restTimerDeadlineEpochMillis)
         } finally {
             database.close()
             context.deleteDatabase(databaseName)
