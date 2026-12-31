@@ -399,6 +399,8 @@ private fun RestTimerCard(viewModel: WorkoutSessionViewModel) {
         viewModel.saveRestTimerSnapshot(snapshot, duration)
     }
 
+    if (persistedSession == null || persistedSession.status !in setOf("IN_PROGRESS", "PAUSED")) return
+
     LaunchedEffect(timerSnapshot.status) {
         while (
             timerSnapshot.status == RestTimerStatus.RUNNING ||
