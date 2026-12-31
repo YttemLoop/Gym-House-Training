@@ -483,7 +483,11 @@ class WorkoutSessionViewModel(
     }
 
     fun startFreeSession(locationName: String?) {
-        if (observingSession) return
+        val currentStatus = mutableUiState.value.session?.session?.status
+        if (currentStatus == "IN_PROGRESS" || currentStatus == "PAUSED") return
+        // A finished session's observer may still be unwinding when the user taps
+        // "Nueva sesión". Replacing the active id makes the old observer harmless.
+        if (observingSession && currentStatus != "FINISHED" && currentStatus != "INTERRUPTED") return
         observingSession = true
         viewModelScope.launch {
             try {
