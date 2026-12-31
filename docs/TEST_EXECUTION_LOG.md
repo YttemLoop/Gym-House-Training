@@ -244,3 +244,14 @@ Este documento es el registro de evidencias reales. El plan de pruebas define qu
 - Commit `5418fb5f`: retirar requesters de scroll obsoletos.
 - Runs #227–#233 generados durante la secuencia de cambios; los runs anteriores quedaron duplicados/cancelados o en cola. El estado de validación de los últimos commits debe confirmarse en el run asociado al SHA final.
 - No hay APK rediseñada publicada a fecha de este registro. El asset latest-dev existente es anterior a estos cambios.
+
+
+## Campaña SESSION-START-01 — Inicio explícito de sesión libre (2026-12-31)
+
+- Cambio: `startOrResume` ahora busca una sesión activa existente y no crea una sesión nueva al entrar en Entrenar.
+- Cambio: se añade el CTA `forja_start_free_session` para iniciar una sesión libre de forma deliberada.
+- Recuperación: una sesión activa existente sigue observándose al entrar; las rutinas continúan iniciándose desde su acción propia.
+- Test Compose: el helper de `ForjaSessionCardTest` espera el estado vacío, verifica/pulsa el CTA explícito y después ejecuta los casos de registro, edición, pausa y finalización.
+- Resultado de ejecución: **Pending**. No se ha ejecutado CI ni se declara compilación o test aprobados.
+- Restricción de infraestructura: GitHub Actions está temporalmente sin cuota disponible hasta el 01-01-2027; no se fuerza un gasto ni se activa un runner externo.
+- Commits de implementación: `74ddd052` (repositorio/ViewModel), `de87ecbf` (UI), `00fffad2` (test Compose).
