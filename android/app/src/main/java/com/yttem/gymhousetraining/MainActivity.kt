@@ -340,32 +340,36 @@ private fun TrainingScreen(location: String, routineViewModel: RoutineViewModel,
             )
         }
 
-        Column(
-            modifier = Modifier.fillMaxWidth().bringIntoViewRequester(sessionRequester),
-            verticalArrangement = Arrangement.spacedBy(14.dp)
-        ) {
-            ForjaSessionCard(workoutSessionViewModel, location)
-            RestTimerCard()
-        }
-
-        Column(
-            modifier = Modifier.fillMaxWidth().bringIntoViewRequester(routineRequester),
-            verticalArrangement = Arrangement.spacedBy(14.dp)
-        ) {
-            ForjaHeroCard(
-                eyebrow = "PLANIFICA · GUARDA · EVOLUCIONA",
-                title = "Tu entrenamiento empieza aquí.",
-                subtitle = "Crea una rutina, carga una versión guardada o registra una indicación profesional."
-            )
-            RoutineTemplatePicker(onSelectTemplate = { templateId ->
-                selectedTemplateId = templateId
-            })
-            RoutineBuilderCard(
-                routineViewModel,
-                workoutSessionViewModel,
-                location,
-                initialTemplateId = selectedTemplateId
-            )
+        if (section == "SESSION") {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text("SESIÓN ACTIVA", style = MaterialTheme.typography.labelMedium, color = TempleTokens.action)
+                Text("Concéntrate en la siguiente serie. El resto puede esperar.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                ForjaSessionCard(workoutSessionViewModel, location)
+                RestTimerCard()
+                OutlinedButton(onClick = { section = "ROUTINES" }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+                    Text("Ver y editar mis rutinas")
+                }
+            }
+        } else {
+            Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                ForjaHeroCard(
+                    eyebrow = "PLANIFICA · GUARDA · EVOLUCIONA",
+                    title = "Prepara tu entrenamiento.",
+                    subtitle = "Crea una rutina, carga una plantilla editable o registra un plan profesional."
+                )
+                RoutineTemplatePicker(onSelectTemplate = { templateId ->
+                    selectedTemplateId = templateId
+                })
+                RoutineBuilderCard(
+                    routineViewModel,
+                    workoutSessionViewModel,
+                    location,
+                    initialTemplateId = selectedTemplateId
+                )
+                OutlinedButton(onClick = { section = "SESSION" }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+                    Text("Volver a mi sesión")
+                }
+            }
         }
     }
 }
