@@ -95,6 +95,55 @@ class RestTimerEngineTest {
     }
 
     @Test
+    fun runningTimerRestoresFromWallClockDeadline() {
+        val clock = FakeClock(5_000L)
+        val timer = RestTimerEngine { clock.now }
+
+        val restored = timer.restore(
+            persistedStatus = RestTimerStatus.RUNNING,
+            remainingSeconds = 60,
+            deadlineEpochMillis = 70_000L,
+            nowEpochMillis = 40_000L
+        )
+        assertEquals(RestTimerStatus.RUNNING, restored.status)
+        assertEquals(30, restored.remainingSeconds)
+
+        clock.advance(10)
+        assertEquals(20, timer.snapshot().remainingSeconds)
+    }
+
+    @Test
+    fun expiredRunningTimerRestoresAsOvertime() {
+        val clock = FakeClock(9_000L)
+        val timer = RestTimerEngine { clock.now }
+
+        val restored = timer.restore(
+            persistedStatus = RestTimerStatus.RUNNING,
+            remainingSeconds = 30,
+            deadlineEpochMillis = 50_000L,
+            nowEpochMillis = 53_000L
+        )
+        assertEquals(RestTimerStatus.OVERTIME, restored.status)
+        assertEquals(3, restored.overtimeSeconds)
+    }
+
+    @Test
+    fun pausedTimerRestoresWithoutCountingTimeAway() {
+        val clock = FakeClock(2_000L)
+        val timer = RestTimerEngine { clock.now }
+
+        val restored = timer.restore(
+            persistedStatus = RestTimerStatus.PAUSED,
+            remainingSeconds = 45,
+            deadlineEpochMillis = null,
+            nowEpochMillis = 500_000L
+        )
+        clock.advance(120)
+        assertEquals(RestTimerStatus.PAUSED, restored.status)
+        assertEquals(45, timer.snapshot().remainingSeconds)
+    }
+
+    @Test
     fun zeroSecondsDisablesCountdown() {
         val clock = FakeClock()
         val timer = RestTimerEngine { clock.now }
