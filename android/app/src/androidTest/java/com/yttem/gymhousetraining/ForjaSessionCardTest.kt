@@ -189,6 +189,25 @@ class ForjaSessionCardTest {
     }
 
     @Test
+    fun finishingSessionAllowsStartingAnotherFreeSession() {
+        showForja()
+        val firstSessionId = viewModel.uiState.value.session?.session?.id
+
+        composeRule.onNodeWithTag("forja_finish_session").performScrollTo().performClick()
+        composeRule.onNodeWithTag("forja_confirm_finish").performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            viewModel.uiState.value.session?.session?.status == "FINISHED"
+        }
+
+        composeRule.onNodeWithTag("forja_start_next_session").performScrollTo().performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            viewModel.uiState.value.session?.session?.status == "IN_PROGRESS" &&
+                viewModel.uiState.value.session?.session?.id != firstSessionId
+        }
+        assertEquals(0, viewModel.uiState.value.session?.exercises?.sumOf { it.sets.size } ?: -1)
+    }
+
+    @Test
     fun forjaUsesApprovedActionFirstVisualHierarchy() {
         showForja()
         composeRule.onNodeWithText("FORJA").assertIsDisplayed()
