@@ -116,3 +116,18 @@ La prioridad es cerrar el ciclo de entrenamiento sin perder datos antes de ampli
 - [~] Catálogo de 35 movimientos y filtro por equipamiento implementados; el build/unit test del run #209 terminó correctamente. Instrumented tests pendientes de resultado.
 - [ ] Completar el ciclo de entrenamiento: varios ejercicios en una sesión, cierre/resumen, temporizador persistente y recuperación robusta.
 - [ ] Persistir preferencias, perfil, ubicaciones e inventario para que los filtros de material se basen en el equipo real de cada ubicación.
+
+
+## Rediseño de producto FORJA — 2026-12-31
+
+- [x] Definir especificación funcional y visual completa v1: `docs/FORJA_PRODUCT_AND_DESIGN_SPEC_v1.md`.
+- [x] Corregir error de compilación en preview de plantillas (`RoutineDay.label`).
+- [x] Alinear roles de color Material 3 con paleta FORJA (acción ámbar, trabajo bronce, esfuerzo púrpura, descanso acero).
+- [x] Separar navegación de sesión y planificación para evitar presentar constructor y registro como una única pantalla interminable.
+- [ ] Convertir sesión en modo enfocado real, con navegación global oculta y salida/pausa explícitas.
+- [ ] Eliminar creación automática de sesión al entrar en Entrenar; inicio libre y de rutina deben ser acciones explícitas.
+- [ ] Conectar descanso al registro de serie y persistir timer en Room, incluyendo deadline, pausa, extensión, aviso y recuperación.
+- [ ] Persistir onboarding, perfil, preferencias, ubicaciones e inventario; no mostrar ubicaciones o equipamiento ficticios como configurados.
+- [ ] Consultar rendimiento anterior comparable y mostrarlo junto al objetivo actual.
+- [ ] Hacer funcional el historial/progreso desde sesiones reales.
+- [ ] Pasar pruebas instrumentadas y revisión física de pantallas antes de publicar APK candidata.
