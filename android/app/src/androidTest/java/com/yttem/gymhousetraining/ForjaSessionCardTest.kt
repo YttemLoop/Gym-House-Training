@@ -58,6 +58,12 @@ class ForjaSessionCardTest {
             }
         }
         composeRule.waitUntil(timeoutMillis = 5_000) {
+            !viewModel.uiState.value.isLoading
+        }
+        composeRule.onNodeWithTag("forja_start_free_session")
+            .assertIsDisplayed()
+            .performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
             viewModel.uiState.value.session != null
         }
     }
