@@ -400,7 +400,11 @@ private fun RestTimerCard(viewModel: WorkoutSessionViewModel) {
     }
 
     LaunchedEffect(timerSnapshot.status) {
-        while (timerSnapshot.status == RestTimerStatus.RUNNING) {
+        while (
+            timerSnapshot.status == RestTimerStatus.RUNNING ||
+            timerSnapshot.status == RestTimerStatus.COMPLETED ||
+            timerSnapshot.status == RestTimerStatus.OVERTIME
+        ) {
             delay(250)
             timerSnapshot = timer.snapshot()
         }
