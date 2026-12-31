@@ -112,7 +112,8 @@ class ForjaSessionCardTest {
 
         composeRule.onNodeWithTag("forja_undo_set").performClick()
         composeRule.waitUntil(timeoutMillis = 5_000) {
-            viewModel.uiState.value.session?.exercises?.firstOrNull()?.sets?.isEmpty() == true
+            viewModel.uiState.value.session?.exercises?.firstOrNull()?.sets?.isEmpty() == true &&
+                viewModel.uiState.value.session?.session?.restTimerStatus == "IDLE"
         }
         composeRule.onNodeWithText(
             "AÚN NO HAY REGISTROS"
