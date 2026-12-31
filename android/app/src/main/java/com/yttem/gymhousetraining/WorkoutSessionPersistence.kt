@@ -260,6 +260,7 @@ abstract class WorkoutSessionDao {
 
 
 interface WorkoutSessionRepository {
+    suspend fun findActiveSessionId(): String?
     suspend fun getOrCreateActiveSession(locationName: String?): String
     suspend fun startRoutineSession(
         routineName: String,
@@ -279,6 +280,8 @@ class RoomWorkoutSessionRepository(
     private val now: () -> Long = System::currentTimeMillis,
     private val newId: () -> String = { UUID.randomUUID().toString() }
 ) : WorkoutSessionRepository {
+    override suspend fun findActiveSessionId(): String? = dao.findActiveSession()?.id
+
     override suspend fun getOrCreateActiveSession(locationName: String?): String {
         val timestamp = now()
         return dao.ensureSession(
@@ -408,22 +411,45 @@ class WorkoutSessionViewModel(
 
     fun startOrResume(locationName: String?) {
         if (observingSession) return
-        observingSession = true
         viewModelScope.launch {
             try {
-                val id = repository.getOrCreateActiveSession(locationName)
-                activeSessionId = id
-                repository.observeSession(id).collect { session ->
-                    mutableUiState.update { it.copy(session = session, isLoading = false) }
+                val id = repository.findActiveSessionId()
+                if (id == null) {
+                    mutableUiState.update { it.copy(isLoading = false, session = null, error = null) }
+                } else {
+                    observeActiveSession(id)
                 }
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (_: Exception) {
-                observingSession = false
                 mutableUiState.update {
                     it.copy(isLoading = false, error = "No se pudo recuperar la sesión guardada.")
                 }
             }
+        }
+    }
+
+    fun startFreeSession(locationName: String?) {
+        if (observingSession) return
+        viewModelScope.launch {
+            try {
+                val id = repository.getOrCreateActiveSession(locationName)
+                observeActiveSession(id)
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                mutableUiState.update {
+                    it.copy(isLoading = false, error = "No se pudo iniciar una sesión nueva.")
+                }
+            }
+        }
+    }
+
+    private suspend fun observeActiveSession(id: String) {
+        activeSessionId = id
+        observingSession = true
+        repository.observeSession(id).collect { session ->
+            mutableUiState.update { it.copy(session = session, isLoading = false) }
         }
     }
 
@@ -446,12 +472,7 @@ class WorkoutSessionViewModel(
                 val id = repository.startRoutineSession(routineName, routineId, versionId, day, locationName)
                 activeSessionId = id
                 mutableUiState.update { it.copy(selectedExercisePosition = 0, error = null) }
-                if (!observingSession) {
-                    observingSession = true
-                    repository.observeSession(id).collect { session ->
-                        mutableUiState.update { it.copy(session = session, isLoading = false) }
-                    }
-                }
+                if (!observingSession) observeActiveSession(id)
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (error: Exception) {
