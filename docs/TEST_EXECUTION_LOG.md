@@ -255,3 +255,10 @@ Este documento es el registro de evidencias reales. El plan de pruebas define qu
 - Resultado de ejecución: **Pending**. No se ha ejecutado CI ni se declara compilación o test aprobados.
 - Restricción de infraestructura: GitHub Actions está temporalmente sin cuota disponible hasta el 01-01-2027; no se fuerza un gasto ni se activa un runner externo.
 - Commits de implementación: `74ddd052` (repositorio/ViewModel), `de87ecbf` (UI), `00fffad2` (test Compose).
+
+### Ampliación SESSION-START-01 — ciclo de vida completo
+- La observación de Room termina al recibir estado `FINISHED` o `INTERRUPTED`; esto libera el ViewModel para iniciar una sesión posterior sin conservar un colector obsoleto.
+- La pantalla de resumen ofrece «Empezar otra sesión».
+- Nuevas pruebas instrumentadas: `lookingForAnActiveSessionDoesNotCreateOne` y `finishingSessionAllowsStartingAnotherFreeSession`.
+- Estado: **Pending CI**. Se añadieron casos; no se han ejecutado.
+- Commit adicional: `19786e7d` (observación terminal), `bd964c65` (CTA siguiente sesión), `df5ecbdb` y `8991287a` (tests).
