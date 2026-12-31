@@ -162,6 +162,24 @@ abstract class WorkoutSessionDao {
     @Query("UPDATE workout_sessions SET status = :status, updatedAtEpochMillis = :now, finishedAtEpochMillis = :finishedAt WHERE id = :sessionId")
     abstract suspend fun setSessionStatus(sessionId: String, status: String, now: Long, finishedAt: Long?)
 
+    @Query("""
+        UPDATE workout_sessions
+        SET restTimerStatus = :timerStatus,
+            restTimerDurationSeconds = :durationSeconds,
+            restTimerRemainingSeconds = :remainingSeconds,
+            restTimerDeadlineEpochMillis = :deadlineEpochMillis,
+            updatedAtEpochMillis = :now
+        WHERE id = :sessionId
+    """)
+    abstract suspend fun updateRestTimer(
+        sessionId: String,
+        timerStatus: String,
+        durationSeconds: Int?,
+        remainingSeconds: Int?,
+        deadlineEpochMillis: Long?,
+        now: Long
+    )
+
     @Update
     abstract suspend fun updateSession(session: WorkoutSessionEntity)
 
@@ -275,6 +293,13 @@ interface WorkoutSessionRepository {
     suspend fun saveSet(sessionId: String, exercisePosition: Int = 0, exerciseName: String, loadKg: Double, repetitions: Int, setId: String?): WorkoutSetEntity
     suspend fun deleteSet(setId: String)
     suspend fun setStatus(sessionId: String, status: String)
+    suspend fun saveRestTimerState(
+        sessionId: String,
+        status: String,
+        durationSeconds: Int?,
+        remainingSeconds: Int?,
+        deadlineEpochMillis: Long?
+    )
 }
 
 class RoomWorkoutSessionRepository(
@@ -388,6 +413,23 @@ class RoomWorkoutSessionRepository(
             status = status,
             now = now(),
             finishedAt = if (status == "FINISHED") now() else null
+        )
+    }
+    override suspend fun saveRestTimerState(
+        sessionId: String,
+        status: String,
+        durationSeconds: Int?,
+        remainingSeconds: Int?,
+        deadlineEpochMillis: Long?
+    ) {
+        require(status in setOf("IDLE", "RUNNING", "PAUSED", "COMPLETED", "OVERTIME", "INTERRUPTED"))
+        dao.updateRestTimer(
+            sessionId = sessionId,
+            timerStatus = status,
+            durationSeconds = durationSeconds,
+            remainingSeconds = remainingSeconds,
+            deadlineEpochMillis = deadlineEpochMillis,
+            now = now()
         )
     }
 }
@@ -510,6 +552,20 @@ class WorkoutSessionViewModel(
             try {
                 val position = mutableUiState.value.selectedExercisePosition
                 val saved = repository.saveSet(sessionId, position, exerciseName, loadKg, repetitions, setId)
+                if (setId == null) {
+                    val plannedRest = mutableUiState.value.session?.exercises
+                        ?.firstOrNull { it.exercise.position == position }?.exercise?.restSeconds
+                    val restSeconds = (plannedRest ?: 90).coerceIn(0, 600)
+                    if (restSeconds > 0) {
+                        repository.saveRestTimerState(
+                            sessionId = sessionId,
+                            status = "RUNNING",
+                            durationSeconds = restSeconds,
+                            remainingSeconds = restSeconds,
+                            deadlineEpochMillis = System.currentTimeMillis() + restSeconds * 1_000L
+                        )
+                    }
+                }
                 mutableUiState.update { it.copy(isSavingSet = false, lastSavedSetId = saved.id, saveRevision = it.saveRevision + 1, error = null) }
             } catch (cancelled: CancellationException) {
                 mutableUiState.update { it.copy(isSavingSet = false) }
@@ -531,6 +587,37 @@ class WorkoutSessionViewModel(
                 throw cancelled
             } catch (_: Exception) {
                 mutableUiState.update { it.copy(error = "No se pudo deshacer la serie.") }
+            }
+        }
+    }
+
+    fun saveRestTimerSnapshot(snapshot: RestTimerSnapshot, durationSeconds: Int) {
+        val sessionId = activeSessionId ?: return
+        val now = System.currentTimeMillis()
+        val status = snapshot.status.name
+        val remaining = when (snapshot.status) {
+            RestTimerStatus.RUNNING, RestTimerStatus.PAUSED -> snapshot.remainingSeconds
+            else -> null
+        }
+        val deadline = when (snapshot.status) {
+            RestTimerStatus.RUNNING -> now + snapshot.remainingSeconds * 1_000L
+            RestTimerStatus.COMPLETED -> now
+            RestTimerStatus.OVERTIME -> now - snapshot.overtimeSeconds * 1_000L
+            else -> null
+        }
+        viewModelScope.launch {
+            try {
+                repository.saveRestTimerState(
+                    sessionId = sessionId,
+                    status = status,
+                    durationSeconds = durationSeconds.takeIf { it > 0 },
+                    remainingSeconds = remaining,
+                    deadlineEpochMillis = deadline
+                )
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                mutableUiState.update { it.copy(error = "No se pudo guardar el temporizador. El entrenamiento sigue guardado.") }
             }
         }
     }
