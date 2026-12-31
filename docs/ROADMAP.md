@@ -148,3 +148,18 @@ Motivo: abrir la pestaña Entrenar no debe iniciar ni persistir un entrenamiento
 - [x] Añadir CTA «Empezar otra sesión» tras mostrar el resumen.
 - [x] Añadir cobertura instrumentada para finalizar y crear una nueva sesión, además de comprobar que consultar sesión activa no crea registros.
 - [ ] Ejecutar pruebas en CI cuando vuelva a estar disponible la cuota; los tests añadidos no están validados por ejecución.
+
+
+## Iteración 2026-12-31 — Descanso integrado y persistente
+
+- [x] Registrar una serie nueva inicia el descanso automáticamente; editar una serie existente no reinicia el descanso.
+- [x] La duración respeta el descanso configurado para el ejercicio; si no existe configuración, se aplica el valor inicial de 90 segundos, modificable por la persona.
+- [x] El temporizador usa deadline de reloj de pared persistido en la sesión, de modo que el tiempo sigue transcurriendo fuera de la app y se recupera tras recrear el proceso.
+- [x] Recuperación de estados en marcha, pausado y tiempo excedido.
+- [x] Pausar el entrenamiento pausa el temporizador; finalizar/interrumpir limpia el temporizador.
+- [x] Deshacer el registro de una serie cancela el descanso automático asociado.
+- [x] Ajustes manuales del temporizador (iniciar, pausar, reanudar, ampliar, posponer aviso y finalizar) se guardan en la sesión.
+- [x] Pruebas unitarias de recuperación desde deadline, tiempo excedido y pausa; pruebas instrumentadas de persistencia Room, descanso específico por ejercicio, inicio automático, deshacer y pausa de sesión.
+- [ ] Validar build, unit tests y Android instrumented tests en el SHA final. No se declara todavía una APK de esta iteración.
+
+Decisión de producto: el temporizador nunca inicia la siguiente serie. Solo propone y registra el descanso; la persona decide cuándo continuar.
