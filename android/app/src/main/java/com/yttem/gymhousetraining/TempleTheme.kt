@@ -22,12 +22,12 @@ object TempleTokens {
     val graphite = Color(0xFF181B20)
     val steel = Color(0xFF22262D)
     val chalk = Color(0xFFF2EEE6)
-    val ash = Color(0xFF8A939E)
+    val ash = Color(0xFFA8AFB8)
     val straw = Color(0xFFE8C468)
     val bronze = Color(0xFFC8813F)
     val violet = Color(0xFFB58AC5)
-    val blue = Color(0xFF7FA2FF)
-    val restBlue = Color(0xFF3F6FD1)
+    val blue = Color(0xFF8B5A9E)
+    val restBlue = Color(0xFF6C7684)
     val success = Color(0xFF65B98A)
     val danger = Color(0xFFE5604D)
     val lineDark = Color(0xFF343A43)
@@ -37,12 +37,12 @@ object TempleTokens {
     val lightPanel = Color(0xFFE9E5DC)
     val lightText = Color(0xFF202329)
     val lightMuted = Color(0xFF555E68)
-    val lightAction = Color(0xFF855B0A)
-    val lightBlue = Color(0xFF315DB2)
+    val lightAction = Color(0xFF755B02)
+    val lightBlue = Color(0xFF754487)
     val lightSuccess = Color(0xFF246B49)
     val lightDanger = Color(0xFFB9362B)
 
-    val recovery: Color get() = if (isDark) blue else lightBlue
+    val recovery: Color get() = if (isDark) restBlue else Color(0xFF58616D)
     val statusSuccess: Color get() = if (isDark) success else lightSuccess
     val statusDanger: Color get() = if (isDark) danger else lightDanger
     val action: Color get() = if (isDark) straw else lightAction
@@ -52,14 +52,14 @@ object TempleTokens {
 }
 
 private val TempleDark = darkColorScheme(
-    primary = TempleTokens.blue,
-    onPrimary = Color(0xFF101A32),
-    primaryContainer = Color(0xFF263B67),
-    onPrimaryContainer = Color(0xFFE0E8FF),
-    secondary = TempleTokens.straw,
-    onSecondary = Color(0xFF28200A),
-    secondaryContainer = Color(0xFF3B321B),
-    onSecondaryContainer = Color(0xFFFFEFC1),
+    primary = TempleTokens.straw,
+    onPrimary = Color(0xFF28200A),
+    primaryContainer = Color(0xFF3B321B),
+    onPrimaryContainer = Color(0xFFFFEFC1),
+    secondary = TempleTokens.bronze,
+    onSecondary = Color(0xFF24170B),
+    secondaryContainer = Color(0xFF49301C),
+    onSecondaryContainer = Color(0xFFFFE0C1),
     tertiary = TempleTokens.violet,
     onTertiary = Color(0xFF24152B),
     background = TempleTokens.ink,
@@ -74,14 +74,14 @@ private val TempleDark = darkColorScheme(
 )
 
 private val TempleLight = lightColorScheme(
-    primary = TempleTokens.lightBlue,
+    primary = TempleTokens.lightAction,
     onPrimary = Color.White,
-    primaryContainer = Color(0xFFDCE5FF),
-    onPrimaryContainer = Color(0xFF102B61),
-    secondary = TempleTokens.lightAction,
+    primaryContainer = Color(0xFFF4E7C5),
+    onPrimaryContainer = Color(0xFF332300),
+    secondary = Color(0xFF9A5724),
     onSecondary = Color.White,
-    secondaryContainer = Color(0xFFF4E7C5),
-    onSecondaryContainer = Color(0xFF332300),
+    secondaryContainer = Color(0xFFFFE0C1),
+    onSecondaryContainer = Color(0xFF49230B),
     tertiary = Color(0xFF70427F),
     onTertiary = Color.White,
     background = TempleTokens.lightBackground,
