@@ -582,6 +582,15 @@ class WorkoutSessionViewModel(
         viewModelScope.launch {
             try {
                 repository.deleteSet(setId)
+                activeSessionId?.let { sessionId ->
+                    repository.saveRestTimerState(
+                        sessionId = sessionId,
+                        status = "IDLE",
+                        durationSeconds = null,
+                        remainingSeconds = null,
+                        deadlineEpochMillis = null
+                    )
+                }
                 mutableUiState.update { it.copy(error = null) }
             } catch (cancelled: CancellationException) {
                 throw cancelled
