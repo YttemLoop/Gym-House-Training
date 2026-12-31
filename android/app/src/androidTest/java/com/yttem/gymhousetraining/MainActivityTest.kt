@@ -23,7 +23,7 @@ class MainActivityTest {
     val composeRule = createAndroidComposeRule<MainActivity>()
 
     private fun openTraining() {
-        composeRule.onNodeWithTag("onboarding_continue").performClick()
+        composeRule.onNodeWithTag("onboarding_continue").performScrollTo().performClick()
         composeRule.onNodeWithTag("tab_train").performClick()
     }
 
@@ -35,7 +35,7 @@ class MainActivityTest {
 
     @Test
     fun onboardingCanBeCompletedAndHomeIsShown() {
-        composeRule.onNodeWithTag("onboarding_continue").performClick()
+        composeRule.onNodeWithTag("onboarding_continue").performScrollTo().performClick()
         composeRule.onNodeWithText("La fuerza se construye.").assertIsDisplayed()
         composeRule.onNodeWithText("TU PUNTO DE PARTIDA").assertIsDisplayed()
         composeRule.onNodeWithText("DÓNDE ENTRENAS").assertIsDisplayed()
@@ -45,7 +45,7 @@ class MainActivityTest {
 
     @Test
     fun bottomNavigationOpensTrainingProgressAndProfile() {
-        composeRule.onNodeWithTag("onboarding_continue").performClick()
+        composeRule.onNodeWithTag("onboarding_continue").performScrollTo().performClick()
 
         composeRule.onNodeWithTag("tab_train").performClick()
         composeRule.onNodeWithText("Entrena a tu manera").assertIsDisplayed()
@@ -59,7 +59,7 @@ class MainActivityTest {
 
     @Test
     fun progressScreenShowsHonestEmptyStateBeforeAnyCompletedWorkout() {
-        composeRule.onNodeWithTag("onboarding_continue").performClick()
+        composeRule.onNodeWithTag("onboarding_continue").performScrollTo().performClick()
         composeRule.onNodeWithTag("tab_progress").performClick()
         composeRule.onNodeWithText("Tu progreso, a tu ritmo").assertIsDisplayed()
         composeRule.onNodeWithText("Todavía no hay sesiones finalizadas").assertIsDisplayed()
@@ -70,8 +70,8 @@ class MainActivityTest {
 
     @Test
     fun userCanSelectAnotherTrainingLocationOnHome() {
-        composeRule.onNodeWithTag("onboarding_continue").performClick()
-        composeRule.onNodeWithText("Urbanización").performClick()
+        composeRule.onNodeWithTag("onboarding_continue").performScrollTo().performClick()
+        composeRule.onNodeWithText("Urbanización").performScrollTo().performClick()
         composeRule.onNodeWithText("La ubicación seleccionada sirve como contexto. El filtro por inventario real llegará con la persistencia de equipamiento.").assertIsDisplayed()
     }
 
