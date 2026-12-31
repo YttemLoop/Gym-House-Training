@@ -269,3 +269,23 @@ Este documento es el registro de evidencias reales. El plan de pruebas define qu
 - Concurrencia por nombre de rama y `cancel-in-progress: true` para no acumular campañas obsoletas ni duplicar gasto/espera.
 - Último commit de workflow: `6a370cd1`.
 - Run asociado: `52877345672`, evento `push`, estado observado **queued** (31-12-2026 01:17 UTC). Aún no hay jobs ni resultados; no declarar build/test Pass.
+
+
+## Campaña REST-INTEGRATION-01 — Temporizador ligado a la sesión (2026-12-31)
+
+**Implementación**
+- `WorkoutSessionEntity` ya contenía campos para estado, duración, tiempo restante y deadline; se reutilizan sin alterar el esquema Room.
+- Se añade actualización transaccional de esos campos desde el repositorio.
+- Una serie nueva inicia el temporizador con el descanso específico del ejercicio o 90 s por defecto. Editar no lo reinicia.
+- Pausar sesión pausa el descanso; terminar/interrumpir limpia el temporizador; deshacer la serie cancela el descanso automático.
+- La UI restaura el estado desde el deadline persistido; el tiempo transcurre aunque la app esté en segundo plano o el proceso se recree.
+
+**Pruebas añadidas/actualizadas**
+- Unitarias: restauración de temporizador en marcha, vencido (overtime) y pausado.
+- Room instrumentada: persistencia del estado del temporizador tras cerrar y reabrir la base de datos.
+- Compose instrumentadas: descanso automático tras registrar, cancelación al deshacer, descanso específico de rutina y pausa coordinada con la sesión.
+- Estado de ejecución: **Pending CI**. Los tests están escritos, no se afirman como aprobados hasta que finalice la campaña del SHA final.
+
+**Riesgos pendientes**
+- La notificación/sonido de fin de descanso y el snooze persistente del aviso no forman parte de esta iteración.
+- Se debe validar el comportamiento real en emulador y dispositivo físico, incluyendo matar el proceso durante el descanso.
