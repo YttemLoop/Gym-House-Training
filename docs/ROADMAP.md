@@ -131,3 +131,14 @@ La prioridad es cerrar el ciclo de entrenamiento sin perder datos antes de ampli
 - [ ] Consultar rendimiento anterior comparable y mostrarlo junto al objetivo actual.
 - [ ] Hacer funcional el historial/progreso desde sesiones reales.
 - [ ] Pasar pruebas instrumentadas y revisión física de pantallas antes de publicar APK candidata.
+
+
+## Iteración 2026-12-31 — Inicio explícito de sesión libre
+
+- [x] La entrada en Entrenar consulta si existe una sesión activa sin crear otra por efecto secundario.
+- [x] Estado vacío con CTA explícita «Empezar sesión libre»; iniciar una sesión requiere una acción del usuario.
+- [x] La recuperación de sesiones activas y el inicio de sesiones desde rutinas comparten el observador persistente.
+- [x] Test Compose actualizado para comprobar el estado vacío y pulsar el inicio explícito antes de validar el registro.
+- [ ] Ejecutar build, unit tests y suite instrumentada en el SHA final. No hay validación CI de esta iteración.
+
+Motivo: abrir la pestaña Entrenar no debe iniciar ni persistir un entrenamiento que la persona no ha decidido comenzar.
