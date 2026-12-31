@@ -399,18 +399,19 @@ private fun RestTimerCard(viewModel: WorkoutSessionViewModel) {
         viewModel.saveRestTimerSnapshot(snapshot, duration)
     }
 
-    if (persistedSession == null || persistedSession.status !in setOf("IN_PROGRESS", "PAUSED")) return
-
-    LaunchedEffect(timerSnapshot.status) {
+    LaunchedEffect(timerSnapshot.status, persistedSession?.status) {
         while (
-            timerSnapshot.status == RestTimerStatus.RUNNING ||
-            timerSnapshot.status == RestTimerStatus.COMPLETED ||
-            timerSnapshot.status == RestTimerStatus.OVERTIME
+            persistedSession?.status in setOf("IN_PROGRESS", "PAUSED") &&
+            (timerSnapshot.status == RestTimerStatus.RUNNING ||
+                timerSnapshot.status == RestTimerStatus.COMPLETED ||
+                timerSnapshot.status == RestTimerStatus.OVERTIME)
         ) {
             delay(250)
             timerSnapshot = timer.snapshot()
         }
     }
+
+    if (persistedSession == null || persistedSession.status !in setOf("IN_PROGRESS", "PAUSED")) return
 
     val shownSeconds = if (timerSnapshot.status == RestTimerStatus.OVERTIME) {
         timerSnapshot.overtimeSeconds
