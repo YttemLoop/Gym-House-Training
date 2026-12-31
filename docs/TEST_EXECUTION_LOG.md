@@ -233,3 +233,14 @@ Este documento es el registro de evidencias reales. El plan de pruebas define qu
 - La publicación de `latest-dev` elimina el APK anterior de desarrollo y publica un único asset versionado; se conserva el enlace de descarga directa al asset actual.
 - La convención aún no está validada por una ejecución posterior al cambio. No anunciar un nombre de archivo versionado como publicado hasta que el run termine con build/unit success y el asset se verifique.
 - La PR #1 sigue abierta; el estado de mergeability ha cambiado a `false` en la última lectura y debe revisarse antes de cualquier integración. No se fuerza el merge.
+
+
+## Rediseño FORJA — seguimiento 2026-12-31
+
+- Commit `90558035`: especificación de producto y diseño v1. Run #226 falló al compilar: `ForjaVisuals.kt:245`, referencia inexistente `RoutineDay.name`.
+- Corrección: cambiar preview a `RoutineDay.label`, commit `228bad932`.
+- Commit `228b240d`: paleta semántica alineada con el sistema visual.
+- Commit `49c8979e`: separar vista de sesión y planificación.
+- Commit `5418fb5f`: retirar requesters de scroll obsoletos.
+- Runs #227–#233 generados durante la secuencia de cambios; los runs anteriores quedaron duplicados/cancelados o en cola. El estado de validación de los últimos commits debe confirmarse en el run asociado al SHA final.
+- No hay APK rediseñada publicada a fecha de este registro. El asset latest-dev existente es anterior a estos cambios.
