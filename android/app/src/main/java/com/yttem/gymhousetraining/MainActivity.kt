@@ -401,7 +401,7 @@ private fun RestTimerCard(viewModel: WorkoutSessionViewModel) {
 
     LaunchedEffect(timerSnapshot.status, persistedSession?.status) {
         while (
-            persistedSession?.status in setOf("IN_PROGRESS", "PAUSED") &&
+            (persistedSession?.status == "IN_PROGRESS" || persistedSession?.status == "PAUSED") &&
             (timerSnapshot.status == RestTimerStatus.RUNNING ||
                 timerSnapshot.status == RestTimerStatus.COMPLETED ||
                 timerSnapshot.status == RestTimerStatus.OVERTIME)
