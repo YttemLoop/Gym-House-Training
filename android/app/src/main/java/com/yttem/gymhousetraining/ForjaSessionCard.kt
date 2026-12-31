@@ -463,6 +463,12 @@ fun ForjaSessionCard(viewModel: WorkoutSessionViewModel, currentLocation: String
                             )
                         }
                     }
+                    Button(
+                        onClick = { viewModel.startFreeSession(currentLocation) },
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("forja_start_next_session")
+                    ) {
+                        Text("Empezar otra sesión")
+                    }
                 }
             }
         }
