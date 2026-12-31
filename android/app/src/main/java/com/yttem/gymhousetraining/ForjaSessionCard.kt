@@ -163,7 +163,16 @@ fun ForjaSessionCard(viewModel: WorkoutSessionViewModel, currentLocation: String
             if (uiState.isLoading) {
                 Text("Recuperando tu sesión…", color = MaterialTheme.colorScheme.onSurfaceVariant)
             } else if (session == null) {
-                Text(uiState.error ?: "No se ha podido abrir una sesión.", color = MaterialTheme.colorScheme.error)
+                Text(
+                    uiState.error ?: "Todavía no has empezado a entrenar. Cuando estés preparado, inicia una sesión libre o elige una rutina.",
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Button(
+                    onClick = { viewModel.startFreeSession(currentLocation) },
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("forja_start_free_session")
+                ) {
+                    Text("Empezar sesión libre")
+                }
             } else {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text("EJERCICIO ACTUAL", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
