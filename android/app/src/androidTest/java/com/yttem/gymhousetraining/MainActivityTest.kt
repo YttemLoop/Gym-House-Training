@@ -1,8 +1,8 @@
 package com.yttem.gymhousetraining
 
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.assertExists
-import androidx.compose.ui.test.assertDoesNotExist
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
@@ -40,7 +40,7 @@ class MainActivityTest {
         composeRule.onNodeWithText("TU PUNTO DE PARTIDA").assertIsDisplayed()
         composeRule.onNodeWithText("DÓNDE ENTRENAS").assertIsDisplayed()
         composeRule.onNodeWithTag("home_start_training").assertIsDisplayed()
-        composeRule.onNodeWithTag("tab_home").assertExists()
+        composeRule.onNodeWithTag("tab_home").assertIsDisplayed()
     }
 
     @Test
@@ -51,10 +51,10 @@ class MainActivityTest {
         composeRule.onNodeWithText("Entrena a tu manera").assertIsDisplayed()
 
         composeRule.onNodeWithTag("tab_progress").performClick()
-        composeRule.onNodeWithText("Tu progreso, a tu ritmo").assertExists()
+        composeRule.onNodeWithText("Tu progreso, a tu ritmo").assertIsDisplayed()
 
         composeRule.onNodeWithTag("tab_profile").performClick()
-        composeRule.onNodeWithText("Tu perfil").assertExists()
+        composeRule.onNodeWithText("Tu perfil").assertIsDisplayed()
     }
 
     @Test
@@ -72,7 +72,7 @@ class MainActivityTest {
     fun userCanSelectAnotherTrainingLocationOnHome() {
         composeRule.onNodeWithTag("onboarding_continue").performClick()
         composeRule.onNodeWithText("Urbanización").performClick()
-        composeRule.onNodeWithText("La ubicación seleccionada sirve como contexto. El filtro por inventario real llegará con la persistencia de equipamiento.").assertExists()
+        composeRule.onNodeWithText("La ubicación seleccionada sirve como contexto. El filtro por inventario real llegará con la persistencia de equipamiento.").assertIsDisplayed()
     }
 
     @Test
@@ -85,10 +85,10 @@ class MainActivityTest {
     fun restTimerCanStartAndBeExtended() {
         openTraining()
         composeRule.onNodeWithTag("rest_timer_start").performClick()
-        composeRule.onNodeWithText("Descansa el tiempo que necesites.").assertExists()
+        composeRule.onNodeWithText("Descansa el tiempo que necesites.").assertIsDisplayed()
         composeRule.onNodeWithTag("rest_timer_add_30").performClick()
-        composeRule.onNodeWithTag("rest_timer_value").assertExists()
-        composeRule.onNodeWithTag("rest_timer_pause").assertExists()
+        composeRule.onNodeWithTag("rest_timer_value").assertIsDisplayed()
+        composeRule.onNodeWithTag("rest_timer_pause").assertIsDisplayed()
     }
 
     @Test
@@ -100,20 +100,20 @@ class MainActivityTest {
         restField.performScrollTo().performTextClearance()
         restField.performTextInput("601")
         composeRule.onNodeWithTag("routine_add_exercise").performScrollTo().performClick()
-        composeRule.onNodeWithText("Revisa los datos: series 1–50, repeticiones 1–999 y descanso 0–600 segundos.").assertExists()
-        composeRule.onNodeWithText("1 sesión · 0 ejercicios añadidos").assertExists()
+        composeRule.onNodeWithText("Revisa los datos: series 1–50, repeticiones 1–999 y descanso 0–600 segundos.").assertIsDisplayed()
+        composeRule.onNodeWithText("1 sesión · 0 ejercicios añadidos").assertIsDisplayed()
     }
 
     @Test
     fun userCanBuildAndSaveAPersonalRoutineDraft() {
         openTraining()
         composeRule.onNodeWithTag("forja_section_routines").performClick()
-        composeRule.onNodeWithText("Mis rutinas").assertExists()
+        composeRule.onNodeWithText("Mis rutinas").assertIsDisplayed()
         addExercise("Sentadilla goblet")
         composeRule.onNodeWithTag("routine_save_draft").performScrollTo().performClick()
-        composeRule.onNodeWithText("Mi rutina guardada · versión 1").assertExists()
-        composeRule.onNodeWithText("Rutinas guardadas").assertExists()
-        composeRule.onNodeWithText("Mi rutina · v1", substring = true).assertExists()
+        composeRule.onNodeWithText("Mi rutina guardada · versión 1").assertIsDisplayed()
+        composeRule.onNodeWithText("Rutinas guardadas").assertIsDisplayed()
+        composeRule.onNodeWithText("Mi rutina · v1", substring = true).assertIsDisplayed()
     }
 
     @Test
@@ -121,7 +121,7 @@ class MainActivityTest {
         openTraining()
         addExercise("Remo")
         composeRule.onNodeWithTag("routine_save_draft").performScrollTo().performClick()
-        composeRule.onNodeWithText("Mi rutina guardada · versión 1").assertExists()
+        composeRule.onNodeWithText("Mi rutina guardada · versión 1").assertIsDisplayed()
 
         composeRule.onNodeWithText("Cargar y editar").performScrollTo().performClick()
         composeRule.onNodeWithTag("routine_exercise_row_0_0").assertTextContains("remo")
@@ -132,8 +132,8 @@ class MainActivityTest {
         composeRule.onNodeWithTag("routine_add_exercise").performScrollTo().performClick()
         composeRule.onNodeWithTag("routine_save_draft").performScrollTo().performClick()
 
-        composeRule.onNodeWithText("Mi rutina guardada · versión 2").assertExists()
-        composeRule.onNodeWithText("Mi rutina · v2", substring = true).assertExists()
+        composeRule.onNodeWithText("Mi rutina guardada · versión 2").assertIsDisplayed()
+        composeRule.onNodeWithText("Mi rutina · v2", substring = true).assertIsDisplayed()
     }
 
     @Test
@@ -147,7 +147,7 @@ class MainActivityTest {
         composeRule.onNodeWithTag("routine_add_exercise").performScrollTo().performClick()
 
         composeRule.onNodeWithTag("routine_exercise_row_0_0").assertTextContains("remo con mancuerna")
-        composeRule.onNodeWithText("1 sesión · 1 ejercicio añadido").assertExists()
+        composeRule.onNodeWithText("1 sesión · 1 ejercicio añadido").assertIsDisplayed()
     }
 
     @Test
@@ -155,8 +155,8 @@ class MainActivityTest {
         openTraining()
         addExercise("Flexiones")
         composeRule.onNodeWithTag("routine_delete_exercise_0_0").performScrollTo().performClick()
-        composeRule.onNodeWithText("1 sesión · 0 ejercicios añadidos").assertExists()
-        composeRule.onNodeWithTag("routine_save_draft").assertExists()
+        composeRule.onNodeWithText("1 sesión · 0 ejercicios añadidos").assertIsDisplayed()
+        composeRule.onNodeWithTag("routine_save_draft").assertIsDisplayed()
     }
 
     @Test
@@ -199,10 +199,10 @@ class MainActivityTest {
         composeRule.onNodeWithTag("forja_section_routines").performClick()
         composeRule.onNodeWithText("Plantillas editables").assertIsDisplayed()
         composeRule.onAllNodesWithText("Usar esta plantilla")[0].performScrollTo().performClick()
-        composeRule.onNodeWithTag("routine_exercise_row_0_0").assertExists()
+        composeRule.onNodeWithTag("routine_exercise_row_0_0").assertIsDisplayed()
         composeRule.onNodeWithTag("routine_save_draft").assertIsEnabled()
         composeRule.onNodeWithTag("routine_save_draft").performScrollTo().performClick()
-        composeRule.onNodeWithText("Rutinas guardadas").assertExists()
+        composeRule.onNodeWithText("Rutinas guardadas").assertIsDisplayed()
     }
 
 
@@ -211,7 +211,7 @@ class MainActivityTest {
         openTraining()
         composeRule.onNodeWithTag("forja_section_routines").performClick()
         composeRule.onNodeWithTag("routine_open_exercise_library").performScrollTo().performClick()
-        composeRule.onNodeWithText("35 ejercicios").assertExists()
+        composeRule.onNodeWithText("35 ejercicios").assertIsDisplayed()
         composeRule.onNodeWithText("Elevación lateral con mancuernas").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("Press Pallof").performScrollTo().assertIsDisplayed()
     }
@@ -224,7 +224,7 @@ class MainActivityTest {
         composeRule.onNodeWithTag("routine_open_exercise_library").performScrollTo().performClick()
         composeRule.onNodeWithText("Máquina").performScrollTo().performClick()
         composeRule.onNodeWithText("Extensión de rodilla en máquina").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithText("Sentadilla goblet").assertDoesNotExist()
+        composeRule.onAllNodesWithText("Sentadilla goblet").assertCountEquals(0)
     }
 
 }
