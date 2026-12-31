@@ -38,8 +38,8 @@ class MainActivityTest {
         composeRule.onNodeWithTag("onboarding_continue").performScrollTo().performClick()
         composeRule.onNodeWithText("La fuerza se construye.").assertIsDisplayed()
         composeRule.onNodeWithText("TU PUNTO DE PARTIDA").assertIsDisplayed()
-        composeRule.onNodeWithText("DÓNDE ENTRENAS").assertIsDisplayed()
-        composeRule.onNodeWithTag("home_start_training").assertIsDisplayed()
+        composeRule.onNodeWithText("DÓNDE ENTRENAS").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("home_start_training").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithTag("tab_home").assertIsDisplayed()
     }
 
