@@ -2,7 +2,7 @@ name: Android CI
 
 on:
   push:
-    branches: [main, feature/compose-onboarding-home-shell, feature/forja-visual-system]
+    branches: [main, feature/compose-onboarding-home-shell, feature/forja-visual-system, feature/forja-session-timer-ui]
     paths:
       - "android/**"
       - ".github/workflows/android-ci.yml"
