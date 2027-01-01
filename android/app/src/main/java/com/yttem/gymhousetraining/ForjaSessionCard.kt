@@ -140,6 +140,7 @@ fun ForjaSessionCard(viewModel: WorkoutSessionViewModel, currentLocation: String
 
             if (session != null) {
                 Text(session.session.name, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                ForjaRestTimerCard(viewModel, session.session)
                 if (exercises.size > 1) {
                     Text(
                         "EJERCICIOS DE LA RUTINA · ${selectedPosition + 1} DE ${session.exercises.size}",
