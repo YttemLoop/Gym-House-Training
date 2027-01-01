@@ -273,6 +273,38 @@ class ForjaSessionCardTest {
     }
 
     @Test
+    fun restTimerCanPauseExtendResumeAndFinishFromWorkoutScreen() {
+        showForja()
+        composeRule.onNodeWithTag("forja_exercise_name").performTextInput("Press de suelo")
+        composeRule.onNodeWithTag("forja_register_set").performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            viewModel.uiState.value.session?.session?.restTimerStatus == "RUNNING"
+        }
+
+        composeRule.onNodeWithTag("forja_rest_timer_pause").performScrollTo().performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            viewModel.uiState.value.session?.session?.restTimerStatus == "PAUSED"
+        }
+        composeRule.onNodeWithTag("forja_rest_timer_add_15").performScrollTo().performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            viewModel.uiState.value.session?.session?.restTimerRemainingSeconds == 105
+        }
+
+        composeRule.onNodeWithTag("forja_rest_timer_resume").performScrollTo().performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            viewModel.uiState.value.session?.session?.restTimerStatus == "RUNNING"
+        }
+        composeRule.onNodeWithTag("forja_rest_timer_pause").performScrollTo().performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            viewModel.uiState.value.session?.session?.restTimerStatus == "PAUSED"
+        }
+        composeRule.onNodeWithTag("forja_rest_timer_finish").performScrollTo().performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            viewModel.uiState.value.session?.session?.restTimerStatus == "IDLE"
+        }
+    }
+
+    @Test
     fun invalidExerciseNamePreventsRegisteringSet() {
         showForja()
         composeRule.onNodeWithTag("forja_register_set").assertIsNotEnabled()
