@@ -15,6 +15,7 @@ import androidx.room.Relation
 import androidx.room.Transaction
 import androidx.room.Update
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collect
@@ -452,6 +453,7 @@ class WorkoutSessionViewModel(
     private var activeSessionId: String? = null
 
     private var observingSession = false
+    private var sessionObservationJob: Job? = null
 
     init {
         // Session recovery belongs to the ViewModel lifecycle, not to a screen being composed.
@@ -505,22 +507,28 @@ class WorkoutSessionViewModel(
         }
     }
 
-    private suspend fun observeActiveSession(id: String) {
+    private fun observeActiveSession(id: String) {
+        if (activeSessionId == id && sessionObservationJob?.isActive == true) return
+        sessionObservationJob?.cancel()
         activeSessionId = id
         observingSession = true
-        try {
-            repository.observeSession(id)
-                .onEach { session ->
-                    mutableUiState.update { it.copy(session = session, isLoading = false) }
+        sessionObservationJob = viewModelScope.launch {
+            try {
+                repository.observeSession(id)
+                    .onEach { session ->
+                        mutableUiState.update { it.copy(session = session, isLoading = false) }
+                    }
+                    .first { session ->
+                        session?.session?.status == "FINISHED" ||
+                            session?.session?.status == "INTERRUPTED" ||
+                            session == null
+                    }
+            } finally {
+                if (activeSessionId == id) {
+                    activeSessionId = null
+                    observingSession = false
+                    sessionObservationJob = null
                 }
-                .first { session ->
-                    session?.session?.status == "FINISHED" ||
-                        session?.session?.status == "INTERRUPTED"
-                }
-        } finally {
-            if (activeSessionId == id) {
-                activeSessionId = null
-                observingSession = false
             }
         }
     }
@@ -544,7 +552,7 @@ class WorkoutSessionViewModel(
                 val id = repository.startRoutineSession(routineName, routineId, versionId, day, locationName)
                 activeSessionId = id
                 mutableUiState.update { it.copy(selectedExercisePosition = 0, error = null) }
-                if (!observingSession) observeActiveSession(id)
+                observeActiveSession(id)
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (error: Exception) {
