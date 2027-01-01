@@ -27,6 +27,10 @@ class MainActivityTest {
         composeRule.onNodeWithTag("tab_train").performClick()
     }
 
+    private fun startFreeSession() {
+        composeRule.onNodeWithTag("forja_start_free_session").performScrollTo().performClick()
+    }
+
     private fun addExercise(name: String) {
         composeRule.onNodeWithTag("forja_section_routines").performScrollTo().performClick()
         composeRule.onNodeWithTag("routine_exercise_name").performScrollTo().performTextInput(name)
@@ -78,12 +82,14 @@ class MainActivityTest {
     @Test
     fun restTimerPresetUpdatesThePrimaryAction() {
         openTraining()
+        startFreeSession()
         composeRule.onNodeWithTag("rest_timer_preset_120").performScrollTo().performClick()
         composeRule.onNodeWithText("Iniciar descanso · 120 s").performScrollTo().assertIsDisplayed()
     }
     @Test
     fun restTimerCanStartAndBeExtended() {
         openTraining()
+        startFreeSession()
         composeRule.onNodeWithTag("rest_timer_start").performScrollTo().performClick()
         composeRule.onNodeWithText("Descansa el tiempo que necesites.").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithTag("rest_timer_add_30").performScrollTo().performClick()
@@ -124,7 +130,7 @@ class MainActivityTest {
         composeRule.onNodeWithText("Mi rutina guardada · versión 1").performScrollTo().assertIsDisplayed()
 
         composeRule.onNodeWithText("Cargar y editar").performScrollTo().performClick()
-        composeRule.onNodeWithTag("routine_exercise_row_0_0").assertTextContains("remo")
+        composeRule.onNodeWithTag("routine_exercise_row_0_0").performScrollTo().assertTextContains("remo")
         composeRule.onNodeWithTag("routine_edit_exercise_0_0").performScrollTo().performClick()
         val nameField = composeRule.onNodeWithTag("routine_exercise_name")
         nameField.performScrollTo().performTextClearance()
@@ -146,7 +152,7 @@ class MainActivityTest {
         nameField.performTextInput("Remo con mancuerna")
         composeRule.onNodeWithTag("routine_add_exercise").performScrollTo().performClick()
 
-        composeRule.onNodeWithTag("routine_exercise_row_0_0").assertTextContains("remo con mancuerna")
+        composeRule.onNodeWithTag("routine_exercise_row_0_0").performScrollTo().assertTextContains("remo con mancuerna")
         composeRule.onNodeWithText("1 sesión · 1 ejercicio añadido").performScrollTo().assertIsDisplayed()
     }
 
@@ -166,8 +172,8 @@ class MainActivityTest {
         addExercise("Press")
         composeRule.onNodeWithTag("routine_move_up_0_1").performScrollTo().performClick()
 
-        composeRule.onNodeWithTag("routine_exercise_row_0_0").assertTextContains("press")
-        composeRule.onNodeWithTag("routine_exercise_row_0_1").assertTextContains("remo")
+        composeRule.onNodeWithTag("routine_exercise_row_0_0").performScrollTo().assertTextContains("press")
+        composeRule.onNodeWithTag("routine_exercise_row_0_1").performScrollTo().assertTextContains("remo")
     }
     @Test
     fun exerciseLibraryCanPreselectAnExerciseWithoutLeavingTheRoutineDraft() {
@@ -199,7 +205,7 @@ class MainActivityTest {
         composeRule.onNodeWithTag("forja_section_routines").performScrollTo().performClick()
         composeRule.onNodeWithText("Plantillas editables").performScrollTo().assertIsDisplayed()
         composeRule.onAllNodesWithText("Usar esta plantilla")[0].performScrollTo().performClick()
-        composeRule.onNodeWithTag("routine_exercise_row_0_0").assertIsDisplayed()
+        composeRule.onNodeWithTag("routine_exercise_row_0_0").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithTag("routine_save_draft").assertIsEnabled()
         composeRule.onNodeWithTag("routine_save_draft").performScrollTo().performClick()
         composeRule.onNodeWithText("Rutinas guardadas").performScrollTo().assertIsDisplayed()
