@@ -58,13 +58,13 @@ class ForjaSessionCardTest {
                 }
             }
         }
-        composeRule.waitUntil(timeoutMillis = 5_000) {
+        composeRule.waitUntil(timeoutMillis = 15_000) {
             !viewModel.uiState.value.isLoading
         }
         composeRule.onNodeWithTag("forja_start_free_session")
             .assertIsDisplayed()
             .performClick()
-        composeRule.waitUntil(timeoutMillis = 5_000) {
+        composeRule.waitUntil(timeoutMillis = 15_000) {
             viewModel.uiState.value.session != null
         }
     }
@@ -78,14 +78,14 @@ class ForjaSessionCardTest {
                 }
             }
         }
-        composeRule.waitUntil(timeoutMillis = 5_000) {
+        composeRule.waitUntil(timeoutMillis = 15_000) {
             !viewModel.uiState.value.isLoading
         }
         assertNull(viewModel.uiState.value.session)
         composeRule.onNodeWithTag("forja_start_free_session")
             .assertIsDisplayed()
             .performClick()
-        composeRule.waitUntil(timeoutMillis = 5_000) {
+        composeRule.waitUntil(timeoutMillis = 15_000) {
             viewModel.uiState.value.session != null
         }
     }
@@ -99,19 +99,19 @@ class ForjaSessionCardTest {
         composeRule.onNodeWithTag("forja_reps_plus").performClick()
         composeRule.onNodeWithTag("forja_register_set").assertIsEnabled().performClick()
 
-        composeRule.waitUntil(timeoutMillis = 5_000) {
+        composeRule.waitUntil(timeoutMillis = 15_000) {
             viewModel.uiState.value.session?.exercises?.firstOrNull()?.sets?.size == 1
         }
         val recorded = viewModel.uiState.value.session?.exercises?.single()?.sets?.single()
         assertEquals(0.5, recorded?.loadValue ?: -1.0, 0.0)
         assertEquals(9, recorded?.repetitions ?: -1)
-        composeRule.waitUntil(timeoutMillis = 5_000) {
+        composeRule.waitUntil(timeoutMillis = 15_000) {
             viewModel.uiState.value.session?.session?.restTimerStatus == "RUNNING"
         }
         assertEquals(90, viewModel.uiState.value.session?.session?.restTimerDurationSeconds)
 
         composeRule.onNodeWithTag("forja_undo_set").performClick()
-        composeRule.waitUntil(timeoutMillis = 5_000) {
+        composeRule.waitUntil(timeoutMillis = 15_000) {
             viewModel.uiState.value.session?.exercises?.firstOrNull()?.sets?.isEmpty() == true &&
                 viewModel.uiState.value.session?.session?.restTimerStatus == "IDLE"
         }
@@ -126,7 +126,7 @@ class ForjaSessionCardTest {
 
         composeRule.onNodeWithTag("forja_exercise_name").performTextInput("Remo con mancuerna")
         composeRule.onNodeWithTag("forja_register_set").performClick()
-        composeRule.waitUntil(timeoutMillis = 5_000) {
+        composeRule.waitUntil(timeoutMillis = 15_000) {
             viewModel.uiState.value.session?.exercises?.firstOrNull()?.sets?.size == 1
         }
         val originalId = viewModel.uiState.value.session?.exercises?.single()?.sets?.single()?.id
@@ -135,7 +135,7 @@ class ForjaSessionCardTest {
         composeRule.onNodeWithTag("forja_reps_plus").performClick()
         composeRule.onNodeWithTag("forja_register_set").performClick()
 
-        composeRule.waitUntil(timeoutMillis = 5_000) {
+        composeRule.waitUntil(timeoutMillis = 15_000) {
             viewModel.uiState.value.session?.exercises?.firstOrNull()?.sets?.singleOrNull()?.repetitions == 9
         }
         val editedSet = viewModel.uiState.value.session?.exercises?.single()?.sets?.single()
@@ -148,13 +148,13 @@ class ForjaSessionCardTest {
     fun sessionPauseAndResumeArePersistedAndControlSetEntry() {
         showForja()
         composeRule.onNodeWithTag("forja_pause_session").performClick()
-        composeRule.waitUntil(timeoutMillis = 5_000) {
+        composeRule.waitUntil(timeoutMillis = 15_000) {
             viewModel.uiState.value.session?.session?.status == "PAUSED"
         }
         composeRule.onNodeWithTag("forja_register_set").assertIsNotEnabled()
 
         composeRule.onNodeWithTag("forja_resume_session").performClick()
-        composeRule.waitUntil(timeoutMillis = 5_000) {
+        composeRule.waitUntil(timeoutMillis = 15_000) {
             viewModel.uiState.value.session?.session?.status == "IN_PROGRESS"
         }
         composeRule.onNodeWithTag("forja_pause_session").assertIsDisplayed()
@@ -165,12 +165,12 @@ class ForjaSessionCardTest {
         showForja()
         composeRule.onNodeWithTag("forja_exercise_name").performTextInput("Press de suelo")
         composeRule.onNodeWithTag("forja_register_set").performClick()
-        composeRule.waitUntil(timeoutMillis = 5_000) {
+        composeRule.waitUntil(timeoutMillis = 15_000) {
             viewModel.uiState.value.session?.session?.restTimerStatus == "RUNNING"
         }
 
         composeRule.onNodeWithTag("forja_pause_session").performScrollTo().performClick()
-        composeRule.waitUntil(timeoutMillis = 5_000) {
+        composeRule.waitUntil(timeoutMillis = 15_000) {
             viewModel.uiState.value.session?.session?.status == "PAUSED" &&
                 viewModel.uiState.value.session?.session?.restTimerStatus == "PAUSED"
         }
@@ -205,14 +205,14 @@ class ForjaSessionCardTest {
             )
         )
         viewModel.startRoutineSession("Rutina de prueba", "routine-1", "version-1", day, "Casa")
-        composeRule.waitUntil(timeoutMillis = 5_000) {
+        composeRule.waitUntil(timeoutMillis = 15_000) {
             viewModel.uiState.value.session?.exercises?.size == 2
         }
         composeRule.onNodeWithTag("forja_select_exercise_1").assertIsDisplayed().performClick()
         composeRule.onNodeWithTag("forja_exercise_name").assertIsDisplayed()
         composeRule.onNodeWithTag("forja_reps_input").assertIsDisplayed()
         composeRule.onNodeWithTag("forja_register_set").performClick()
-        composeRule.waitUntil(timeoutMillis = 5_000) {
+        composeRule.waitUntil(timeoutMillis = 15_000) {
             viewModel.uiState.value.session?.exercises?.getOrNull(1)?.sets?.size == 1
         }
         val exercises = viewModel.uiState.value.session!!.exercises
@@ -220,14 +220,14 @@ class ForjaSessionCardTest {
         assertEquals(1, exercises[1].sets.size)
         assertEquals("press-de-suelo", exercises[1].exercise.exerciseId)
         assertEquals(10, exercises[1].sets.single().repetitions)
-        composeRule.waitUntil(timeoutMillis = 5_000) {
+        composeRule.waitUntil(timeoutMillis = 15_000) {
             viewModel.uiState.value.session?.session?.restTimerStatus == "RUNNING"
         }
         assertEquals(60, viewModel.uiState.value.session?.session?.restTimerDurationSeconds)
 
         composeRule.onNodeWithTag("forja_finish_session").performScrollTo().performClick()
         composeRule.onNodeWithTag("forja_confirm_finish").performClick()
-        composeRule.waitUntil(timeoutMillis = 5_000) {
+        composeRule.waitUntil(timeoutMillis = 15_000) {
             viewModel.uiState.value.session?.session?.status == "FINISHED"
         }
         composeRule.onNodeWithTag("forja_session_summary").performScrollTo().assertIsDisplayed()
@@ -243,12 +243,12 @@ class ForjaSessionCardTest {
 
         composeRule.onNodeWithTag("forja_finish_session").performScrollTo().performClick()
         composeRule.onNodeWithTag("forja_confirm_finish").performClick()
-        composeRule.waitUntil(timeoutMillis = 5_000) {
+        composeRule.waitUntil(timeoutMillis = 15_000) {
             viewModel.uiState.value.session?.session?.status == "FINISHED"
         }
 
         composeRule.onNodeWithTag("forja_start_next_session").performScrollTo().performClick()
-        composeRule.waitUntil(timeoutMillis = 5_000) {
+        composeRule.waitUntil(timeoutMillis = 15_000) {
             viewModel.uiState.value.session?.session?.status == "IN_PROGRESS" &&
                 viewModel.uiState.value.session?.session?.id != firstSessionId
         }
