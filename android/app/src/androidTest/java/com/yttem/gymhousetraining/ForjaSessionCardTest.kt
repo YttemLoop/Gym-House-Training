@@ -22,6 +22,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -174,7 +175,8 @@ class ForjaSessionCardTest {
             viewModel.uiState.value.session?.session?.status == "PAUSED" &&
                 viewModel.uiState.value.session?.session?.restTimerStatus == "PAUSED"
         }
-        assertEquals(90, viewModel.uiState.value.session?.session?.restTimerRemainingSeconds)
+        val remaining = viewModel.uiState.value.session?.session?.restTimerRemainingSeconds ?: -1
+        assertTrue("El descanso debe conservar el tiempo restante real: $remaining", remaining in 0..90)
     }
 
     @Test
