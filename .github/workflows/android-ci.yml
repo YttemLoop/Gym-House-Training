@@ -1,0 +1,130 @@
+name: Android CI
+
+on:
+  push:
+    branches: [main, feature/compose-onboarding-home-shell, feature/forja-visual-system]
+    paths:
+      - "android/**"
+      - ".github/workflows/android-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: write
+
+concurrency:
+  group: android-ci-${{ github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-unit-test:
+    name: Build, unit tests and debug APK
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Gradle 8.13
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.13"
+
+      - name: Run unit tests and assemble debug APK
+        working-directory: android
+        run: gradle --no-daemon :app:testDebugUnitTest :app:assembleDebug
+
+      - name: Name APK with product version and build number
+        id: apk
+        run: |
+          VERSION_NAME=$(sed -nE 's/.*versionName = "([^"]+)".*/\1/p' android/app/build.gradle.kts | head -n 1)
+          test -n "$VERSION_NAME"
+          APK_NAME="Gym-House-Training-v${VERSION_NAME}-debug-build${GITHUB_RUN_NUMBER}.apk"
+          mkdir -p dist
+          cp android/app/build/outputs/apk/debug/app-debug.apk "dist/$APK_NAME"
+          echo "name=$APK_NAME" >> "$GITHUB_OUTPUT"
+
+      - name: Verify Room schema export
+        run: |
+          test -n "$(find android/app/schemas -name '2.json' -print -quit)"
+
+      - name: Publish Room schema snapshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: gym-house-training-room-schema
+          path: android/app/schemas/
+          if-no-files-found: error
+          retention-days: 1
+
+      - name: Remove previous debug APK artifacts
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const artifacts = await github.paginate(github.rest.actions.listArtifactsForRepo, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              per_page: 100
+            });
+            for (const artifact of artifacts.filter(item => item.name === "gym-house-training-debug-apk" && !item.expired)) {
+              await github.rest.actions.deleteArtifact({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                artifact_id: artifact.id
+              });
+            }
+
+      - name: Publish latest debug APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: gym-house-training-debug-apk
+          path: dist/${{ steps.apk.outputs.name }}
+          if-no-files-found: error
+          retention-days: 1
+
+      - name: Publish stable latest-development APK link
+        if: github.event_name == 'push' && github.ref == 'refs/heads/feature/compose-onboarding-home-shell'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for asset in $(gh release view latest-dev --json assets --jq '.assets[].name' | grep -E '^(app-debug\.apk|Gym-House-Training-v.*-debug-build[0-9]+\.apk)$' || true); do
+            gh release delete-asset latest-dev "$asset" --yes
+          done
+          gh release upload latest-dev "dist/${{ steps.apk.outputs.name }}"
+
+  instrumented-tests:
+    name: Android instrumented tests
+    needs: build-and-unit-test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Gradle 8.13
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.13"
+
+      - name: Run Compose UI tests on emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          ANDROID_I_WANT_MY_TCG: yes
+        with:
+          api-level: 35
+          arch: x86_64
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-metrics -no-snapshot -wipe-data -camera-back none
+          disable-animations: true
+          emulator-boot-timeout: 600
+          working-directory: android
+          script: gradle --no-daemon :app:connectedDebugAndroidTest

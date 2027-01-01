@@ -53,3 +53,9 @@ Registrar zona, intensidad percibida y momento de aparición sirve para observar
 ## Referencia ampliada
 
 Consultar [Diseño de ejercicios, rutinas y progresión](PROGRAMMING_AND_EXERCISE_LIBRARY.md) para las plantillas, el ciclo, las reglas de progresión y los criterios del MVP.
+
+## Evidencia y límites de las recomendaciones
+
+La posición ACSM 2026 sobre entrenamiento de resistencia enfatiza la individualización, la adherencia y la participación sostenible; para adultos sanos, la regularidad y el trabajo de los principales grupos musculares importan más que perseguir un programa innecesariamente complejo. Sus recomendaciones poblacionales no son una prescripción individual ni se trasladan automáticamente a personas con patologías o lesiones.
+
+Fuente: American College of Sports Medicine, “ACSM Publishes Updated Resistance Training Guidelines” (2026): https://acsm.org/resistance-training-guidelines-update-2026/.
